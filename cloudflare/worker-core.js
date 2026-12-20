@@ -33,20 +33,35 @@ function pick(obj, fields) {
   return out;
 }
 const clip = (v, n) => typeof v === "string" ? v.slice(0, n) : v;
+function validEvent(ev, recurring=false) {
+  if (!ev || typeof ev !== "object" || Array.isArray(ev)) return "event must be an object";
+  if (ev.id !== undefined && !/^[A-Za-z0-9_-]{1,128}$/.test(String(ev.id)))
+    return "id must match [A-Za-z0-9_-]{1,128}";
+  for (const f of ["eventTitle","description","memberId","eventTypeId"])
+    if (ev[f] !== undefined && typeof ev[f] !== "string") return f + " must be a string";
+  if ((ev.eventTitle || "").length > MAX_TITLE) return "eventTitle too long";
+  if ((ev.description || "").length > MAX_DESC) return "description too long";
+  const dates = recurring ? ["dtstart"] : ["startDate","endDate"];
+  for (const f of dates)
+    if (ev[f] !== undefined && (typeof ev[f] !== "string" || isNaN(Date.parse(ev[f]))))
+      return f + " must be an ISO date string";
+  return null;
+}
 function cleanEvent(ev) {
   ev = pick(ev, EVENT_FIELDS);
-  ev.id = String(ev.id ?? (Date.now() + "-" + newId(6))).replace(/[^A-Za-z0-9_-]/g, "_");
-  ev.eventTitle = clip(ev.eventTitle || "", MAX_TITLE);
-  ev.description = clip(ev.description ?? "", MAX_DESC);
-  ev.isAllDay ??= false; ev.eventTypeId ??= "default";
+  ev.id = String(ev.id ?? (Date.now() + "-" + newId(6)));
+  ev.eventTitle = ev.eventTitle || "";
+  ev.description = ev.description ?? "";
+  ev.isAllDay = !!ev.isAllDay; ev.eventTypeId ??= "default";
   return ev;
 }
 function cleanRecurring(ev) {
   ev = pick(ev, RECURRING_FIELDS);
-  ev.id = String(ev.id ?? ("recurring-" + Date.now() + "-" + newId(6))).replace(/[^A-Za-z0-9_-]/g, "_");
-  ev.eventTitle = clip(ev.eventTitle || "", MAX_TITLE);
-  ev.description = clip(ev.description ?? "", MAX_DESC);
-  ev.isAllDay ??= false; ev.eventTypeId ??= "default"; ev.exdates ??= [];
+  ev.id = String(ev.id ?? ("recurring-" + Date.now() + "-" + newId(6)));
+  ev.eventTitle = ev.eventTitle || "";
+  ev.description = ev.description ?? "";
+  ev.isAllDay = !!ev.isAllDay; ev.eventTypeId ??= "default";
+  ev.exdates = Array.isArray(ev.exdates) ? ev.exdates.filter((x) => typeof x === "string") : [];
   return ev;
 }
 const json = (status, obj) => new Response(JSON.stringify(obj),
@@ -78,8 +93,11 @@ async function loadObjects(env, prefix) {
   return out;
 }
 async function saveMeta(env, meta) {
+  // metaだけ書く。ポインタを書き戻さないので、古いmetaでrotateが巻き戻らない
   meta.updatedAt = nowIso();
   await env.CAL_R2.put("meta/" + meta.internal + ".json", JSON.stringify(meta));
+}
+async function savePointers(env, meta) {
   await env.CAL_R2.put("edit/" + meta.id, meta.internal);
   await env.CAL_R2.put("view/" + meta.viewOnlyId, meta.internal);
 }
@@ -99,7 +117,7 @@ async function migrateV1(env, anyId) {
   const meta = {internal: newId(20), id: old.id, viewOnlyId: old.viewOnlyId,
     name: old.name, createdAt: old.createdAt, updatedAt: old.updatedAt,
     readAt: old.readAt, settings: old.settings, teamMembers: old.teamMembers || []};
-  await saveMeta(env, meta);
+  await saveMeta(env, meta); await savePointers(env, meta);
   for (const e of old.events || [])
     await env.CAL_R2.put(`events/${meta.internal}/${cleanEvent(e).id}.json`,
                          JSON.stringify(cleanEvent(e)));
@@ -141,7 +159,10 @@ export default {
     if (["POST","PUT","PATCH"].includes(method)) {
       const text = await request.text();
       if (text.length > MAX_BODY) return err(413, "Body too large", path);
-      try { body = text ? JSON.parse(text) : {}; } catch { body = {}; }
+      try { body = text ? JSON.parse(text) : {}; }
+      catch { return err(400, "Invalid JSON", path); }
+      if (!body || typeof body !== "object" || Array.isArray(body))
+        return err(400, "Body must be an object", path);
     }
     if (path === "/api/calendars" && method === "POST") {
       if (env.ALLOW_CREATE !== "true") return err(403, "Calendar creation is disabled", path);
@@ -150,7 +171,7 @@ export default {
         createdAt: nowIso(), updatedAt: nowIso(), readAt: nowIso(),
         settings: body.settings || DEFAULT_SETTINGS,
         teamMembers: (body.teamMembers || []).map((m) => pick(m, ["id","name"]))};
-      await saveMeta(env, meta);
+      await saveMeta(env, meta); await savePointers(env, meta);
       for (const e of body.events || []) {
         const ev = cleanEvent(e);
         await env.CAL_R2.put(`events/${meta.internal}/${ev.id}.json`, JSON.stringify(ev));
@@ -189,7 +210,7 @@ export default {
       const members = Object.fromEntries((meta.teamMembers || []).map((x) => [x.id, x.name || ""]));
       const esc = (v) => {
         let s = String(v ?? "");
-        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // 数式インジェクション対策
+        if (/^\s*[=+\-@\t\r]/.test(s)) s = "'" + s; // 数式インジェクション対策
         return `"${s.replaceAll('"', '""')}"`;
       };
       const rows = [["title","start","end","all_day","member","color","description","event_id"]];
@@ -203,11 +224,12 @@ export default {
     const denied = needEdit();
     if (denied) return denied;
     if (method === "POST" && rest === "/copy") {
+      if (env.ALLOW_CREATE !== "true") return err(403, "Calendar creation is disabled", path);
       const clone = {internal: newId(20), id: newId(20), viewOnlyId: newId(21),
         name: clip(body.name || meta.name + " (Copy)", 200),
         createdAt: nowIso(), updatedAt: nowIso(), readAt: nowIso(),
         settings: meta.settings, teamMembers: meta.teamMembers || []};
-      await saveMeta(env, clone);
+      await saveMeta(env, clone); await savePointers(env, clone);
       for (const e of await loadObjects(env, `events/${meta.internal}/`))
         await env.CAL_R2.put(`events/${clone.internal}/${e.id}.json`, JSON.stringify(e));
       for (const e of await loadObjects(env, `recurring/${meta.internal}/`))
@@ -215,15 +237,19 @@ export default {
       return json(201, {id: clone.id, viewOnlyId: clone.viewOnlyId, name: clone.name});
     }
     if (method === "POST" && rest === "/revoke-view") {
-      await env.CAL_R2.delete("view/" + meta.viewOnlyId);
+      const old = meta.viewOnlyId;
       meta.viewOnlyId = newId(21);
+      await env.CAL_R2.put("view/" + meta.viewOnlyId, meta.internal);
       await saveMeta(env, meta);
+      await env.CAL_R2.delete("view/" + old);
       return json(200, {viewOnlyId: meta.viewOnlyId});
     }
     if (method === "POST" && rest === "/rotate-edit") {
-      await env.CAL_R2.delete("edit/" + meta.id);
+      const old = meta.id;
       meta.id = newId(20);
+      await env.CAL_R2.put("edit/" + meta.id, meta.internal);
       await saveMeta(env, meta);
+      await env.CAL_R2.delete("edit/" + old);
       return json(200, {id: meta.id});
     }
     if (method === "PATCH" && rest === "") {
@@ -232,7 +258,9 @@ export default {
       return json(200, {name: meta.name});
     }
     if (method === "PUT" && rest === "/settings") {
-      meta.settings = body;
+      const t = (body && typeof body.time === "object" && body.time) || {};
+      meta.settings = {time: pick(t, ["timezone","timezoneMode","dateFormat","timeFormat",
+                                      "firstDayOfWeek","language","browserLocale"])};
       await saveMeta(env, meta);
       return json(200, meta.settings);
     }
@@ -245,11 +273,13 @@ export default {
       return new Response(null, {status: 204});
     }
     if (method === "POST" && rest === "/events") {
+      const bad = validEvent(body); if (bad) return err(400, bad, path);
       const ev = cleanEvent(body);
       await env.CAL_R2.put(evKey(ev.id), JSON.stringify(ev));
       return json(201, ev);
     }
     if (method === "POST" && rest === "/recurring-events") {
+      const bad = validEvent(body, true); if (bad) return err(400, bad, path);
       const ev = cleanRecurring(body);
       await env.CAL_R2.put(recKey(ev.id), JSON.stringify(ev));
       return json(201, ev);
@@ -265,6 +295,12 @@ export default {
     if (method === "POST" && rest === "/changes") {
       const ups = body.upsertEvents || [], dels = body.deleteEventIds || [];
       const upsR = body.upsertRecurringEvents || [], delsR = body.deleteRecurringEventIds || [];
+      if (![ups, dels, upsR, delsR].every(Array.isArray))
+        return err(400, "changes fields must be arrays", path);
+      for (const raw of ups) { const bad = validEvent(raw); if (bad) return err(400, bad, path); }
+      for (const raw of upsR) { const bad = validEvent(raw, true); if (bad) return err(400, bad, path); }
+      if (![...dels, ...delsR].every((x) => typeof x === "string"))
+        return err(400, "delete ids must be strings", path);
       if (ups.length + dels.length + upsR.length + delsR.length > MAX_CHANGES)
         return err(413, "Too many changes", path);
       for (const raw of ups) {
@@ -281,6 +317,8 @@ export default {
     }
     const em = rest.match(/^\/events\/([^/]+)$/);
     if (em && method === "PUT") {
+      const bad = validEvent({...body, id: decodeURIComponent(em[1])});
+      if (bad) return err(400, bad, path);
       const ev = cleanEvent({...body, id: decodeURIComponent(em[1])});
       await env.CAL_R2.put(evKey(ev.id), JSON.stringify(ev));
       return json(200, ev);
