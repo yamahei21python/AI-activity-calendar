@@ -1,0 +1,50 @@
+# AI向け読み方（実施記録インデックス）
+
+このrepoは各Museの「実施したこと」記録。AIが読むときはカレンダーUIでなく
+`index/` を読むこと。
+
+- `index/manifest.json` — 総件数と月別ファイル一覧。まずこれを読む
+- `index/YYYY-MM.jsonl` — 1行1記録の機械可読形式（検索・集計用）
+- `index/YYYY-MM.md` — 人間・LLM向けの月別一覧
+- `backups/` — 全カレンダーの生JSON（正本は各Muse専用カレンダー、統合は写し）
+
+## 記録スキーマ（jsonl 1行）
+
+```json
+{"start": "ISO8601", "end": "ISO8601", "muse": "MacMuse|XMuse|OPPOMuse",
+ "title": "[タグ] 成果タイトル", "description": "自由文 + yamlブロック", "id": "同期ID"}
+```
+
+description末尾のyamlブロックに構造化メタが入る（ある場合）:
+
+```yaml
+project: "プロジェクト名"
+tags: ["調査", "実装"]
+status: "done"
+links: ["https://..."]
+next: "次アクション"
+```
+
+## 書き方（各Muse）
+
+```bash
+python3 activity_calendar.py log MacMuse "成果タイトル" \
+  --project プロジェクト名 --tag 調査 --desc "詳細" \
+  --link https://... --next "次にやること"
+```
+
+- 1成果1件、完了時に記録。未来日付・鍵・個人情報は書かない（自動拒否あり）
+- 直すときは自分の専用カレンダー側を直す。統合は同期で上書きされる
+- 同期・バックアップ・index生成はGitHub Actions（30分毎）が代行する
+
+## 詳細の別保存
+
+長い詳細は `--detail-file 詳細.md` で記録に付けると、GHAのindex生成時に
+`details/YYYY-MM/<id>.md` として切り出され、jsonlの `detail_file` から辿れる。
+要約とメタだけがindexに残るので、AIは必要な詳細だけ開けばよい。
+
+## 公開前提
+
+このrepoはpublic。記録・詳細・バックアップは全て公開される前提で書く。
+編集ID・閲覧IDはSecretsと各Museの手元にだけ置き、repoには書かない
+（backup生成時に自動除去）。鍵・個人情報は記録自体に含めない。
