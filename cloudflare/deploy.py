@@ -7,7 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path.home() / "workspace/custom-connectors/custom.cloudflare/bin"))
 from cloudflare_api import call
 
-ACCOUNT = "b5bd202c1b736c3a09527babe2f6307c"
+import os
+ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "b5bd202c1b736c3a09527babe2f6307c")
 WORKER = "ai-activity-calendar"
 BUCKET = "ai-activity-calendar"
 
