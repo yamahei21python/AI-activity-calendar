@@ -148,8 +148,8 @@ def cmd_log(args):
           "isAllDay": bool(args.all_day), "eventTypeId": src["color"]}
     api(base, "POST", f"/{src['id']}/events", ev)
     print(f"logged: [{args.muse}] {args.title} {start}..{end}")
-    if not args.no_sync:
-        cmd_sync(args)
+    if not args.no_sync and cfg.get("target_id"):
+        cmd_sync(args)  # target_idが無い配布先では同期しない（GHAが代行）
 
 
 def synced_id(muse, event_id):
