@@ -77,6 +77,27 @@ def main():
             for s in cfg["sources"]:
                 assert s["id"] not in text
             assert cfg["target_id"] not in text and "秘密の作業" not in text
+            # detail+メタ併用でもindexメタが残る / manifest安定
+            detail = td / "d.md"; detail.write_text("長い詳細")
+            run(env, "log", "MacMuse", "詳細付き", "--project", "p2", "--next", "次",
+                "--detail-file", str(detail), "--start", "2026-12-20T09:00+09:00")
+            run(env, "index", "--out", str(idx))
+            recs = [json.loads(x) for x in (idx / "2026-12.jsonl").read_text().splitlines()]
+            rec = [r for r in recs if r["title"] == "詳細付き"][0]
+            assert rec["project"] == "p2" and rec["next"] == "次" and rec["detail_file"], rec
+            man1 = (idx / "manifest.json").read_text()
+            run(env, "index", "--out", str(idx))
+            assert (idx / "manifest.json").read_text() == man1, "manifest must be stable"
+            # private書式ゆれ（引用符なし）も公開側へ出ない
+            body = json.dumps({"id": "pv1", "eventTitle": "書式ゆれprivate",
+                "description": "x\n```yaml\nvisibility: private\n```",
+                "startDate": "2026-12-20T10:00:00+09:00",
+                "endDate": "2026-12-20T11:00:00+09:00"}).encode()
+            req = urllib.request.Request(f"{BASE}/{mac}/events", data=body,
+                headers={"Content-Type": "application/json"}, method="POST")
+            urllib.request.urlopen(req)
+            run(env, "sync")
+            assert "書式ゆれprivate" not in run(env, "list")
             print("ALL TESTS PASSED")
         finally:
             srv.terminate()
