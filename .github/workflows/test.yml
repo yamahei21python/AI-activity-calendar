@@ -14,3 +14,4 @@ jobs:
           python-version: "3.12"
       - run: python3 tests/test_activity.py
       - run: node --check cloudflare/worker.js
+      - run: node tests/test_worker.mjs
