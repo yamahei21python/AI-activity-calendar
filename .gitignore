@@ -1,0 +1,7 @@
+config.json
+setup-output.txt
+sync-state.json
+.sync.lock
+__pycache__/
+test-data/
+test-config.json
