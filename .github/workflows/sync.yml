@@ -1,0 +1,40 @@
+name: activity-calendar-sync
+# 同期＋バックアップ＋AI用インデックス生成をGitHub Actionsで代行する。
+# 前提: public repo可（記録は公開前提、編集IDはSecretsのみ）。Secrets に ACTIVITY_CONFIG_JSON（config.jsonの中身）を登録。
+# バックアップからは編集ID・閲覧IDを除去済み。記録内容自体は公開される前提で書くこと。
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # 15分毎。public repoはGHA無料枠無制限
+  workflow_dispatch: {}
+concurrency:
+  group: activity-sync
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: sync + backup + index
+        env:
+          ACTIVITY_CONFIG_JSON: ${{ secrets.ACTIVITY_CONFIG_JSON }}
+        run: |
+          python3 activity_calendar.py sync
+          # backupは1時間毎だけ（履歴の膨らみ防止）。手動実行時は常に行う
+          if [ "$(date -u +%M)" -lt 15 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 activity_calendar.py backup --out backups --no-stamp
+          fi
+          python3 activity_calendar.py index --out index
+      - name: commit if changed
+        run: |
+          git config user.name "activity-calendar-bot"
+          git config user.email "activity-calendar-bot@users.noreply.github.com"
+          git add backups index details
+          git diff --cached --quiet || git commit -m "sync: $(date -u +%FT%TZ) [skip ci]"
+          git push
+      # 失敗時はGitHubの標準通知（メール）が飛ぶ。追加でIssue起票も可能。
