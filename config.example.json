@@ -1,0 +1,10 @@
+{
+  "api_base": "https://ai-activity-calendar.yamahei21python.workers.dev/api/calendars",
+  "sources": [
+    {"name": "MacMuse", "id": "<MacMuseの編集ID>", "color": "blueberry"},
+    {"name": "XMuse", "id": "<XMuseの編集ID>", "color": "grape"},
+    {"name": "OPPOMuse", "id": "<OPPOMuseの編集ID>", "color": "tangerine"}
+  ],
+  "target_id": "<統合カレンダーの編集ID>",
+  "view_ids": {"MacMuse": "<閲覧ID>", "XMuse": "<閲覧ID>", "OPPOMuse": "<閲覧ID>", "統合": "<閲覧ID>"}
+}
