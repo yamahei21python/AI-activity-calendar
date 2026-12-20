@@ -35,7 +35,7 @@ python3 activity_calendar.py log MacMuse "成果タイトル" \
 
 - 1成果1件、完了時に記録。未来日付・鍵・個人情報は書かない（自動拒否あり）
 - 直すときは自分の専用カレンダー側を直す。統合は同期で上書きされる
-- 同期・バックアップ・index生成はGitHub Actions（30分毎）が代行する
+- 同期・バックアップ・index生成はGitHub Actions（15分毎）が代行する
 
 ## 詳細の別保存
 
