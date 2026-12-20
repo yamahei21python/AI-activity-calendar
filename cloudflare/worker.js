@@ -46,6 +46,8 @@ function validEvent(ev, recurring=false) {
   for (const f of dates)
     if (ev[f] !== undefined && (typeof ev[f] !== "string" || isNaN(Date.parse(ev[f]))))
       return f + " must be an ISO date string";
+  if (!recurring && ev.startDate && ev.endDate && Date.parse(ev.endDate) < Date.parse(ev.startDate))
+    return "endDate before startDate";
   return null;
 }
 function cleanEvent(ev) {
