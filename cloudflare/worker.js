@@ -256,6 +256,8 @@ export default {
       return json(200, {id: meta.id});
     }
     if (method === "PATCH" && rest === "") {
+      if (body.name !== undefined && typeof body.name !== "string")
+        return err(400, "name must be a string", path);
       if (body.name) meta.name = clip(body.name, 200);
       await saveMeta(env, meta);
       return json(200, {name: meta.name});
@@ -288,7 +290,11 @@ export default {
       return json(201, ev);
     }
     if (method === "POST" && rest === "/team-members") {
+      if ((body.id !== undefined && typeof body.id !== "string") ||
+          (body.name !== undefined && typeof body.name !== "string"))
+        return err(400, "id/name must be strings", path);
       const member = pick(body, ["id","name"]);
+      member.name = clip(member.name || "", 200);
       member.id ??= String(Date.now()) + "-" + newId(6);
       meta.teamMembers = (meta.teamMembers || []).filter((x) => x.id !== member.id);
       meta.teamMembers.push(member);
