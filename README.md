@@ -80,3 +80,8 @@ backupから編集ID・閲覧IDを自動除去（実装・検証済み）、Secr
 **公開履歴の注意**: 一度public repoにcommitされた記録・詳細は、後でカレンダーから
 削除してもgit履歴に残り続ける。秘密を書かないことが前提で、万一混入したら
 該当鍵のローテーションが必須（履歴削除では消えない）。
+
+## privateの意味範囲と形式の前提
+- `--visibility private` は統合・index・backup（public repo）へ出ません。ただし専用カレンダーの閲覧リンク保持者とexport.csvからは読めます。完全な秘匿ではありません。
+- 繰り返し記録（recurring）はsync/index対象外です。記録は通常イベントで入れてください。
+- API直接記録の場合: idは一意に振る（再利用は上書き）、memberIdはteam-members登録済みIDと一致させる、日時は+09:00付きISO、メタyamlはdescription内の```yamlブロック、title500字・description10万字超は400で拒否されます。
