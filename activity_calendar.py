@@ -182,9 +182,13 @@ def parse_meta(desc):
 def is_private(desc):
     if not isinstance(desc, str):
         return True  # 型が壊れた記録は公開側へ出さない
-    meta = parse_meta(desc)
-    if "visibility" in meta:
-        return str(meta["visibility"]).strip().lower() != "public"
+    vals = []
+    for block in re.findall(r"```yaml\n(.*?)\n```", desc, re.S):
+        for line in block.splitlines():
+            if line.strip().startswith("visibility:"):
+                vals.append(line.split(":",1)[1].strip().strip("\"'").lower())
+    if vals:
+        return any(v != "public" for v in vals)
     # メタとして読めない形でvisibilityに言及していたら安全側（非公開）に倒す
     return bool(re.search(r"visibility\s*[:=]\s*[\"']?private", desc, re.I))
 
@@ -237,6 +241,8 @@ def cmd_sync(args):
 
 def cmd_list(args):
     cfg = load(); base = cfg["api_base"]
+    if not cfg.get("target_id"):
+        raise SystemExit("target_id is empty: use the integrated view link")
     data = api(base, "GET", f"/{cfg['target_id']}/events")
     cal = api(base, "GET", f"/{cfg['target_id']}")["calendar"]
     members = {m["id"]: m["name"] for m in cal.get("teamMembers") or []}
@@ -246,6 +252,8 @@ def cmd_list(args):
 
 def cmd_backup(args):
     cfg = load(); base = cfg["api_base"]
+    if not cfg.get("target_id"):
+        raise SystemExit("target_id is empty: backup is done by GitHub Actions")
     out = Path(args.out or ROOT / "backups"); out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(JST).strftime("%Y%m%d-%H%M%S")
     targets = [(x["name"], x["id"]) for x in cfg["sources"]] + [("統合", cfg["target_id"])]
