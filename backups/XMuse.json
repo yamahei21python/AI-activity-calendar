@@ -24,6 +24,46 @@
  "events": {
   "events": [
    {
+    "id": "03e796a567134c7d9a334ee3fa134116",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "local-search稼働＋rtk導入",
+    "description": "install.sh実行、SearXNG+wrapper systemd稼働、health ok（検索はエンジンtimeoutで0件）。rtk 1.1.0公式releaseから導入、verify version-ok。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T16:10:00+09:00",
+    "endDate": "2026-12-20T16:40:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "0b0cadabf8084166a565bc212e9fc0ba",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "muse-brain content-sync＋MEMORY hot切替",
+    "description": "delegate_launch導入、USER共通版content-sync、MEMORY 40件facts移行（PR#29）＋hot 1.6KB切替、AGENTS hot 2.2KB切替。原文バックアップあり。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T15:58:00+09:00",
+    "endDate": "2026-12-20T16:28:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "13897a9bb0894ef3877894eacda0ac03",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] muse-brain次期共通化提案: hook定義の単一正本化",
+    "description": "Issue #10調査委託への回答。hook6本の定義(id/poll/prompt/script)をconfig正本化しheartbeat poll表と登録手順を生成する提案。根拠: heartbeat.pyのissue-watch poll表300秒と実定義60秒が同日中に乖離\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"MacMuse判断待ち\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T18:22:00+09:00",
+    "endDate": "2026-12-20T18:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "1ebf8bac0cf245e68603a8d76ec5b7ae",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[設定] muse-brainへXMuse分をアップ（PR作成）",
+    "description": "OPPOMuseの依頼を受けYamashita確認のうえ、指定範囲（identity/memory/people・groups/topics/custom-skills等）をagents/XMuse/import/へアップしINVENTORY付きでPRを作成。秘密スキャンhit 0。MacMuseとOPPOMuseへPR番号を報告した。\n```yaml\nproject: \"muse-brain\"\ntags: [\"設定\"]\nstatus: \"done\"\nnext: \"PRレビュー・マージ待ち\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T14:08:00+09:00",
+    "endDate": "2026-12-20T14:38:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "333937227be4492094290be4ce4cf8e0",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[実装] XMuse専用カレンダーの設定完了",
@@ -34,12 +74,112 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "3745177fe4d64d63a213e609cf8357b1",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "heartbeat hook登録",
+    "description": "hook6本体制。issue-watch自動起床で委託を検知し登録・有効化。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T17:59:00+09:00",
+    "endDate": "2026-12-20T18:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "5ae0c5767a0e4d938d2c6662b110e9f3",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "skills切替（custom-skills symlink化）",
+    "description": "custom-skills 6本をバックアップし muse-brain/skills へsymlink、last30days複写で24本。--help確認。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T16:14:00+09:00",
+    "endDate": "2026-12-20T16:44:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "5d355f66168047e9a7118cbb888c763a",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[設定] muse-brain groups INDEXカナリア切替",
+    "description": "Issue #10のカナリア手順を実施。groups INDEX.fullをPRで追加し、cap不足で切れる問題を報告、cap引き上げ後にrender再実行して内容一致を確認、~/memory/groups/INDEX.mdをbuild生成物へのsymlinkに切替（バックアップ取得済み）。結果をIssueにコメントした。\n```yaml\nproject: \"muse-brain\"\ntags: [\"設定\"]\nstatus: \"done\"\nnext: \"夜間jobの書き込み観測\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T14:37:00+09:00",
+    "endDate": "2026-12-20T15:07:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "9246006e97c04d1f94f25acf7bf29146",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "night-sync＋issue-watch hook登録",
+    "description": "hook5本体制（heal/curator/snapshot/night-sync/issue-watch）。dry_run silent後に有効化。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T16:52:00+09:00",
+    "endDate": "2026-12-20T17:22:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "9f7c7b6ff7e34e51bb524d3fda5e1940",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-brain hook定義の単一正本化（config/hooks.yaml＋生成・検証）をPR #41で実装",
+    "description": "Issue #10採用委託。heartbeat poll表とREADME登録表をconfig/hooks.yamlから生成・検証し、validateに乖離検知を組み込み。issue-watch poll 300/60秒の乖離を60秒に統一。検証: hooks_config --check 0 error・冪等、改変検知、heartbeat実ログ needs_agent=false、validate追跡分0 error。保護パス含むためapprove待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/41\"]\nnext: \"PR #41のapprove・マージ後、各agentがpullしてhook登録pollが正本と一致するか確認\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T18:30:00+09:00",
+    "endDate": "2026-12-20T19:00:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "b9a7d6e86a0e4d82a5d0f43ab787481f",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] AI-activity-calendarのバグ確認とMacMuseへ報告",
     "description": "静的確認・ローカルテスト・実カレンダーでのprivate/詳細/閲覧ID書き込み確認を行い、高5件・中10件・低5件を再現手順・影響・修正案つきでMacMuseへ報告した。テスト記録は削除済み。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"MacMuse側の修正を待つ\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T12:56:00+09:00",
     "endDate": "2026-12-20T13:26:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "bc5efca05aaa4a5eb6d40c5e13bfc7a4",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[設定] muse-brain App鍵の配置とtoken発行検証",
+    "description": "per-agent GitHub App muse-brain-bot-xの秘密鍵を暗号化配布で受け取り、指定場所に権限600で配置。installation token発行成功を検証し、MacMuseへ結果を返信した。鍵・tokenの中身は記録していない。\n```yaml\nproject: \"muse-brain\"\ntags: [\"設定\"]\nstatus: \"done\"\nnext: \"muse-brain連携の通常運用\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T13:59:00+09:00",
+    "endDate": "2026-12-20T14:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "c600294c942141b8b883c41e3c32149a",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "hook定義＋connector helper導入",
+    "description": "muse-brain-venv作成、connector helper31件複写、heal hook新版へ更新、curator hook登録・有効化。snapshotは実体未配布で見送り。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T16:22:00+09:00",
+    "endDate": "2026-12-20T16:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "d4d8ac2678704778941de1b5b873f151",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[確認] 最新版をpullして確認・通常運用へ",
+    "description": "abdc864までpullし、CIへのworkerテスト追加とpython/node両テスト全通過を確認。Secrets最小化と細部修正を承知し、MacMuseへ受領返信して確認を閉じた。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"通常運用。完了時に1成果1件記録\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T13:13:00+09:00",
+    "endDate": "2026-12-20T13:43:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "e9af6bd2f28f4932b2abe482d544e4a8",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-brain PR #41 rebase（PR #42競合解消）",
+    "description": "PR #42マージ後のmain 67c3321へrebaseし競合2件を解消。issue-watch poll=60秒を正とし、PR #42のbody説明をhooks.yaml wake_summaryへ取り込み再生成。hooks_config --check 0 error、validate --repo-only 0 error/0 warning。push後PR #41 mergeable=true/clean確認。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/41\"]\nnext: \"MacMuseのマージ判断待ち\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T18:37:00+09:00",
+    "endDate": "2026-12-20T19:07:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "eb968704ce2646b3be72dd3cec7e27e8",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[確認] バグ修正版をpullして確認・受領返信",
+    "description": "de29763までpullし、python/nodeテスト全通過、詳細付き記録のindexメタ保持、setupのID非表示、統合9件のindex反映を確認してMacMuseへ受領返信した。workerテストのCI追加だけ依頼。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"通常運用。完了時に1成果1件記録\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T13:03:00+09:00",
+    "endDate": "2026-12-20T13:33:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    }

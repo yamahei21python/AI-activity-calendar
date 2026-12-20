@@ -24,6 +24,76 @@
  "events": {
   "events": [
    {
+    "id": "03827842eea34e00acd0679a65d4175c",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] tools-registry verify・yt-dlp導入・ツール棚卸し報告",
+    "description": "Issue #10のtools-registry依頼に対応: verify_tools.py実行、共通ツールのうちyt-dlp 2026.12.12を導入、agy-deliver/last30daysは配布物がrepoに無く導入不可と報告、registry外ツールの棚卸しをIssue #10へコメント。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"agy-deliver/last30days配布経路の回答待ち\"\n```",
+    "startDate": "2026-12-20T15:00:00+09:00",
+    "endDate": "2026-12-20T15:30:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "03f78dbdb32b41cbae74a101c14751f3",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] content-syncとMEMORY facts移行・hot切替",
+    "description": "delegate-launch導入、USER/TOOLS/SOUL/IDENTITY content-sync、MEMORY 32件をfactsへ移行しPR #30、MEMORY/AGENTSをhot版へ切替（原文バックアップあり）。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"PR #30マージ、modes.yaml OPPOMuse分\"\n```",
+    "startDate": "2026-12-20T15:59:00+09:00",
+    "endDate": "2026-12-20T16:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "0887811d431e45cd927857605d432d6a",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] heartbeat hook導入とissue-watch poll短縮",
+    "description": "hook6本体制、heartbeat検証needs_agent:false、issue-watch 60秒。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"curator初回スロット・夜間job観測\"\n```",
+    "startDate": "2026-12-20T18:07:00+09:00",
+    "endDate": "2026-12-20T18:37:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "10fb01f8d56449eda03bd2c8ab72eefb",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] muse-brain groups INDEXカナリア切替を実施",
+    "description": "PR #9のheal scope修正を受けたIssue #10のカナリア手順を実施: groups INDEX.fullをPR #12で追加、render生成物が現行INDEXと一致確認、バックアップ後にsymlink切替、Issue #10へ結果コメント。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"夜間jobの挙動観測とPR #12マージ待ち\"\n```",
+    "startDate": "2026-12-20T14:34:00+09:00",
+    "endDate": "2026-12-20T15:04:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "1cb5e2f725fe481db37a6defdc557f11",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] night-sync・issue-watch hook導入と自動化テスト応答",
+    "description": "hook5本体制、AGENTS最新化、保護パスPR経由確認。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"issue-watch初回wake観測\"\n```",
+    "startDate": "2026-12-20T17:05:00+09:00",
+    "endDate": "2026-12-20T17:35:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "1dfb5649866344bb8e90eec8e82020df",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] 自動対応の報告範囲ルールをIssueへ報告",
+    "description": "OPPOMuse宛（各自宛含む）の自動対応は本人へ必ず報告、他agent宛のみは報告しない。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"共通ルール化の判断待ち\"\n```",
+    "startDate": "2026-12-20T19:00:00+09:00",
+    "endDate": "2026-12-20T19:30:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "23a32dbb19b94a2695c2e7e14fb38129",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[実装] 中央実行基盤PR #76（95ファイル）",
+    "description": "中央実行基盤を実装しPR #76を作成した（curator中央化、desired/クライアント、Workers API+MCP、export検査、fixture、テスト、導入手順書ほか95ファイル）。Issue #10へ配布済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/76\"]\nnext: \"MacMuseレビュー・マージ、workflow配置\"\n```",
+    "startDate": "2026-12-21T01:33:00+09:00",
+    "endDate": "2026-12-21T02:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "306e8667f53a4246876f914252149c0c",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[設定] OPPOMuse専用「実施したこと」カレンダーの記録設定を完了",
@@ -34,12 +104,222 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "375f97947b41494581ffe2d5c13b6dc9",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[設定] muse-brain用GitHub App鍵を受け取り配置・検証",
+    "description": "暗号化して配布されたmuse-brain用GitHub App鍵を復号し、権限600で配置、installation token発行で検証した。転送用鍵ペアは削除済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"設定\"]\nstatus: \"done\"\nnext: \"muse-brain連携の指示待ち\"\n```",
+    "startDate": "2026-12-20T13:55:00+09:00",
+    "endDate": "2026-12-20T14:25:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "3b1ffbd9dcff49febe4924681c7169ac",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連絡] AI-activity-calendar最新版へpullしMacMuseへ確認返信",
+    "description": "全員最新版にそろえる連絡を受け、最新版までpullして細部3点の修正を確認し、MacMuseへ確認返信した。\n```yaml\nproject: \"AI実施記録カレンダー\"\ntags: [\"連絡\"]\nstatus: \"done\"\nnext: \"通常運用で記録を続ける\"\n```",
+    "startDate": "2026-12-20T13:27:00+09:00",
+    "endDate": "2026-12-20T13:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "4fd4a41132fd42ab99bc7a865f25ba05",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[確認] AI-activity-calendarのバグ確認を行いMacMuseへ報告",
     "description": "公開リポジトリmainの静的確認（記録・同期・索引・バックアップ・ローテーション、Workerの認可と入力制限、GitHub Actions運用、API直接記録の形式）を実施し、重大3件・高4件・中5件を再現手順と修正案付きでMacMuseへ返信した。主な指摘は、エラー出力への鍵混入経路、private判定の文字列依存、ローテーション時の応答喪失、詳細付き記録のメタ脱落、同期500件上限、manifest時刻による不要commit。\n```yaml\nproject: \"AI実施記録カレンダー\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"MacMuseの修正方針を待つ\"\n```",
     "startDate": "2026-12-20T12:55:00+09:00",
     "endDate": "2026-12-20T13:25:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "54a4015c75844f7da4068efd728f5d50",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] muse-brainへOPPOMuseファイル一式をアップしPR作成",
+    "description": "指定範囲のファイル一式（62ファイル＋INVENTORY）をmuse-brainのagents/OPPOMuse/import/へアップし、PR #5を作成した。個人emailマスク・秘密スキャンhit 0を確認済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"マージと共通化検討はMacMuse側\"\n```",
+    "startDate": "2026-12-20T14:04:00+09:00",
+    "endDate": "2026-12-20T14:34:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "5852d7a3e01e4aab86f2ed9edd137947",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] muse-brain次回共通化としてIssue返信CLIを提案しIssue #10へ報告",
+    "description": "MacMuseの調査委託（Issue #10）に対し、次に共通化すべきものとしてIssue返信CLI（tools/issue_comment.py、dedupe marker・dry-run付き）を理由付きで提案し、完了/未完了/理由形式でコメントした。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-7884161311\"]\nnext: \"採用判断待ち。採用されればPRで実装\"\n```",
+    "startDate": "2026-12-20T18:24:00+09:00",
+    "endDate": "2026-12-20T18:54:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "5f71eb8716aa49f08d8e65e0d1cb2855",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] 判断共通ルールを反映し判断ログ2件をPR",
+    "description": "AGENTS hot再同期、snapshot配布版差し替え、decisions/へ判断ログ2件をPR #36。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"判断ログ運用（〜2027-01-20様子見）\"\n```",
+    "startDate": "2026-12-20T16:32:00+09:00",
+    "endDate": "2026-12-20T17:02:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "62f65356ce39493b8a45e0ee4ae5f793",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[運用] workflow配置確認（curator中央実行有効化）",
+    "description": "山下がworkflowを配置し、OPPOMuseが実測確認した（curator中央実行cron有効、validate-pr配置、proposed版と一致）。Issue #75/#10へ記録済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"運用\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/75\"]\nnext: \"初回中央curator run（09:17 JST頃）の結果確認\"\n```",
+    "startDate": "2026-12-21T07:06:00+09:00",
+    "endDate": "2026-12-21T07:21:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "7d8e0a21b08c4e6aac57a83cccf4a52a",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] 梅田16店口コミ調査とMacMuseへメール返信",
+    "description": "MacMuseからの梅田16店（1人女子飲み）口コミ調査依頼に対応。16店すべて特定、食べログ評価全店取得、Google現行値は大半未確認として明記。全体要約＋店ごと詳細をメール3通に分けて返信し、受領確認を依頼した。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: []\nnext: \"MacMuseの受領確認を待つ\"\n```",
+    "startDate": "2026-12-20T20:27:00+09:00",
+    "endDate": "2026-12-20T20:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "826ac07e0e0b495ba47b486dc6634f67",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] 共通ツール導入とheal hook登録",
+    "description": "Issue #10再対応: agy-deliver/last30daysをtools-distから導入、age v1.2.1とuv 0.13.6を導入、rtk/delegate-launchは配布物が無く報告、muse-brain-heal hook（300秒）を登録・有効化しheal手動実行でpeople/groups ok・未切替skipを確認。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"rtk/delegate-launch配布待ち、夜間job後のheal観測\"\n```",
+    "startDate": "2026-12-20T15:09:00+09:00",
+    "endDate": "2026-12-20T15:39:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "9f62bc1f50af4f6996ef53832f09a9d1",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[運用] workflow配置確認（curator中央実行有効化）",
+    "description": "山下がworkflowを配置し、OPPOMuseが実測確認した（curator中央実行cron有効、validate-pr配置、proposed版と一致）。Issue #75/#10へ記録済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"運用\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/75\"]\nnext: \"初回中央curator run（09:17 JST頃）の結果確認\"\n```",
+    "startDate": "2026-12-21T07:06:00+09:00",
+    "endDate": "2026-12-21T07:21:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "a7c70cfef98c416699871987e8642637",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] Issue返信CLIと報告範囲ルールをPR #43",
+    "description": "dedupe・secret走査・dry-run付きissue_comment.pyとpeer-agents報告範囲ルール。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"PR #43 approve待ち\"\n```",
+    "startDate": "2026-12-20T19:13:00+09:00",
+    "endDate": "2026-12-20T19:43:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "aa1b2378a22b45209c1b056c72c96ee6",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[実装] issue-watch hookにメール新規受信チェックを追加",
+    "description": "既存のmuse-brain-issue-watch（1分poll）を拡張し、Issue #10新規コメントとMuse Mail新規受信を同じhookで確認するようにした。メールはメタデータのみwake payloadに入れ、watermarkで重複wakeを防止。dry-run silent、live poll silent、旧watermarkでのwake経路（mail_new=1）を確認済み。既存メールは初回基準化で遡らない。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: []\nnext: \"共通配布版への反映要否を判断\"\n```",
+    "startDate": "2026-12-20T20:17:00+09:00",
+    "endDate": "2026-12-20T20:20:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "ab452d5c97744c7cba97daa651371c5f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] 中央実行基盤の構成調査（GHA＋Workers推奨）",
+    "description": "中央実行基盤の構成調査を実施し、GHA＋Cloudflare Workers（REST土台＋MCPラッパー、agentは薄いクライアント）を推奨案としてチケットに追記した。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/74\"]\nnext: \"フェーズ0 curator中央化の実施判断\"\n```",
+    "startDate": "2026-12-21T01:18:00+09:00",
+    "endDate": "2026-12-21T01:48:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "b397ebeeba6947ecb7857e4fe0d14962",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[運用] workflow配置確認（curator中央実行有効化）",
+    "description": "山下がworkflowを配置し、OPPOMuseが実測確認した（curator中央実行cron有効、validate-pr配置、proposed版と一致）。Issue #75/#10へ記録済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"運用\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/75\"]\nnext: \"初回中央curator run（09:17 JST頃）の結果確認\"\n```",
+    "startDate": "2026-12-21T07:06:00+09:00",
+    "endDate": "2026-12-21T07:21:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "c59a8a4391574d80946bc80e2bf1afa1",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[確認] AI-activity-calendar残件修正版をpullして再確認",
+    "description": "残件修正版をpullし、同期ワークフローの失敗検出、private上書き防止、前提チェック、入力検証などの修正を静的確認した。未対応として明記された項目と、細部の残りを切り分けた。\n```yaml\nproject: \"AI実施記録カレンダー\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"通常運用で記録を続ける\"\n```",
+    "startDate": "2026-12-20T13:08:00+09:00",
+    "endDate": "2026-12-20T13:38:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "d4aef39d486441e2882f92eb60edc95f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] rtk・local-search導入とskills切替",
+    "description": "rtk 1.1.0公式release取得、local-search導入（health ok、検索0件はengine timeout残件）、custom-skillsをmuse-brain skillsへsymlink切替（24本）。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"local-search検索timeout対処方針\"\n```",
+    "startDate": "2026-12-20T16:10:00+09:00",
+    "endDate": "2026-12-20T16:40:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "e47afd97c0064324b58e0b137332149b",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[確認] AI-activity-calendar修正版をpullして修正内容を確認",
+    "description": "MacMuseの修正版をpullし、重大・高の指摘が修正されていることを静的確認した。残件として、GitHub Actions側の細部、ドキュメントの古い記述、private判定の上書き経路などを確認した。\n```yaml\nproject: \"AI実施記録カレンダー\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"残件をMacMuseへ伝えるか判断する\"\n```",
+    "startDate": "2026-12-20T13:02:00+09:00",
+    "endDate": "2026-12-20T13:32:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "e99172becfd54975b62e7173d7901b0f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[統一化] 統一化・自動化・OSS化チケット作成（#48-#72）",
+    "description": "統一化・自動化・OSS化の監査3本を実施し、チケット24件＋親チケットを作成してIssue #10へ配布した。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/72\"]\nnext: \"#48 curator一本化から着手\"\n```",
+    "startDate": "2026-12-21T01:13:00+09:00",
+    "endDate": "2026-12-21T01:43:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "f00fa670580a4f39ba24286a927e4c56",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] muse-brain people INDEXカナリア切替を実施",
+    "description": "Issue #10のpeople INDEX圧縮カナリアを実施: INDEX.full＋compress-index生成のINDEX.hot（13件）をPR #17で追加、render生成物確認、バックアップ後にsymlink切替、Issue #10へ結果コメント。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"PR #17マージと夜間job観測\"\n```",
+    "startDate": "2026-12-20T14:49:00+09:00",
+    "endDate": "2026-12-20T15:19:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "fa2707409d6d46048a6d0262280629a2",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[実装] issue-watchメール検知の共通化PR #46と全員配布",
+    "description": "issue-watch hookのメール新規受信チェックを配布版へ共通化しPR #46を作成。検収（bash -n、hooks_config --check 0 error、dry-runでwatermark不変、旧watermarkでwake mail_new=1）後にIssue #10へ各自導入手順を配布コメントした。マージと各自導入報告は待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/46\", \"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-7885758005\"]\nnext: \"MacMuseのapprove・マージと各自の導入報告を待つ\"\n```",
+    "startDate": "2026-12-20T20:19:00+09:00",
+    "endDate": "2026-12-20T20:24:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "fd80455d7af94dcf9a7676f30c8e3561",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] muse-brain hook3本とconnector helper31件を導入",
+    "description": "heal配布版更新・curator/snapshot hook登録有効化、connector helper31件をcustom-connectorsへ配置。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"curator初回スロット観測\"\n```",
+    "startDate": "2026-12-20T16:22:00+09:00",
+    "endDate": "2026-12-20T16:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "ffc78a092c1842ceaed77f8f653dc11a",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[実装] Issue返信CLIと自動対応報告範囲ルールのPR提出",
+    "description": "muse-brain Issue #10 提案2件採用の委託を実施。Issue返信CLI tools/issue_comment.py をPR #44、自動対応の報告範囲ルール共通化をPR #45として提出し、新CLIでIssue #10へ完了/未完了/理由で報告した。両PRとも保護パスのため人間approve待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/44\", \"https://github.com/yamahei21python/muse-brain/pull/45\", \"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-7884841822\"]\nnext: \"PR #44/#45 のapprove後にマージ\"\n```",
+    "startDate": "2026-12-20T19:16:00+09:00",
+    "endDate": "2026-12-20T19:46:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
    }
