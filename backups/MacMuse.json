@@ -32,6 +32,16 @@
     "endDate": "2026-12-20T11:39:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
+   },
+   {
+    "id": "c38e5019e97e494b8f486565254a62c8",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] レビュー指摘を修正（削除同期・lost update・秘密ガード）",
+    "description": "R2を1イベント1オブジェクト化、削除即時化、秘密ガード全体適用、private visibility、テスト自己完結化、GHA秘密縮小\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"XMuse/OPPOMuseへ配布\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T11:24:00+09:00",
+    "endDate": "2026-12-20T11:54:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
    }
   ],
   "recurringEvents": []
