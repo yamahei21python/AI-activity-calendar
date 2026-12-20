@@ -34,10 +34,13 @@ jobs:
         run: |
           git config user.name "activity-calendar-bot"
           git config user.email "activity-calendar-bot@users.noreply.github.com"
+          mkdir -p backups index details
           git add backups index details
-          git diff --cached --quiet || git commit -m "sync: $(date -u +%FT%TZ) [skip ci]"
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "sync: $(date -u +%FT%TZ) [skip ci]"
           for i in 1 2 3; do
-            git push && break
+            if git push; then exit 0; fi
             git pull --rebase origin main
           done
+          echo "push failed" >&2; exit 1
       # 失敗時はGitHubの標準通知（メール）が飛ぶ。追加でIssue起票も可能。
