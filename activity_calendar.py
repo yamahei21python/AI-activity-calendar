@@ -240,7 +240,15 @@ def cmd_index(args):
         month = str(e.get("startDate"))[:7]
         if not re.fullmatch(r"\d{4}-\d{2}", month): month = "unknown"
         safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", str(e.get("id")))
-        rec = {"start": e.get("startDate"), "end": e.get("endDate"),
+        try:
+            dur = int((datetime.fromisoformat(str(e.get("endDate")).replace("Z", "+00:00"))
+                       - datetime.fromisoformat(str(e.get("startDate")).replace("Z", "+00:00"))
+                       ).total_seconds() // 60)
+        except Exception:
+            dur = None
+        rec = {"schema_version": 1, "actor": members.get(e.get("memberId"), "?"),
+               "occurred_at": e.get("startDate"), "duration_minutes": dur,
+               "start": e.get("startDate"), "end": e.get("endDate"),
                "muse": members.get(e.get("memberId"), "?"),
                "title": e.get("eventTitle", ""), "description": summary,
                "project": meta.get("project"), "tags": meta.get("tags") or [],
