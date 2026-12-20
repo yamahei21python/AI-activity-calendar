@@ -32,17 +32,19 @@
 - ローカルで作成→記録→同期→冪等→追加→構造化→index→詳細切り出し→backup除去まで検証
 - 置き場所：~/workspace/muse-activity-calendar/（README / AI-README / workflow）
 
+### デプロイ済み（2026-12-20）
+- R2改修を選択し、Cloudflare Workersへデプロイ完了:
+  https://ai-activity-calendar.yamahei21python.workers.dev
+- 専用3つ＋統合1つ作成済み。作成機能は無効化（403確認済み）
+- 最初の記録を詳細付きで投入し、統合への反映を確認
+- public repo `yamahei21python/AI-activity-calendar` 作成・Secrets登録済み
+- GHA初回実行成功（index / details / backups 生成・commit、編集ID混入なし確認）
+
 ## 決まってないこと
 
-1. **カレンダーのデプロイ先**（最重要）
-   - R2改修して既存Cloudflare権限でデプロイ（おすすめ、あなたの作業なし）
-   - KV権限をトークンに追加してWorkers+KV版をそのままデプロイ
-   - BCalendar本家に4つ作る（デプロイ不要、閲覧ID複製可の弱点）
-2. **public repoの作成**：名前 `muse-activity-calendar` でいいか。作成は承認カードが要る
-3. **Secrets登録**：カレンダー作成後に編集ID入り設定を登録（誰がやるか含め）
-4. **各Museへの配布**：自分の編集ID＋統合閲覧ID＋記録ルールをMuse Mailで個別送信
-   （OPPOMuseへの受領返信も未送信）
-5. **あなたの記録**：山下専用カレンダーも入れるか
-6. **通知**：新記録の即時通知が要るか、朝に統合確認で足りるか
-7. **記録漏れ対策**：週次相互確認をやるか
-8. **引退Museのアーカイブ扱い**、年次アーカイブ（将来課題）
+1. **各Museへの配布**：自分の編集ID＋統合閲覧ID＋記録ルールをMuse Mailで個別送信
+   （OPPOMuseへの受領返信も未送信、山下の送信承認待ち）
+2. **あなたの記録**：山下専用カレンダーも入れるか
+3. **通知**：新記録の即時通知が要るか、朝に統合確認で足りるか
+4. **記録漏れ対策**：週次相互確認をやるか
+5. **引退Museのアーカイブ扱い**、年次アーカイブ（将来課題）
