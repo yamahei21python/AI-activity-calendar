@@ -1,8 +1,8 @@
 {
- "total": 9,
+ "total": 35,
  "months": {
   "2026-12": {
-   "count": 9,
+   "count": 35,
    "files": [
     "2026-12.md",
     "2026-12.jsonl"
