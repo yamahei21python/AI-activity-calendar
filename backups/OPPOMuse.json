@@ -2,9 +2,7 @@
  "calendar": {
   "name": "OPPOMuse 実施したこと",
   "createdAt": "2026-12-20T02:09:40.261Z",
-  "updatedAt": "2026-12-20T02:09:40.261Z",
-  "readAt": "2026-12-20T02:09:40.261Z",
-  "teamMembers": [],
+  "updatedAt": "2026-12-20T02:22:26.880Z",
   "settings": {
    "time": {
     "timezone": "Asia/Tokyo",
@@ -15,7 +13,8 @@
     "language": "ja",
     "browserLocale": "ja-JP"
    }
-  }
+  },
+  "teamMembers": []
  },
  "events": {
   "events": [],

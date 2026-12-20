@@ -2,9 +2,7 @@
  "calendar": {
   "name": "XMuse 実施したこと",
   "createdAt": "2026-12-20T02:09:38.798Z",
-  "updatedAt": "2026-12-20T02:09:38.798Z",
-  "readAt": "2026-12-20T02:09:38.798Z",
-  "teamMembers": [],
+  "updatedAt": "2026-12-20T02:22:21.832Z",
   "settings": {
    "time": {
     "timezone": "Asia/Tokyo",
@@ -15,7 +13,8 @@
     "language": "ja",
     "browserLocale": "ja-JP"
    }
-  }
+  },
+  "teamMembers": []
  },
  "events": {
   "events": [],

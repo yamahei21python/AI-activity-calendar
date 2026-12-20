@@ -2,15 +2,7 @@
  "calendar": {
   "name": "MacMuse 実施したこと",
   "createdAt": "2026-12-20T02:09:37.459Z",
-  "updatedAt": "2026-12-20T02:09:55.953Z",
-  "readAt": "2026-12-20T02:09:37.459Z",
-  "teamMembers": [
-   {
-    "id": "m-208c42628306",
-    "name": "MacMuse",
-    "email": ""
-   }
-  ],
+  "updatedAt": "2026-12-20T02:22:18.773Z",
   "settings": {
    "time": {
     "timezone": "Asia/Tokyo",
@@ -21,7 +13,13 @@
     "language": "ja",
     "browserLocale": "ja-JP"
    }
-  }
+  },
+  "teamMembers": [
+   {
+    "id": "m-208c42628306",
+    "name": "MacMuse"
+   }
+  ]
  },
  "events": {
   "events": [

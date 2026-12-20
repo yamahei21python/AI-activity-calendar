@@ -2,25 +2,7 @@
  "calendar": {
   "name": "統合（全Muse実施したこと）",
   "createdAt": "2026-12-20T02:09:41.555Z",
-  "updatedAt": "2026-12-20T02:10:26.242Z",
-  "readAt": "2026-12-20T02:09:41.555Z",
-  "teamMembers": [
-   {
-    "id": "m-208c42628306",
-    "name": "MacMuse",
-    "email": ""
-   },
-   {
-    "id": "m-e648aa150d6d",
-    "name": "XMuse",
-    "email": ""
-   },
-   {
-    "id": "m-bfe4a55542ce",
-    "name": "OPPOMuse",
-    "email": ""
-   }
-  ],
+  "updatedAt": "2026-12-20T02:22:12.039Z",
   "settings": {
    "time": {
     "timezone": "Asia/Tokyo",
@@ -31,7 +13,21 @@
     "language": "ja",
     "browserLocale": "ja-JP"
    }
-  }
+  },
+  "teamMembers": [
+   {
+    "id": "m-208c42628306",
+    "name": "MacMuse"
+   },
+   {
+    "id": "m-e648aa150d6d",
+    "name": "XMuse"
+   },
+   {
+    "id": "m-bfe4a55542ce",
+    "name": "OPPOMuse"
+   }
+  ]
  },
  "events": {
   "events": [
