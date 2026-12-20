@@ -23,7 +23,7 @@ config.json (権限600、共有しない):
   python3 activity_calendar.py sync             # 統合へ反映（変更時のみ書く）
   python3 activity_calendar.py list             # 統合の中身を表示
 """
-import argparse, fcntl, hashlib, json, os, re, sys, time, urllib.request, uuid
+import argparse, fcntl, hashlib, json, os, re, sys, time, urllib.error, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,19 +33,24 @@ JST = timezone(timedelta(hours=9))
 MUSES = [("MacMuse", "blueberry"), ("XMuse", "grape"), ("OPPOMuse", "tangerine")]
 
 
-def api(base, method, path, body=None):
+def api(base, method, path, body=None, retry=True):
     req = urllib.request.Request(
         base.rstrip("/") + path, method=method,
         data=json.dumps(body).encode() if body is not None else None,
         headers={"Content-Type": "application/json", "User-Agent": "activity-calendar/1"})
     last = None
-    for attempt in range(4):  # 一時的な接続切断に備えて再試行（冪等な操作のみ使う）
+    for attempt in range(4 if retry else 1):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read()
                 return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as e:
+            if e.code < 500:
+                raise SystemExit(f"API {method} {path} -> HTTP {e.code}: {e.read().decode('utf-8','replace')[:300]}")
+            last = e
         except Exception as e:
-            last = e; time.sleep(2 ** attempt)
+            last = e
+        time.sleep(2 ** attempt)
     raise last
 
 
@@ -57,19 +62,20 @@ def load():
 
 
 def save(cfg):
-    CONFIG.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
-    CONFIG.chmod(0o600)
+    fd = os.open(CONFIG, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(json.dumps(cfg, ensure_ascii=False, indent=1))
 
 
 def cmd_setup(args):
     base = args.api_base
     cfg = {"api_base": base, "sources": [], "target_id": None, "view_ids": {}}
     for name, color in MUSES:
-        cal = api(base, "POST", "", {"name": f"{name} 実施したこと"})
+        cal = api(base, "POST", "", {"name": f"{name} 実施したこと"}, retry=False)
         cfg["sources"].append({"name": name, "id": cal["id"], "color": color})
         cfg["view_ids"][name] = cal["viewOnlyId"]
         print(f"{name}: edit={cal['id']} view={cal['viewOnlyId']}")
-    cal = api(base, "POST", "", {"name": "統合（全Muse実施したこと）"})
+    cal = api(base, "POST", "", {"name": "統合（全Muse実施したこと）"}, retry=False)
     cfg["target_id"] = cal["id"]
     cfg["view_ids"]["統合"] = cal["viewOnlyId"]
     print(f"統合: edit={cal['id']} view={cal['viewOnlyId']}")
@@ -81,7 +87,7 @@ def cmd_add(args):
     cfg = load(); base = cfg["api_base"]
     if any(x["name"] == args.name for x in cfg["sources"]):
         raise SystemExit(f"already exists: {args.name}")
-    cal = api(base, "POST", "", {"name": f"{args.name} 実施したこと"})
+    cal = api(base, "POST", "", {"name": f"{args.name} 実施したこと"}, retry=False)
     cfg["sources"].append({"name": args.name, "id": cal["id"], "color": args.color})
     cfg.setdefault("view_ids", {})[args.name] = cal["viewOnlyId"]
     save(cfg)
@@ -103,28 +109,38 @@ def cmd_log(args):
     cfg = load(); base = cfg["api_base"]
     src = next(s for s in cfg["sources"] if s["name"] == args.muse)
     now = datetime.now(JST)
-    start = args.start or now.replace(second=0, microsecond=0).isoformat()
-    end = args.end or (now + timedelta(minutes=30)).replace(second=0, microsecond=0).isoformat()
+    def parse(v):
+        dt = datetime.fromisoformat(v.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=JST)  # TZなしはJSTとして扱う
+    start_dt = parse(args.start) if args.start else now.replace(second=0, microsecond=0)
+    end_dt = parse(args.end) if args.end else start_dt + timedelta(minutes=30)
+    start, end = start_dt.isoformat(), end_dt.isoformat()
     if not args.force:
-        st, en = datetime.fromisoformat(start), datetime.fromisoformat(end)
-        if en <= st: raise SystemExit("end must be after start (use --force to override)")
-        if st > datetime.now(JST) + timedelta(minutes=5):
+        if end_dt <= start_dt: raise SystemExit("end must be after start (use --force to override)")
+        if start_dt > datetime.now(JST) + timedelta(minutes=5):
             raise SystemExit("start is in the future: this is a done-log, not a plan (--force to override)")
-        if re.search(r"(sk-|ghp_|github_pat_|AKIA|-----BEGIN|password\s*[:=])",
-                     args.title + (args.desc or ""), re.I):
-            raise SystemExit("looks like a secret is included; remove it (--force to override)")
     desc = args.desc or ""
     if args.detail_file:
         detail = Path(args.detail_file).read_text(encoding="utf-8").strip()
         desc = (desc + "\n" if desc else "") + "---detail---\n" + detail
     meta = {k: v for k, v in [("project", args.project), ("tags", args.tag),
-            ("status", args.status), ("links", args.link), ("next", args.next)] if v}
+            ("status", args.status), ("links", args.link), ("next", args.next),
+            ("visibility", args.visibility)] if v}
     if meta:
         desc = (desc + "\n" if desc else "") + "```yaml\n" + "\n".join(
             f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in meta.items()) + "\n```"
     title = args.title
     if args.tag and not title.startswith("["):
         title = f"[{args.tag[0]}] " + title
+    if not args.force:
+        whole = "\n".join([title, desc, args.project or "", " ".join(args.tag or []),
+                           " ".join(args.link or []), args.next or ""])
+        secret_pat = (r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+                      r"|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}"
+                      r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"
+                      r"|(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*\S+)")
+        if re.search(secret_pat, whole, re.I):
+            raise SystemExit("looks like a secret is included; remove it (--force to override)")
     ev = {"id": uuid.uuid4().hex,
           "memberId": member_id(base, src["id"], args.muse),
           "eventTitle": title, "description": desc,
@@ -148,6 +164,8 @@ def cmd_sync(args):
         mid = member_id(base, target, src["name"])
         data = api(base, "GET", f"/{src['id']}/events")
         for e in data.get("events") or []:
+            if 'visibility: "private"' in (e.get("description") or ""):
+                continue  # private記録は統合（公開側）へ出さない
             sid = synced_id(src["name"], e["id"])
             want[sid] = {"id": sid, "memberId": mid,
                          "eventTitle": e.get("eventTitle", ""),
@@ -159,17 +177,9 @@ def cmd_sync(args):
            if str(e["id"]).startswith("sync-")}
     upserts = [e for sid, e in want.items()
                if sid not in cur or any(cur[sid].get(k) != e[k] for k in e)]
-    # 削除は猶予付き: KV等の結果整合で古い読みを掴んでも即消さない。
-    # 10分以上連続して元に無いものだけ消す（状態はローカルに保持）。
-    state_file = ROOT / "sync-state.json"
-    state = json.loads(state_file.read_text()) if state_file.exists() else {}
-    now_s = time.time(); deletes = []
-    for sid in cur:
-        if sid in want:
-            state.pop(sid, None)
-        elif now_s - state.setdefault(sid, now_s) >= 600:
-            deletes.append(sid); state.pop(sid, None)
-    state_file.write_text(json.dumps(state))
+    # R2は強整合なので猶予は不要。元に無い同期済み記録は即削除する
+    # （GHAは毎回新品runnerのため、ローカルstateに依存する設計は使わない）。
+    deletes = [sid for sid in cur if sid not in want]
     if upserts or deletes:
         api(base, "POST", f"/{target}/changes",
             {"upsertEvents": upserts, "deleteEventIds": deletes})
@@ -192,10 +202,16 @@ def cmd_backup(args):
     stamp = datetime.now(JST).strftime("%Y%m%d-%H%M%S")
     targets = [(x["name"], x["id"]) for x in cfg["sources"]] + [("統合", cfg["target_id"])]
     for name, cid in targets:
-        cal = api(base, "GET", f"/{cid}")["calendar"]
-        # public repo対策: 編集ID・閲覧IDは絶対に書かない
-        cal = {k: v for k, v in cal.items() if k not in ("id", "viewOnlyId")}
-        data = {"calendar": cal, "events": api(base, "GET", f"/{cid}/events")}
+        raw_cal = api(base, "GET", f"/{cid}")["calendar"]
+        # public repo対策: allowlist方式。編集ID・閲覧ID・emailは書かない
+        cal = {k: raw_cal[k] for k in ("name", "createdAt", "updatedAt", "settings")
+               if k in raw_cal}
+        cal["teamMembers"] = [{"id": m.get("id"), "name": m.get("name")}
+                              for m in raw_cal.get("teamMembers") or []]
+        ev = api(base, "GET", f"/{cid}/events")
+        ev["events"] = [e for e in ev.get("events") or []
+                        if 'visibility: "private"' not in (e.get("description") or "")]
+        data = {"calendar": cal, "events": ev}
         f = out / (f"{name}.json" if args.no_stamp else f"{stamp}-{name}.json")
         f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"backup: {f} events={len(data['events'].get('events') or [])}")
@@ -212,10 +228,25 @@ def cmd_index(args):
     for e in events:
         full = e.get("description", "")
         summary, _, detail = full.partition("---detail---")
+        meta = {}
+        m = re.search(r"```yaml\n(.*?)\n```", summary, re.S)
+        if m:
+            for line in m.group(1).splitlines():
+                if ": " in line:
+                    k, v = line.split(": ", 1)
+                    try: meta[k.strip()] = json.loads(v)
+                    except Exception: meta[k.strip()] = v
+            summary = summary[:m.start()].strip()
+        month = str(e.get("startDate"))[:7]
+        if not re.fullmatch(r"\d{4}-\d{2}", month): month = "unknown"
+        safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", str(e.get("id")))
         rec = {"start": e.get("startDate"), "end": e.get("endDate"),
                "muse": members.get(e.get("memberId"), "?"),
-               "title": e.get("eventTitle", ""), "description": summary.strip(),
-               "detail_file": f"details/{str(e.get('startDate'))[:7]}/{e.get('id')}.md" if detail.strip() else None,
+               "title": e.get("eventTitle", ""), "description": summary,
+               "project": meta.get("project"), "tags": meta.get("tags") or [],
+               "status": meta.get("status"), "links": meta.get("links") or [],
+               "next": meta.get("next"), "visibility": meta.get("visibility", "public"),
+               "detail_file": f"details/{month}/{safe_id}.md" if detail.strip() else None,
                "id": e.get("id"), "_detail": detail.strip()}
         by_month.setdefault(str(rec["start"])[:7], []).append(rec)
     manifest = {"generated_at": datetime.now(JST).isoformat(), "total": len(events),
@@ -237,9 +268,38 @@ def cmd_index(args):
         (out / f"{month}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         manifest["months"][month] = {"count": len(recs),
                                      "files": [f"{month}.md", f"{month}.jsonl"]}
+    # stale掃除: 今回生成しなかった月ファイル・詳細ファイルを消す
+    keep = {f"{m}.md" for m in by_month} | {f"{m}.jsonl" for m in by_month} | {"manifest.json"}
+    for f in out.iterdir():
+        if f.is_file() and f.name not in keep: f.unlink()
+    details_root = out.parent / "details"
+    keep_details = {r["detail_file"] for recs in by_month.values() for r in recs if r["detail_file"]}
+    if details_root.exists():
+        for f in details_root.rglob("*.md"):
+            if str(f.relative_to(out.parent)) not in keep_details: f.unlink()
     (out / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"index: total={len(events)} months={list(by_month)} -> {out}")
+
+
+def cmd_rotate(args):
+    """編集ID（または閲覧ID）を再発行し、configを更新する。漏洩時のローテーション用。"""
+    cfg = load(); base = cfg["api_base"]
+    if args.name == "統合":
+        old, setter = cfg["target_id"], lambda v: cfg.__setitem__("target_id", v)
+    else:
+        src = next(x for x in cfg["sources"] if x["name"] == args.name)
+        old, setter = src["id"], lambda v, src=src: src.__setitem__("id", v)
+    if args.view:
+        r = api(base, "POST", f"/{old}/revoke-view", {})
+        cfg.setdefault("view_ids", {})[args.name] = r["viewOnlyId"]
+        print(f"{args.name}: view id rotated")
+    else:
+        r = api(base, "POST", f"/{old}/rotate-edit", {})
+        setter(r["id"])
+        print(f"{args.name}: edit id rotated (old id invalidated)")
+        print("注意: GitHub Secretsと各Museへの配布も更新すること")
+    save(cfg)
 
 
 if __name__ == "__main__":
@@ -252,6 +312,7 @@ if __name__ == "__main__":
     s.add_argument("--project"); s.add_argument("--tag", action="append")
     s.add_argument("--status", default="done"); s.add_argument("--link", action="append")
     s.add_argument("--next"); s.add_argument("--detail-file")
+    s.add_argument("--visibility", choices=["public", "private"], default="public")
     s.set_defaults(f=cmd_log)
     s = sub.add_parser("add"); s.add_argument("name"); s.add_argument("--color", default="sage")
     s.set_defaults(f=cmd_add)
@@ -260,4 +321,6 @@ if __name__ == "__main__":
     s = sub.add_parser("backup"); s.add_argument("--out")
     s.add_argument("--no-stamp", action="store_true"); s.set_defaults(f=cmd_backup)
     s = sub.add_parser("index"); s.add_argument("--out"); s.set_defaults(f=cmd_index)
+    s = sub.add_parser("rotate"); s.add_argument("name")
+    s.add_argument("--view", action="store_true"); s.set_defaults(f=cmd_rotate)
     a = p.parse_args(); a.f(a)
