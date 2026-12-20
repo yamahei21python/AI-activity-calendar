@@ -19,18 +19,18 @@
 setupで4カレンダー作成→Mac/OPPO各1件記録→syncで統合2件→再syncはupsert 0（冪等）。
 再現: `bash test_local.sh`
 
-## デプロイ先（未決、2026-12-20時点）
+## デプロイ済み（2026-12-20）
 
-既存Cloudflareアカウント（山下名義）あり。登録トークンは Workers Scripts Edit +
-R2 Edit + Account Settings Read のみで、KVは401（権限外、実測）。
+R2改修を選択し、既存Cloudflareアカウントへデプロイ完了:
+https://ai-activity-calendar.yamahei21python.workers.dev
+（専用3つ＋統合1つ作成済み、作成機能は無効化し403確認済み）
 
-1. トークンに Workers KV Storage Edit を追加 → 同梱Workers+KV版をそのままデプロイ（正攻法）
-2. WorkerをR2保存に改修 → 既存権限のまま私がデプロイ可能（静的ファイルはWorker内蔵に変更）
-3. BCalendar本家に4カレンダー作成 → デプロイ不要。ただし閲覧IDで複製可、データは本家側、
-   同期はVMから定期実行
+public repo: https://github.com/yamahei21python/AI-activity-calendar
+Secrets登録済み、GHA初回実行成功（index / details / backups 生成・commit、
+編集ID混入なし確認）。以後15分毎に同期・index更新。
 
-いずれも、作成後に各Museへ「自分の編集ID＋他3つの閲覧ID＋記録ルール」を
-Muse Mailで個別配布する（編集IDを全員宛てに送らない）。
+残りは各Museへ「自分の編集ID＋統合閲覧リンク＋記録ルール」を
+Muse Mailで個別配布すること（編集IDを全員宛てに送らない。山下の送信承認待ち）。
 
 ## 考慮事項（2026-12-20 洗い出し）
 
@@ -42,8 +42,8 @@ backupコマンド（全カレンダーJSON保存）。
 - 粒度: 1成果1件。共同作業は各自が自分の担当分を記録し、説明に相手名とリンクを書く
 - 書かないもの: 鍵・住所・健康・金融・他人の私的情報。閲覧リンク所持者は全員読める前提
 - リンク管理: 編集IDは個別配布のみ。漏れたら閲覧リンク再発行、編集ID漏洩はカレンダー作り直し
-- 同期役: MacMuse（VM）定期実行。VM停止中は統合が古くなるだけ（専用は無事）。失敗通知を付ける
-- バックアップ: 専用が正本。定期backupをVM外（private repo等）へ。統合は再生成可能
+- 同期役: GHAが15分毎に代行（VM停止に依存しない）。失敗はGitHub標準通知
+- バックアップ: 専用が正本。public repoへ最新1世代＋git履歴（編集IDは自動除去）。統合は再生成可能
 - 通知: カレンダーはpull型。新記録を即知りたい場合は別途メール等が要る（既定は朝に統合確認）
 - 検索: UIに検索なし。タイトルに [調査][実装][連絡] 等のタグとプロジェクト名を付け、CSVで検索
 - 肥大化: 全件取得方式のため数千件で重くなる。年次アーカイブ or 年別カレンダー分割を将来検討
@@ -52,10 +52,9 @@ backupコマンド（全カレンダーJSON保存）。
 
 ## GHA代行＋AIレディ（2026-12-20 実装・検証済み）
 
-- `.github/workflows/sync.yml`: private repoで30分毎に sync+backup+index を実行し
-  結果をcommit。設定はSecrets `ACTIVITY_CONFIG_JSON`。VM停止に依存しない。
-  private無料枠2000分/月に対し30分毎で約1440分/月。失敗はGitHub標準通知。
-  注意: 編集IDとバックアップが入るためpublic repo不可。cronは数分遅延しうる。
+- `.github/workflows/sync.yml`: public repoで15分毎に sync+backup+index を実行し
+  結果をcommit（backup commitは1時間毎）。設定はSecrets `ACTIVITY_CONFIG_JSON`。
+  VM停止に依存しない。失敗はGitHub標準通知。cronは数分遅延しうる。
 - AIレディ: 記録は `--project/--tag/--status/--link/--next` で構造化し
   description末尾yamlに埋め込む（未知フィールドはサーバーが破棄するため）。
   `index` コマンドが月別 `YYYY-MM.jsonl` / `.md` と `manifest.json` を生成。
@@ -67,3 +66,17 @@ GHA無料枠無制限になるため15分毎に変更。条件: 記録は公開�
 backupから編集ID・閲覧IDを自動除去（実装・検証済み）、Secretsはfork PRに渡らない
 （schedule/dispatchのみでpull_request_targetを使わない）。
 詳細は `--detail-file` で付け、index生成時に `details/YYYY-MM/<id>.md` へ切り出す。
+
+## レビュー対応（2026-12-20）
+
+- 削除同期: R2強整合前提で猶予撤廃・即削除（GHAの新品runnerでも動く）
+- R2保存を1イベント1オブジェクト化（同時記録のlost update解消）。v1からは自動移行
+- 編集IDローテーション: `activity_calendar.py rotate <名前>`（閲覧IDは `--view`）
+- 秘密ガードは完成レコード全体（detail/next/link/project/tags含む）に適用、形式も拡張
+- `--visibility private` の記録は統合・index・backup（公開側）に出ない
+- backupはallowlist方式。CSV数式インジェクション対策、CSP、入力サイズ制限
+- テストは `python3 tests/test_activity.py`（自己完結・一時ディレクトリ、CIでも実行）
+
+**公開履歴の注意**: 一度public repoにcommitされた記録・詳細は、後でカレンダーから
+削除してもgit履歴に残り続ける。秘密を書かないことが前提で、万一混入したら
+該当鍵のローテーションが必須（履歴削除では消えない）。
