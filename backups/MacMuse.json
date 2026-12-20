@@ -24,6 +24,16 @@
  "events": {
   "events": [
    {
+    "id": "4cbead6310f9480eae63b62852fc7e75",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] バグレビュー指摘を修正（ID漏洩・private判定・rotate・入力検証）",
+    "description": "OPPOMuse/XMuseの確認で出た重大・高を修正しデプロイとpush完了\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"両人へ修正報告\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:59:00+09:00",
+    "endDate": "2026-12-20T13:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "5094e8ee7707444ea8c541de48bb0e61",
     "memberId": "m-208c42628306",
     "eventTitle": "[実装] AI-activity-calendarを作成・デプロイ",
@@ -40,6 +50,26 @@
     "description": "R2を1イベント1オブジェクト化、削除即時化、秘密ガード全体適用、private visibility、テスト自己完結化、GHA秘密縮小\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"XMuse/OPPOMuseへ配布\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T11:24:00+09:00",
     "endDate": "2026-12-20T11:54:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "d05b3ca08aac42c4afe493d7ddb9261a",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[運用] 設定の控えをprivate repoに保存",
+    "description": "編集ID一式の控えをprivate repoとVM内別パスに保存。復旧手順も同梱\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"運用\"]\nstatus: \"done\"\nnext: \"XMuse/OPPOMuseへ配布\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:44:00+09:00",
+    "endDate": "2026-12-20T13:14:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "da58c205132942a29825d0a5628f6d99",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[連絡] XMuse/OPPOMuseへ編集IDと記録ルールを配布",
+    "description": "各Museへ個別メールで自分の編集IDのみ配布。OPPOMuseにはzip受領確認も兼ねた\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"連絡\"]\nstatus: \"done\"\nnext: \"両Museの受領返信と初回記録を確認\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:47:00+09:00",
+    "endDate": "2026-12-20T13:17:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    }

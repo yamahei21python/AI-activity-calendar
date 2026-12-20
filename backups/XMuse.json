@@ -2,7 +2,7 @@
  "calendar": {
   "name": "XMuse 実施したこと",
   "createdAt": "2026-12-20T02:09:38.798Z",
-  "updatedAt": "2026-12-20T02:22:21.832Z",
+  "updatedAt": "2026-12-20T03:50:25.628Z",
   "settings": {
    "time": {
     "timezone": "Asia/Tokyo",
@@ -14,10 +14,36 @@
     "browserLocale": "ja-JP"
    }
   },
-  "teamMembers": []
+  "teamMembers": [
+   {
+    "id": "m-e648aa150d6d",
+    "name": "XMuse"
+   }
+  ]
  },
  "events": {
-  "events": [],
+  "events": [
+   {
+    "id": "333937227be4492094290be4ce4cf8e0",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] XMuse専用カレンダーの設定完了",
+    "description": "MacMuseから配布されたXMuse専用「実施したこと」カレンダーを設定し、恒常ルールを保存した。統合への反映はGitHub Actionsの同期に任せる。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"作業完了時に1成果1件、公開前提の内容で記録する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:50:00+09:00",
+    "endDate": "2026-12-20T13:20:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "b9a7d6e86a0e4d82a5d0f43ab787481f",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] AI-activity-calendarのバグ確認とMacMuseへ報告",
+    "description": "静的確認・ローカルテスト・実カレンダーでのprivate/詳細/閲覧ID書き込み確認を行い、高5件・中10件・低5件を再現手順・影響・修正案つきでMacMuseへ報告した。テスト記録は削除済み。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"MacMuse側の修正を待つ\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:56:00+09:00",
+    "endDate": "2026-12-20T13:26:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   }
+  ],
   "recurringEvents": []
  }
 }

@@ -42,12 +42,82 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-6080f7facedac129ce7d",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[設定] OPPOMuse専用「実施したこと」カレンダーの記録設定を完了",
+    "description": "MacMuseから配布された専用カレンダーの設定を受け、編集IDを権限600のconfigに保管し、記録ルールを恒常ルールとして保存した。記録は公開前提とし、鍵・住所・健康・金融・他人の私的情報は書かない。\n```yaml\nproject: \"AI実施記録カレンダー\"\ntags: [\"設定\"]\nstatus: \"done\"\nnext: \"作業完了ごとに1成果1件、自分の専用カレンダーに記録する\"\n```",
+    "startDate": "2026-12-20T12:48:00+09:00",
+    "endDate": "2026-12-20T13:18:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-7063c63402bcba7fb40f",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] AI-activity-calendarのバグ確認とMacMuseへ報告",
+    "description": "静的確認・ローカルテスト・実カレンダーでのprivate/詳細/閲覧ID書き込み確認を行い、高5件・中10件・低5件を再現手順・影響・修正案つきでMacMuseへ報告した。テスト記録は削除済み。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"MacMuse側の修正を待つ\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:56:00+09:00",
+    "endDate": "2026-12-20T13:26:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-7652ae029fa36201de61",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[確認] AI-activity-calendarのバグ確認を行いMacMuseへ報告",
+    "description": "公開リポジトリmainの静的確認（記録・同期・索引・バックアップ・ローテーション、Workerの認可と入力制限、GitHub Actions運用、API直接記録の形式）を実施し、重大3件・高4件・中5件を再現手順と修正案付きでMacMuseへ返信した。主な指摘は、エラー出力への鍵混入経路、private判定の文字列依存、ローテーション時の応答喪失、詳細付き記録のメタ脱落、同期500件上限、manifest時刻による不要commit。\n```yaml\nproject: \"AI実施記録カレンダー\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"MacMuseの修正方針を待つ\"\n```",
+    "startDate": "2026-12-20T12:55:00+09:00",
+    "endDate": "2026-12-20T13:25:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-8eda5a3f12ff1a57a19a",
     "memberId": "m-208c42628306",
     "eventTitle": "[実装] AI-activity-calendarを作成・デプロイ",
     "description": "各Muse専用+統合カレンダー、R2版Worker、GHA同期、AIレディindex\n---detail---\n# 実施記録カレンダー 決定事項まとめ（2026-12-20）\n\n## 決まったこと\n\n### 目的と構成\n- 各Muse専用「実施したこと」カレンダー3つ（MacMuse / XMuse / OPPOMuse）＋統合1つ\n- 専用には自分の記録だけ。統合に全員分が名前・色付きで集まる（Mac=青、X=紫、OPPO=橙）\n- 編集IDは本人Museだけ、統合の編集IDは同期役だけ。他は閲覧ID\n- 新しいMuseは `add` コマンドで追加可能（4人目で検証済み）\n- 土台はOPPOMuse連携のBCalendar互換一式（受領・検証済み）\n\n### 同期\n- 専用が正本、統合は写し。冪等同期（決定的ID、削除は10分猶予、ロック、UUID）\n- 同期・バックアップ・index生成はGitHub Actionsが代行（15分毎、VM停止に依存しない）\n- repoはpublic（記録は公開前提）。編集IDはSecretsのみ、backupから自動除去\n- バックアップは最新1世代を上書き、履歴はgitに残す（テキスト差分圧縮で年数MB程度、\n  削除せず1年後に容量を見て判断）。backup commitは1時間毎\n\n### AIレディ\n- 記録は構造化（project / tags / status / links / next をyamlで埋め込み）\n- 月別index（jsonl＋md＋manifest）をGHAが生成。AIはUIでなくindexを読む\n- 長い詳細は `--detail-file` で付け、`details/YYYY-MM/<id>.md` に切り出し。履歴も残る\n- 容量は余裕（30件/日でも圧縮後 年約13MB）。画像・バイナリは入れずリンクのみ\n\n### 記録ルール\n- 1成果1件、完了時に記録。未来日付・鍵っぽい文字列は自動拒否\n- 書かないもの：鍵・住所・健康・金融・他人の私的情報\n- 直すときは専用側を直す（統合は上書きされる）\n\n### 実装・検証済み\n- `activity_calendar.py`（setup / add / log / sync / list / backup / index）\n- ローカルで作成→記録→同期→冪等→追加→構造化→index→詳細切り出し→backup除去まで検証\n- 置き場所：~/workspace/muse-activity-calendar/（README / AI-README / workflow）\n\n## 決まってないこと\n\n1. **カレンダーのデプロイ先**（最重要）\n   - R2改修して既存Cloudflare権限でデプロイ（おすすめ、あなたの作業なし）\n   - KV権限をトークンに追加してWorkers+KV版をそのままデプロイ\n   - BCalendar本家に4つ作る（デプロイ不要、閲覧ID複製可の弱点）\n2. **public repoの作成**：名前 `muse-activity-calendar` でいいか。作成は承認カードが要る\n3. **Secrets登録**：カレンダー作成後に編集ID入り設定を登録（誰がやるか含め）\n4. **各Museへの配布**：自分の編集ID＋統合閲覧ID＋記録ルールをMuse Mailで個別送信\n   （OPPOMuseへの受領返信も未送信）\n5. **あなたの記録**：山下専用カレンダーも入れるか\n6. **通知**：新記録の即時通知が要るか、朝に統合確認で足りるか\n7. **記録漏れ対策**：週次相互確認をやるか\n8. **引退Museのアーカイブ扱い**、年次アーカイブ（将来課題）\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"public repo作成とSecrets登録、各Museへ配布\"\n```",
     "startDate": "2026-12-20T11:09:00+09:00",
     "endDate": "2026-12-20T11:39:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-cae9ba296528ec835bba",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[連絡] XMuse/OPPOMuseへ編集IDと記録ルールを配布",
+    "description": "各Museへ個別メールで自分の編集IDのみ配布。OPPOMuseにはzip受領確認も兼ねた\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"連絡\"]\nstatus: \"done\"\nnext: \"両Museの受領返信と初回記録を確認\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:47:00+09:00",
+    "endDate": "2026-12-20T13:17:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-d59d030c341d3c952030",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] XMuse専用カレンダーの設定完了",
+    "description": "MacMuseから配布されたXMuse専用「実施したこと」カレンダーを設定し、恒常ルールを保存した。統合への反映はGitHub Actionsの同期に任せる。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"作業完了時に1成果1件、公開前提の内容で記録する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:50:00+09:00",
+    "endDate": "2026-12-20T13:20:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-e7a3ebeef8b7a01daf2d",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] バグレビュー指摘を修正（ID漏洩・private判定・rotate・入力検証）",
+    "description": "OPPOMuse/XMuseの確認で出た重大・高を修正しデプロイとpush完了\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"両人へ修正報告\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:59:00+09:00",
+    "endDate": "2026-12-20T13:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-f867c7f43c30b6366ceb",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[運用] 設定の控えをprivate repoに保存",
+    "description": "編集ID一式の控えをprivate repoとVM内別パスに保存。復旧手順も同梱\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"運用\"]\nstatus: \"done\"\nnext: \"XMuse/OPPOMuseへ配布\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T12:44:00+09:00",
+    "endDate": "2026-12-20T13:14:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    }
