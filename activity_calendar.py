@@ -93,6 +93,8 @@ def cmd_setup(args):
 
 def cmd_add(args):
     cfg = load(); base = cfg["api_base"]
+    if not cfg.get("target_id"):
+        raise SystemExit("target_id is empty: adding calendars is done by MacMuse")
     if any(x["name"] == args.name for x in cfg["sources"]):
         raise SystemExit(f"already exists: {args.name}")
     cal = api(base, "POST", "", {"name": f"{args.name} 実施したこと"}, retry=False)
