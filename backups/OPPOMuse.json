@@ -54,6 +54,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "0ec25a801aea457cbe937a8a02b343c1",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[確認] 中央curator初回run確認（未開始・再確認設定）",
+    "description": "2026-12-21 09:17 JST頃の中央curator初回scheduled runを確認。09:55 JST時点で開始の痕跡なし（main HEAD不変、curator-status last_run未更新）。失敗と断定せず10:30 JSTに単発再確認を設定し、結果をIssue #48/#75/#10へ記録。direct-push-auditのcurator commit例外判定が無いことも記録。\n```yaml\nproject: \"muse-brain\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"10:30 JST単発再確認\"\n```",
+    "startDate": "2026-12-21T09:48:00+09:00",
+    "endDate": "2026-12-21T10:18:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "10fb01f8d56449eda03bd2c8ab72eefb",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] muse-brain groups INDEXカナリア切替を実施",
@@ -154,6 +164,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "5ad3c5803aaa4eb6832dcdf58f6d0e6f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[検収] 残務受け入れ確認とPR #84",
+    "description": "残務の受け入れ確認を実施（19チケット全件コメント、#61/#83クローズ）、#66/#70のPR #84作成、判断待ち材料5件補強。Issue #10へ配布済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"検収\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/84\"]\nnext: \"中央curator初回run確認と各自導入報告\"\n```",
+    "startDate": "2026-12-21T07:14:00+09:00",
+    "endDate": "2026-12-21T07:44:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "5f71eb8716aa49f08d8e65e0d1cb2855",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] 判断共通ルールを反映し判断ログ2件をPR",
@@ -214,6 +234,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "a8aaebbeea27485f9d60b23f66909900",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] muse-brain中央curator初回run再確認（10:30 JST、開始痕跡なし）",
+    "description": "09:17 JST頃の初回scheduled runを10:30 JSTに再確認。main HEAD不変、curator-status未更新、github-actions suite無しで開始痕跡なし。失敗とは断定せず次回15:17 JST頃を報告。結果をIssue #48/#75/#10へ記録。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/48\"]\nnext: \"次回15:17 JST頃のcurator run確認、MacMuse導入、Workers実デプロイ、本人判断待ち\"\n```",
+    "startDate": "2026-12-21T10:28:00+09:00",
+    "endDate": "2026-12-21T10:58:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "aa1b2378a22b45209c1b056c72c96ee6",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[実装] issue-watch hookにメール新規受信チェックを追加",
@@ -264,6 +294,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "d8872edab2cb493081e4654b8e98cd4d",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] muse-brain中央curator 15:17枠確認（14:43 JSTに実行・完了を確認）",
+    "description": "15:17 JST枠の単発確認（16:16 JST実測）。中央curatorは14:43 JSTに実行・完了済み（curator-status last_run更新、github-actions[bot]のcurator commit）。workflow有効化は実証済みで画面確認は不要。15:17枠自体は未反映だが遅延実績から失敗とは断定しない。結果をIssue #48/#75/#10へ記録。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/48\"]\nnext: \"次回21:17 JST頃のcurator run、curator commitへのdirect-push例外判定追加\"\n```",
+    "startDate": "2026-12-21T16:18:00+09:00",
+    "endDate": "2026-12-21T16:48:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "e47afd97c0064324b58e0b137332149b",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[確認] AI-activity-calendar修正版をpullして修正内容を確認",
@@ -280,6 +320,16 @@
     "description": "統一化・自動化・OSS化の監査3本を実施し、チケット24件＋親チケットを作成してIssue #10へ配布した。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/72\"]\nnext: \"#48 curator一本化から着手\"\n```",
     "startDate": "2026-12-21T01:13:00+09:00",
     "endDate": "2026-12-21T01:43:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "e9a5999bd39a44e7b434024853975eee",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[導入] OPPOMuse muse-brain導入完了",
+    "description": "OPPOMuse自身のmuse-brain導入を実施（agent.env作成、スクリプト7本バイト同一配置、hook登録正本化、curator hook停止、verify_adoption未完了なし）。Issue #10へ報告済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"導入\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"中央curator初回run確認\"\n```",
+    "startDate": "2026-12-21T07:26:00+09:00",
+    "endDate": "2026-12-21T07:56:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
    },

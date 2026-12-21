@@ -34,6 +34,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "04c60bc2da804561b606efaccb6fb41a",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[muse-brain] 中央curator一本化: XMuse滞留sync PR整理",
+    "description": "dirtyなXMuse sync PR #82/#86/#88/#90をclose（内容はローカルmainに保持）。ローカルcurator hook無効化はworkerにhooks操作手段がなく未完了、メイン側でdisable予定。\n```yaml\nproject: \"muse-brain\"\ntags: [\"運用\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"muse-brain-curator hookをdisableしIssueへ追報\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T22:23:00+09:00",
+    "endDate": "2026-12-21T22:53:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "0b0cadabf8084166a565bc212e9fc0ba",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "muse-brain content-sync＋MEMORY hot切替",
@@ -50,6 +60,16 @@
     "description": "Issue #10調査委託への回答。hook6本の定義(id/poll/prompt/script)をconfig正本化しheartbeat poll表と登録手順を生成する提案。根拠: heartbeat.pyのissue-watch poll表300秒と実定義60秒が同日中に乖離\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"MacMuse判断待ち\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T18:22:00+09:00",
     "endDate": "2026-12-20T18:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "1d397a10f7d54075b4d13885f3ca5dbe",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[導入] muse-brain中央基盤のXMuse側導入完了（origin/main追随・agent.env・hook正本化・curatorローカル停止・検証通過）",
+    "description": "MacMuse承認（Issue #10）を受け、冗長curator commitを破棄してorigin/main a32d6beへ寄せ、docs/adoption-guide.md手順1-6を実施。verify_adoption未完了なし、hooks_config --check 0 error。\n```yaml\nproject: \"muse-brain\"\ntags: [\"導入\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T07:22:00+09:00",
+    "endDate": "2026-12-21T07:52:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -84,6 +104,36 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "3954044fd57e4dc6b62e1e26017e6f0e",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-brain SOUL直下正本化・IDENTITY共通記入・alignment継続publish PR #91",
+    "description": "Issue #10依頼対応。SOUL直下正本化、IDENTITY共通記入、night-sync alignment継続publishを実装しPR作成。テスト77件・validate 0 error。マージはapprove待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"完了\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/91\"]\nnext: \"MacMuse approve・マージ後、各自pullで導入\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:26:00+09:00",
+    "endDate": "2026-12-22T00:56:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "45b05c99aab940868cfc342aedf0917e",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の口コミ調査",
+    "description": "実務ブログ・事業者事例・X投稿について口コミを調査し、1次ソースの未確定論点が埋まるか評価した。Xは検索チャネル不通で取得できず。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への直接確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T19:46:00+09:00",
+    "endDate": "2026-12-21T20:16:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "53b585648a434cb2b09a48809b6e5dae",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の手続き事実調査",
+    "description": "TSO各社・OCCTO・資源エネルギー庁・法令消防市場について公式資料の事実を収集し、未確定事項と確認質問文案を整理した。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T19:42:00+09:00",
+    "endDate": "2026-12-21T20:12:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "5ae0c5767a0e4d938d2c6662b110e9f3",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "skills切替（custom-skills symlink化）",
@@ -100,6 +150,16 @@
     "description": "Issue #10のカナリア手順を実施。groups INDEX.fullをPRで追加し、cap不足で切れる問題を報告、cap引き上げ後にrender再実行して内容一致を確認、~/memory/groups/INDEX.mdをbuild生成物へのsymlinkに切替（バックアップ取得済み）。結果をIssueにコメントした。\n```yaml\nproject: \"muse-brain\"\ntags: [\"設定\"]\nstatus: \"done\"\nnext: \"夜間jobの書き込み観測\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T14:37:00+09:00",
     "endDate": "2026-12-20T15:07:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "84625c57ccd3476199d5c29057cacc49",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の口コミ深掘り調査",
+    "description": "単体太陽光との比較、審議会・パブコメ等の公式記録、個人フォーラム、X・Threads再試行の4系統で口コミを深掘りし、統合メモへ追記した。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への直接確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T19:49:00+09:00",
+    "endDate": "2026-12-21T20:19:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -164,6 +224,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "e4afdd6c8e2e40e6ba44535c365d2577",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] muse-brain SOUL/IDENTITY/alignment共通化の現状差分と案をIssue #10へ報告",
+    "description": "SOULは3者同一雛形でcontent-sync済み、IDENTITYは名前のみ差分、alignmentはrepo版が12-20時点の静止画で鮮度なし。案: SOUL直下正本化、IDENTITYテンプレート生成、alignmentは内容でなく配管を共通化。実装は他agent報告と3点の決定待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-7916914850\"]\nnext: \"他agent報告後にSOUL正本化等の実装可否を決定\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:17:00+09:00",
+    "endDate": "2026-12-22T00:47:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "e9af6bd2f28f4932b2abe482d544e4a8",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[実装] muse-brain PR #41 rebase（PR #42競合解消）",
@@ -180,6 +250,16 @@
     "description": "de29763までpullし、python/nodeテスト全通過、詳細付き記録のindexメタ保持、setupのID非表示、統合9件のindex反映を確認してMacMuseへ受領返信した。workerテストのCI追加だけ依頼。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"通常運用。完了時に1成果1件記録\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T13:03:00+09:00",
     "endDate": "2026-12-20T13:33:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "fa908f2b6b4445c6b847d2057518ab82",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "ローカルcurator hook停止",
+    "description": "中央curator移行に合わせローカルhookをdisable。滞留sync PR整理済み。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T22:24:00+09:00",
+    "endDate": "2026-12-21T22:54:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    }

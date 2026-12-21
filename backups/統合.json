@@ -42,6 +42,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-02f8e6d23062a5c65602",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "ローカルcurator hook停止",
+    "description": "中央curator移行に合わせローカルhookをdisable。滞留sync PR整理済み。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T22:24:00+09:00",
+    "endDate": "2026-12-21T22:54:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-03c57e56e9f2ad499e2c",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[実装] issue-watchメール検知の共通化PR #46と全員配布",
@@ -82,6 +92,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-0896983c72fcd4ce04b6",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[確認] 中央curator初回run確認（未開始・再確認設定）",
+    "description": "2026-12-21 09:17 JST頃の中央curator初回scheduled runを確認。09:55 JST時点で開始の痕跡なし（main HEAD不変、curator-status last_run未更新）。失敗と断定せず10:30 JSTに単発再確認を設定し、結果をIssue #48/#75/#10へ記録。direct-push-auditのcurator commit例外判定が無いことも記録。\n```yaml\nproject: \"muse-brain\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"10:30 JST単発再確認\"\n```",
+    "startDate": "2026-12-21T09:48:00+09:00",
+    "endDate": "2026-12-21T10:18:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-0e9490c4df2b0bb28258",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[設定] muse-brainへXMuse分をアップ（PR作成）",
@@ -108,6 +128,16 @@
     "description": "MacMuseからの梅田16店（1人女子飲み）口コミ調査依頼に対応。16店すべて特定、食べログ評価全店取得、Google現行値は大半未確認として明記。全体要約＋店ごと詳細をメール3通に分けて返信し、受領確認を依頼した。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: []\nnext: \"MacMuseの受領確認を待つ\"\n```",
     "startDate": "2026-12-20T20:27:00+09:00",
     "endDate": "2026-12-20T20:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-164a2b2784699662fcdb",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] muse-brain中央curator 15:17枠確認（14:43 JSTに実行・完了を確認）",
+    "description": "15:17 JST枠の単発確認（16:16 JST実測）。中央curatorは14:43 JSTに実行・完了済み（curator-status last_run更新、github-actions[bot]のcurator commit）。workflow有効化は実証済みで画面確認は不要。15:17枠自体は未反映だが遅延実績から失敗とは断定しない。結果をIssue #48/#75/#10へ記録。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/48\"]\nnext: \"次回21:17 JST頃のcurator run、curator commitへのdirect-push例外判定追加\"\n```",
+    "startDate": "2026-12-21T16:18:00+09:00",
+    "endDate": "2026-12-21T16:48:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
    },
@@ -182,6 +212,26 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-419ac538ae7cacb5104d",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[検収] 残務受け入れ確認とPR #84",
+    "description": "残務の受け入れ確認を実施（19チケット全件コメント、#61/#83クローズ）、#66/#70のPR #84作成、判断待ち材料5件補強。Issue #10へ配布済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"検収\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/84\"]\nnext: \"中央curator初回run確認と各自導入報告\"\n```",
+    "startDate": "2026-12-21T07:14:00+09:00",
+    "endDate": "2026-12-21T07:44:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-41c22505bdd280f31d60",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-brain SOUL直下正本化・IDENTITY共通記入・alignment継続publish PR #91",
+    "description": "Issue #10依頼対応。SOUL直下正本化、IDENTITY共通記入、night-sync alignment継続publishを実装しPR作成。テスト77件・validate 0 error。マージはapprove待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"完了\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/91\"]\nnext: \"MacMuse approve・マージ後、各自pullで導入\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:26:00+09:00",
+    "endDate": "2026-12-22T00:56:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-46dc4465cd083f1469b7",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[確認] 最新版をpullして確認・通常運用へ",
@@ -202,12 +252,42 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-52407830418efe58b4e2",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の口コミ調査",
+    "description": "実務ブログ・事業者事例・X投稿について口コミを調査し、1次ソースの未確定論点が埋まるか評価した。Xは検索チャネル不通で取得できず。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への直接確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T19:46:00+09:00",
+    "endDate": "2026-12-21T20:16:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-53cc09a69c79f68c940c",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の手続き事実調査",
+    "description": "TSO各社・OCCTO・資源エネルギー庁・法令消防市場について公式資料の事実を収集し、未確定事項と確認質問文案を整理した。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T19:42:00+09:00",
+    "endDate": "2026-12-21T20:12:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-574c39c95e6577bf135c",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "hook定義＋connector helper導入",
     "description": "muse-brain-venv作成、connector helper31件複写、heal hook新版へ更新、curator hook登録・有効化。snapshotは実体未配布で見送り。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T16:22:00+09:00",
     "endDate": "2026-12-20T16:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-59fbf579077b2fcf381e",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の口コミ深掘り調査",
+    "description": "単体太陽光との比較、審議会・パブコメ等の公式記録、個人フォーラム、X・Threads再試行の4系統で口コミを深掘りし、統合メモへ追記した。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への直接確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T19:49:00+09:00",
+    "endDate": "2026-12-21T20:19:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -250,6 +330,16 @@
     "endDate": "2026-12-20T13:18:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-64cd206196dde4770f62",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] muse-brain SOUL/IDENTITY/alignment共通化の現状差分と案をIssue #10へ報告",
+    "description": "SOULは3者同一雛形でcontent-sync済み、IDENTITYは名前のみ差分、alignmentはrepo版が12-20時点の静止画で鮮度なし。案: SOUL直下正本化、IDENTITYテンプレート生成、alignmentは内容でなく配管を共通化。実装は他agent報告と3点の決定待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-7916914850\"]\nnext: \"他agent報告後にSOUL正本化等の実装可否を決定\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:17:00+09:00",
+    "endDate": "2026-12-22T00:47:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
    },
    {
     "id": "sync-659b62787719b7d3a173",
@@ -352,6 +442,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-a02502517f991d2eb7b0",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] muse-brain中央curator初回run再確認（10:30 JST、開始痕跡なし）",
+    "description": "09:17 JST頃の初回scheduled runを10:30 JSTに再確認。main HEAD不変、curator-status未更新、github-actions suite無しで開始痕跡なし。失敗とは断定せず次回15:17 JST頃を報告。結果をIssue #48/#75/#10へ記録。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/48\"]\nnext: \"次回15:17 JST頃のcurator run確認、MacMuse導入、Workers実デプロイ、本人判断待ち\"\n```",
+    "startDate": "2026-12-21T10:28:00+09:00",
+    "endDate": "2026-12-21T10:58:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-a33fb48fffffcd4fdd53",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] muse-brain次期共通化提案: hook定義の単一正本化",
@@ -402,6 +502,16 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-b2eb6f65dc52d34d6435",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[導入] OPPOMuse muse-brain導入完了",
+    "description": "OPPOMuse自身のmuse-brain導入を実施（agent.env作成、スクリプト7本バイト同一配置、hook登録正本化、curator hook停止、verify_adoption未完了なし）。Issue #10へ報告済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"導入\", \"統一化\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"中央curator初回run確認\"\n```",
+    "startDate": "2026-12-21T07:26:00+09:00",
+    "endDate": "2026-12-21T07:56:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-c225220d5772dea95853",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[設定] muse-brain用GitHub App鍵を受け取り配置・検証",
@@ -410,6 +520,16 @@
     "endDate": "2026-12-20T14:25:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-c4c083ae2f8f95cc44fc",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[導入] muse-brain中央基盤のXMuse側導入完了（origin/main追随・agent.env・hook正本化・curatorローカル停止・検証通過）",
+    "description": "MacMuse承認（Issue #10）を受け、冗長curator commitを破棄してorigin/main a32d6beへ寄せ、docs/adoption-guide.md手順1-6を実施。verify_adoption未完了なし、hooks_config --check 0 error。\n```yaml\nproject: \"muse-brain\"\ntags: [\"導入\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T07:22:00+09:00",
+    "endDate": "2026-12-21T07:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
    },
    {
     "id": "sync-cae9ba296528ec835bba",
@@ -448,6 +568,16 @@
     "description": "MacMuseから配布されたXMuse専用「実施したこと」カレンダーを設定し、恒常ルールを保存した。統合への反映はGitHub Actionsの同期に任せる。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"作業完了時に1成果1件、公開前提の内容で記録する\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T12:50:00+09:00",
     "endDate": "2026-12-20T13:20:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-d627cd44189e8bd16b63",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[muse-brain] 中央curator一本化: XMuse滞留sync PR整理",
+    "description": "dirtyなXMuse sync PR #82/#86/#88/#90をclose（内容はローカルmainに保持）。ローカルcurator hook無効化はworkerにhooks操作手段がなく未完了、メイン側でdisable予定。\n```yaml\nproject: \"muse-brain\"\ntags: [\"運用\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"muse-brain-curator hookをdisableしIssueへ追報\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-21T22:23:00+09:00",
+    "endDate": "2026-12-21T22:53:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
