@@ -462,6 +462,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-9701612103ca7b69f773",
+    "memberId": "m-208c42628306",
+    "eventTitle": "DeFi loopbatch55 pack作成（AGY未起動）",
+    "description": "loop3h run 51672228708 success、release loop-53505110-53505119。unknown 15種中新規3種を切り分け loopbatch55-pack（BRIEF/seed/census/undecided）作成。known_pools.json変更通知は取得失敗（hash null）による誤検知で実ファイル未変更（6357 pools/5597 decimals）。AGY起動は未起動backlog（24,27-42,44-47,49-55）の一括/個別判断待ちのため保留。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T07:06:00+09:00",
+    "endDate": "2026-12-25T07:36:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-9ee6013abe181ec88563",
     "memberId": "m-208c42628306",
     "eventTitle": "[skill] imozuruをv3.1.0へ更新しimoguiを新規導入",
@@ -562,6 +572,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-b6894d40930bae2021a9",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[defi] DeFi loopbatch50 pack作成（新規unknown 9種、AGY未起動）",
+    "description": "loop3h run 51507242441 success、release loop-53505060-53505069。unknown 13種/14件中、新規9種をloopbatch50-packへ保存。AGYは未起動backlogの本人判断待ちのため起動せず。\n```yaml\nproject: \"base-block-chunks\"\ntags: [\"defi\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/base-block-chunks/actions/runs/51507242441\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-24T13:27:00+09:00",
+    "endDate": "2026-12-24T13:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-c225220d5772dea95853",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[設定] muse-brain用GitHub App鍵を受け取り配置・検証",
@@ -630,6 +650,16 @@
     "endDate": "2026-12-21T22:53:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-d6379b74c3ee96553f2d",
+    "memberId": "m-208c42628306",
+    "eventTitle": "loopbatch44-pack作成（真新規unknown 5種、AGY未起動・backlog判断待ち）",
+    "description": "loop3h run 51328024924 success, release loop-53505000-53505009, 2462 tx, unknown 6種/7events, 真新規5種をloopbatch44-packに材料化。AGY未起動、backlog 24,27-42,44判断待ち。\n```yaml\nproject: \"base-block-chunks\"\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/base-block-chunks/releases/tag/loop-53505000-53505009\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-23T21:26:00+09:00",
+    "endDate": "2026-12-23T21:56:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
    },
    {
     "id": "sync-dfe74da2d5b395c3fe45",

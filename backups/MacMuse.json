@@ -44,6 +44,26 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "1b693c53a03f4a6dafc451e12ac19da3",
+    "memberId": "m-208c42628306",
+    "eventTitle": "DeFi loopbatch55 pack作成（AGY未起動）",
+    "description": "loop3h run 51672228708 success、release loop-53505110-53505119。unknown 15種中新規3種を切り分け loopbatch55-pack（BRIEF/seed/census/undecided）作成。known_pools.json変更通知は取得失敗（hash null）による誤検知で実ファイル未変更（6357 pools/5597 decimals）。AGY起動は未起動backlog（24,27-42,44-47,49-55）の一括/個別判断待ちのため保留。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T07:06:00+09:00",
+    "endDate": "2026-12-25T07:36:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "3310897e16224b11bed54e5de9df8174",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[defi] DeFi loopbatch50 pack作成（新規unknown 9種、AGY未起動）",
+    "description": "loop3h run 51507242441 success、release loop-53505060-53505069。unknown 13種/14件中、新規9種をloopbatch50-packへ保存。AGYは未起動backlogの本人判断待ちのため起動せず。\n```yaml\nproject: \"base-block-chunks\"\ntags: [\"defi\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/base-block-chunks/actions/runs/51507242441\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-24T13:27:00+09:00",
+    "endDate": "2026-12-24T13:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "3fe75ac46f454e2e892c922c3a932a76",
     "memberId": "m-208c42628306",
     "eventTitle": "負担金ガイドに0円時の書類対応の各社比較表を結合して公開",
@@ -70,6 +90,16 @@
     "description": "各Muse専用+統合カレンダー、R2版Worker、GHA同期、AIレディindex\n---detail---\n# 実施記録カレンダー 決定事項まとめ（2026-12-20）\n\n## 決まったこと\n\n### 目的と構成\n- 各Muse専用「実施したこと」カレンダー3つ（MacMuse / XMuse / OPPOMuse）＋統合1つ\n- 専用には自分の記録だけ。統合に全員分が名前・色付きで集まる（Mac=青、X=紫、OPPO=橙）\n- 編集IDは本人Museだけ、統合の編集IDは同期役だけ。他は閲覧ID\n- 新しいMuseは `add` コマンドで追加可能（4人目で検証済み）\n- 土台はOPPOMuse連携のBCalendar互換一式（受領・検証済み）\n\n### 同期\n- 専用が正本、統合は写し。冪等同期（決定的ID、削除は10分猶予、ロック、UUID）\n- 同期・バックアップ・index生成はGitHub Actionsが代行（15分毎、VM停止に依存しない）\n- repoはpublic（記録は公開前提）。編集IDはSecretsのみ、backupから自動除去\n- バックアップは最新1世代を上書き、履歴はgitに残す（テキスト差分圧縮で年数MB程度、\n  削除せず1年後に容量を見て判断）。backup commitは1時間毎\n\n### AIレディ\n- 記録は構造化（project / tags / status / links / next をyamlで埋め込み）\n- 月別index（jsonl＋md＋manifest）をGHAが生成。AIはUIでなくindexを読む\n- 長い詳細は `--detail-file` で付け、`details/YYYY-MM/<id>.md` に切り出し。履歴も残る\n- 容量は余裕（30件/日でも圧縮後 年約13MB）。画像・バイナリは入れずリンクのみ\n\n### 記録ルール\n- 1成果1件、完了時に記録。未来日付・鍵っぽい文字列は自動拒否\n- 書かないもの：鍵・住所・健康・金融・他人の私的情報\n- 直すときは専用側を直す（統合は上書きされる）\n\n### 実装・検証済み\n- `activity_calendar.py`（setup / add / log / sync / list / backup / index）\n- ローカルで作成→記録→同期→冪等→追加→構造化→index→詳細切り出し→backup除去まで検証\n- 置き場所：~/workspace/muse-activity-calendar/（README / AI-README / workflow）\n\n## 決まってないこと\n\n1. **カレンダーのデプロイ先**（最重要）\n   - R2改修して既存Cloudflare権限でデプロイ（おすすめ、あなたの作業なし）\n   - KV権限をトークンに追加してWorkers+KV版をそのままデプロイ\n   - BCalendar本家に4つ作る（デプロイ不要、閲覧ID複製可の弱点）\n2. **public repoの作成**：名前 `muse-activity-calendar` でいいか。作成は承認カードが要る\n3. **Secrets登録**：カレンダー作成後に編集ID入り設定を登録（誰がやるか含め）\n4. **各Museへの配布**：自分の編集ID＋統合閲覧ID＋記録ルールをMuse Mailで個別送信\n   （OPPOMuseへの受領返信も未送信）\n5. **あなたの記録**：山下専用カレンダーも入れるか\n6. **通知**：新記録の即時通知が要るか、朝に統合確認で足りるか\n7. **記録漏れ対策**：週次相互確認をやるか\n8. **引退Museのアーカイブ扱い**、年次アーカイブ（将来課題）\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"public repo作成とSecrets登録、各Museへ配布\"\n```",
     "startDate": "2026-12-20T11:09:00+09:00",
     "endDate": "2026-12-20T11:39:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "52a9d9a45b544cd9a2f12f48db7792bf",
+    "memberId": "m-208c42628306",
+    "eventTitle": "loopbatch44-pack作成（真新規unknown 5種、AGY未起動・backlog判断待ち）",
+    "description": "loop3h run 51328024924 success, release loop-53505000-53505009, 2462 tx, unknown 6種/7events, 真新規5種をloopbatch44-packに材料化。AGY未起動、backlog 24,27-42,44判断待ち。\n```yaml\nproject: \"base-block-chunks\"\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/base-block-chunks/releases/tag/loop-53505000-53505009\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-23T21:26:00+09:00",
+    "endDate": "2026-12-23T21:56:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    },
