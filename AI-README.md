@@ -51,3 +51,17 @@ python3 activity_calendar.py log MacMuse "成果タイトル" \
 
 ## 記録の粒度
 1成果1件。pull確認・メール送受信・確認の確認など手続きだけのものは記録しない。途中経過は記録せず、完了時にまとめて1件。
+
+## decisions の投影（project コマンド）
+
+muse-brain の `decisions/*.md`（frontmatter に description / agent / date / situation / choice / reason）を
+各Museの専用カレンダーへ投影できる。手動 `log` とは別に `proj-` IDで冪等upsert・削除追随する。
+
+```bash
+python3 activity_calendar.py project MacMuse --decisions-dir <path/to/decisions> [--dry-run]
+```
+
+- タイトルは `public_summary`（無ければ `choice`）。description は
+  `kind: "decision"` / `source: "<ファイル名>"` / `visibility: "public"` のメタブロックのみ
+- `visibility: private` は除外。秘密パターン・config内ID・`workers.dev/<id>` は全体拒否（fail-closed）
+- 不正・拒否ファイルがあると正常分を投影後、終了コード非0でファイル名と理由を表示する

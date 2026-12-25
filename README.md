@@ -90,3 +90,32 @@ backupから編集ID・閲覧IDを自動除去（実装・検証済み）、Secr
 - 1成果1件。成果とは、実装・調査結論・設定変更・意思決定・外部への提出など、後から参照する価値があるもの。
 - pull確認・メール送受信・確認の確認など、手続きだけのものは記録しない。
 - 同じ作業の途中経過は記録せず、完了時にまとめて1件にする。
+
+## decisions投影（projectコマンド）
+
+完了報告前の手動記録に依存しないため、判断ログ（muse-brain の `decisions/*.md`）の
+frontmatter を各Museの専用カレンダーへ決定論的に投影できる。
+
+```bash
+python3 activity_calendar.py project MacMuse --decisions-dir <path/to/decisions> [--dry-run]
+```
+
+- 対象は `<agent>` が config の `sources[].name` と一致する専用カレンダーのみ（他専用・統合へは書かない）。
+  `sync` は呼ばない（GHAが15分毎に代行）。同時実行は `.project-<agent>.lock` で排他。
+- 源泉は `--decisions-dir` 直下の `*.md`（`README.md` は除外）。先頭の `---`〜`---` を
+  `key: value` の単純形式として解析する。解析不能・必須項目欠落（description / agent / date / choice）・
+  date不正・未来日（JSTの今日より後）・タイトル500字超は、そのファイルを拒否する。
+  他agentのファイルは無視（拒否にも数えない）。`visibility: private` は拒否ではなく除外。
+- 公開フィールドは allowlist のみ。タイトルは `public_summary`（無ければ `choice`）。
+  description は `kind: "decision"` / `source: "<ファイル名>"` / `visibility: "public"` の
+  yamlブロックだけで、situation / reason / 本文 / description は出さない。
+- イベントIDは `proj-` + `sha256("decision|<agent>|<ファイル名>")` の先頭24文字。
+  専用カレンダーの `proj-` イベントだけを want と照合し、upsert/delete を `/changes` へ
+  400件/400KB 分割で送る。手動 `log` のイベントには触らない。再実行は冪等。
+- 公開ゲート（fail-closed）: 送信前にタイトルとdescription全体へ `secret_hit()`（秘密パターン・
+  config内ID・`workers.dev/<id>`）を適用し、ヒットしたイベントは全体を拒否する。
+  回避手段は無い（`--force` 相当なし）。拒否が1件でもあれば正常分を投影したうえで
+  終了コードを非0にし、拒否ファイル名と理由を表示する。
+- `--dry-run` は読み取りと差分計算のみで書き込みAPIを呼ばない。差分件数と対象ファイル名を表示する。
+- 出力: `project: agent=<agent> want=<n> upserted=<n> deleted=<n> rejected=<n> excluded=<n>`
+  の1行＋拒否の明細。

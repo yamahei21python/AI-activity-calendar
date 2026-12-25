@@ -27,6 +27,11 @@ import argparse, fcntl, hashlib, json, os, re, sys, time, urllib.error, urllib.r
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+try:
+    import requests
+except ImportError:  # GHA等、requestsが無い環境ではurllibへ縮退
+    requests = None
+
 ROOT = Path(__file__).parent
 CONFIG = Path(os.environ.get("ACTIVITY_CONFIG", ROOT / "config.json"))
 JST = timezone(timedelta(hours=9))
@@ -34,16 +39,31 @@ MUSES = [("MacMuse", "blueberry"), ("XMuse", "grape"), ("OPPOMuse", "tangerine")
 
 
 def api(base, method, path, body=None, retry=True):
-    req = urllib.request.Request(
-        base.rstrip("/") + path, method=method,
-        data=json.dumps(body).encode() if body is not None else None,
-        headers={"Content-Type": "application/json", "User-Agent": "activity-calendar/1"})
+    # urllibはVMのproxy経由で大きい応答（events一覧等）が途中で切れ
+    # IncompleteReadになる（2026-12-22実測、再試行しても同じ）。
+    # requests(urllib3)では完全取得できるため、あればそちらを使う。
+    url = base.rstrip("/") + path
+    headers = {"Content-Type": "application/json", "User-Agent": "activity-calendar/1"}
     last = None
     for attempt in range(4 if retry else 1):
         try:
+            if requests is not None:
+                r = requests.request(method, url, json=body, headers=headers, timeout=30)
+                if r.status_code >= 500:
+                    raise RuntimeError(f"HTTP {r.status_code}")
+                if r.status_code >= 400:
+                    safe = re.sub(r"/[A-Za-z0-9_-]{16,}(?=/|$)", "/<id>", path)
+                    raise SystemExit(f"API {method} {safe} -> HTTP {r.status_code}")
+                return r.json() if r.content else None
+            req = urllib.request.Request(
+                url, method=method,
+                data=json.dumps(body).encode() if body is not None else None,
+                headers=headers)
             with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read()
                 return json.loads(raw) if raw else None
+        except SystemExit:
+            raise
         except urllib.error.HTTPError as e:
             if e.code < 500:
                 safe = re.sub(r"/[A-Za-z0-9_-]{16,}(?=/|$)", "/<id>", path)
@@ -105,13 +125,26 @@ def cmd_add(args):
     cmd_sync(args)
 
 
-def member_id(base, cal_id, name):
+def secret_hit(text, cfg):
+    """秘密・カレンダーID・worker URLを含むか（log と project で共通のゲート）。"""
+    secret_pat = (r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+                  r"|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}"
+                  r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"
+                  r"|(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*\S+)")
+    cfg_ids = [x["id"] for x in cfg["sources"]] + [cfg.get("target_id") or ""] + \
+              list((cfg.get("view_ids") or {}).values())
+    return bool(re.search(secret_pat, text, re.I) or any(i and i in text for i in cfg_ids)
+                or re.search(r"workers\.dev/[A-Za-z0-9_-]{16,}", text))
+
+
+def member_id(base, cal_id, name, create=True):
     cal = api(base, "GET", f"/{cal_id}")["calendar"]
     for m in cal.get("teamMembers") or []:
         if m.get("name") == name:
             return m["id"]
     mid = "m-" + hashlib.sha1(name.encode()).hexdigest()[:12]
-    api(base, "POST", f"/{cal_id}/team-members", {"id": mid, "name": name, "email": ""})
+    if create:
+        api(base, "POST", f"/{cal_id}/team-members", {"id": mid, "name": name, "email": ""})
     return mid
 
 
@@ -147,14 +180,7 @@ def cmd_log(args):
     if not args.force:
         whole = "\n".join([title, desc, args.project or "", " ".join(args.tag or []),
                            " ".join(args.link or []), args.next or ""])
-        secret_pat = (r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
-                      r"|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}"
-                      r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"
-                      r"|(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*\S+)")
-        cfg_ids = [x["id"] for x in cfg["sources"]] + [cfg.get("target_id") or ""] + \
-                  list((cfg.get("view_ids") or {}).values())
-        if re.search(secret_pat, whole, re.I) or any(i and i in whole for i in cfg_ids) \
-                or re.search(r"workers\.dev/[A-Za-z0-9_-]{16,}", whole):
+        if secret_hit(whole, cfg):
             raise SystemExit("looks like a secret/calendar ID is included; remove it (--force to override)")
     ev = {"id": uuid.uuid4().hex,
           "memberId": member_id(base, src["id"], args.muse),
@@ -199,6 +225,21 @@ def synced_id(muse, event_id):
     return "sync-" + hashlib.sha1(f"{muse}:{event_id}".encode()).hexdigest()[:20]
 
 
+def post_changes(base, cal_id, upserts, deletes):
+    """POST /changes 用に件数・バイト数で分割（worker上限500件/512KB）。"""
+    chunks, cur_chunk, cur_bytes = [], [], 0
+    for item in [("u", e) for e in upserts] + [("d", d) for d in deletes]:
+        size = len(json.dumps(item[1], ensure_ascii=False).encode())
+        if cur_chunk and (len(cur_chunk) >= 400 or cur_bytes + size > 400_000):
+            chunks.append(cur_chunk); cur_chunk, cur_bytes = [], 0
+        cur_chunk.append(item); cur_bytes += size
+    if cur_chunk: chunks.append(cur_chunk)
+    for chunk in chunks:
+        api(base, "POST", f"/{cal_id}/changes",
+            {"upsertEvents": [e for t, e in chunk if t == "u"],
+             "deleteEventIds": [d for t, d in chunk if t == "d"]})
+
+
 def cmd_sync(args):
     lock = open(ROOT / ".sync.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
     cfg = load(); base = cfg["api_base"]; target = cfg["target_id"]
@@ -226,17 +267,7 @@ def cmd_sync(args):
     # （GHAは毎回新品runnerのため、ローカルstateに依存する設計は使わない）。
     deletes = [sid for sid in cur if sid not in want]
     # changesは件数・バイト数で分割（worker上限500件/512KB）
-    chunks, cur_chunk, cur_bytes = [], [], 0
-    for item in [("u", e) for e in upserts] + [("d", d) for d in deletes]:
-        size = len(json.dumps(item[1], ensure_ascii=False).encode())
-        if cur_chunk and (len(cur_chunk) >= 400 or cur_bytes + size > 400_000):
-            chunks.append(cur_chunk); cur_chunk, cur_bytes = [], 0
-        cur_chunk.append(item); cur_bytes += size
-    if cur_chunk: chunks.append(cur_chunk)
-    for chunk in chunks:
-        api(base, "POST", f"/{target}/changes",
-            {"upsertEvents": [e for t, e in chunk if t == "u"],
-             "deleteEventIds": [d for t, d in chunk if t == "d"]})
+    post_changes(base, target, upserts, deletes)
     print(f"sync: sources={len(cfg['sources'])} events={len(want)} "
           f"upserted={len(upserts)} deleted={len(deletes)}")
 
@@ -352,6 +383,163 @@ def cmd_index(args):
     print(f"index: total={len(events)} months={list(by_month)} -> {out}")
 
 
+def parse_frontmatter(text):
+    """先頭の --- 〜 --- だけを key: value の単純形式として解析する。"""
+    lines = text.lstrip("\ufeff").splitlines()
+    if not lines or lines[0].strip() != "---":
+        raise ValueError("missing frontmatter")
+    end = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end = i
+            break
+    if end is None:
+        raise ValueError("unterminated frontmatter")
+    meta = {}
+    for line in lines[1:end]:
+        if not line.strip():
+            continue
+        if line[:1].isspace() or ":" not in line:
+            raise ValueError("unsupported frontmatter syntax")
+        key, raw = line.split(":", 1)
+        key = key.strip()
+        raw = raw.strip()
+        if not key:
+            raise ValueError("empty frontmatter key")
+        if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+            try:
+                val = json.loads(raw)
+            except Exception:
+                val = raw[1:-1]
+        elif len(raw) >= 2 and raw[0] == "'" and raw[-1] == "'":
+            val = raw[1:-1]
+        else:
+            val = raw
+        meta[key] = val
+    return meta
+
+
+def decision_description(filename):
+    return "\n".join([
+        "```yaml",
+        f"kind: {json.dumps('decision')}",
+        f"source: {json.dumps(filename, ensure_ascii=False)}",
+        f"visibility: {json.dumps('public')}",
+        "```",
+    ])
+
+
+def decision_id(agent, filename):
+    return "proj-" + hashlib.sha256(f"decision|{agent}|{filename}".encode()).hexdigest()[:24]
+
+
+def validate_event(ev):
+    for k in ("id", "memberId", "eventTitle", "description",
+              "startDate", "endDate", "eventTypeId"):
+        if not isinstance(ev.get(k), str):
+            return f"invalid payload: {k} must be str"
+    if not isinstance(ev.get("isAllDay"), bool):
+        return "invalid payload: isAllDay must be bool"
+    return None
+
+
+def cmd_project(args):
+    cfg = load(); base = cfg["api_base"]
+    src = next((s for s in cfg.get("sources") or []
+                if s.get("name") == args.agent), None)
+    if src is None:
+        raise SystemExit(f"unknown agent: {args.agent} (not in config sources)")
+    ddir = Path(args.decisions_dir)
+    if not ddir.is_dir():
+        raise SystemExit(f"decisions dir not found: {ddir}")
+    lock_name = re.sub(r"[^A-Za-z0-9_.-]", "_", args.agent)
+    lock = open(ROOT / f".project-{lock_name}.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    today = datetime.now(JST).date()
+    rejected = []
+    excluded = 0
+    candidates = []
+    files = sorted(p for p in ddir.iterdir()
+                   if p.is_file() and p.suffix == ".md" and p.name.lower() != "readme.md")
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except Exception:
+            rejected.append((path.name, "cannot read file")); continue
+        try:
+            meta = parse_frontmatter(text)
+        except ValueError as e:
+            rejected.append((path.name, str(e))); continue
+        file_agent = meta.get("agent")
+        if not isinstance(file_agent, str) or not file_agent.strip():
+            rejected.append((path.name, "missing required field: agent")); continue
+        if file_agent.strip() != args.agent:
+            continue  # 他agentのファイルは無視（拒否にも数えない）
+        if str(meta.get("visibility", "")).strip() == "private":
+            excluded += 1; continue
+        missing = [k for k in ("description", "choice", "date")
+                   if not isinstance(meta.get(k), str) or not meta[k].strip()]
+        if missing:
+            rejected.append((path.name, "missing required field: " + ",".join(missing)))
+            continue
+        dstr = meta["date"].strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", dstr):
+            rejected.append((path.name, "invalid date")); continue
+        try:
+            d = datetime.strptime(dstr, "%Y-%m-%d").date()
+        except ValueError:
+            rejected.append((path.name, "invalid date")); continue
+        if d > today:
+            rejected.append((path.name, "date is in the future")); continue
+        pub = meta.get("public_summary")
+        if isinstance(pub, str) and pub.strip():
+            title = pub.strip()
+        else:
+            title = meta["choice"].strip()
+        if len(title) > 500:
+            rejected.append((path.name, "title exceeds 500 chars")); continue
+        desc = decision_description(path.name)
+        if secret_hit(title + "\n" + desc, cfg):
+            rejected.append((path.name, "secret pattern detected")); continue
+        candidates.append((path.name, title, dstr, desc))
+    want = {}; want_files = {}
+    if candidates:
+        mid = member_id(base, src["id"], args.agent, create=not args.dry_run)
+        for filename, title, dstr, desc in candidates:
+            ev = {"id": decision_id(args.agent, filename), "memberId": mid,
+                  "eventTitle": title, "description": desc,
+                  "startDate": f"{dstr}T00:00:00+09:00",
+                  "endDate": f"{dstr}T23:59:59+09:00",
+                  "isAllDay": True, "eventTypeId": src.get("color", "default")}
+            err = validate_event(ev)
+            if err:
+                rejected.append((filename, err)); continue
+            want[ev["id"]] = ev; want_files[ev["id"]] = filename
+    cur = {e["id"]: e for e in (api(base, "GET", f"/{src['id']}/events").get("events") or [])
+           if str(e.get("id", "")).startswith("proj-")}
+    keys = ("id", "memberId", "eventTitle", "description", "startDate", "endDate",
+            "isAllDay", "eventTypeId")
+    upserts = [ev for sid, ev in want.items()
+               if sid not in cur or any(cur[sid].get(k) != ev[k] for k in keys)]
+    deletes = [sid for sid in cur if sid not in want]
+    if not args.dry_run and (upserts or deletes):
+        post_changes(base, src["id"], upserts, deletes)
+    rejected.sort(key=lambda x: x[0])
+    print(f"project: agent={args.agent} want={len(want)} upserted={len(upserts)} "
+          f"deleted={len(deletes)} rejected={len(rejected)} excluded={excluded}")
+    for filename, reason in rejected:
+        print(f"rejected: {filename}: {reason}")
+    if args.dry_run:
+        for ev in upserts:
+            print(f"would_upsert: {want_files.get(ev['id'], ev['id'])}")
+        for sid in deletes:
+            m = re.search(r'^source:\s*"?([^"\n]+)"?\s*$',
+                          (cur.get(sid) or {}).get("description") or "", re.M)
+            print(f"would_delete: {m.group(1) if m else sid}")
+    if rejected:
+        raise SystemExit(1)
+
+
 def cmd_rotate(args):
     """編集ID（または閲覧ID）を再発行し、configを更新する。漏洩時のローテーション用。"""
     cfg = load(); base = cfg["api_base"]
@@ -391,6 +579,9 @@ if __name__ == "__main__":
     s = sub.add_parser("backup"); s.add_argument("--out")
     s.add_argument("--no-stamp", action="store_true"); s.set_defaults(f=cmd_backup)
     s = sub.add_parser("index"); s.add_argument("--out"); s.set_defaults(f=cmd_index)
+    s = sub.add_parser("project"); s.add_argument("agent")
+    s.add_argument("--decisions-dir", required=True); s.add_argument("--dry-run", action="store_true")
+    s.set_defaults(f=cmd_project)
     s = sub.add_parser("rotate"); s.add_argument("name")
     s.add_argument("--view", action="store_true"); s.set_defaults(f=cmd_rotate)
     a = p.parse_args(); a.f(a)
