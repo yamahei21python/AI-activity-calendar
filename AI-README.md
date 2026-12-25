@@ -65,3 +65,4 @@ python3 activity_calendar.py project MacMuse --decisions-dir <path/to/decisions>
   `kind: "decision"` / `source: "<ファイル名>"` / `visibility: "public"` のメタブロックのみ
 - `visibility: private` は除外。秘密パターン・config内ID・`workers.dev/<id>` は全体拒否（fail-closed）
 - 不正・拒否ファイルがあると正常分を投影後、終了コード非0でファイル名と理由を表示する
+- 自動実行は各VMで `deploy/install-project-timer.sh <agent> <decisions-dir>` を1回実行（systemd user timer、15分毎）
