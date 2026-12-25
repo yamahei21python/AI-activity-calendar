@@ -123,15 +123,21 @@ python3 activity_calendar.py project MacMuse --decisions-dir <path/to/decisions>
 ### timer配線（各MuseのVMで1回）
 
 投影は各MuseのVMローカルで回す（自分の専用カレンダーだけ書く。configとdecisionsは各自の手元）。
-設置スクリプトが systemd user timer（15分毎、Persistent）を生成・有効化する。再実行しても同じunitで上書きする冪等動作。
+設置スクリプトが systemd user timer（起動2分後＋15分毎、Persistent）を生成・有効化する。
+同じunitパスへ上書きする冪等動作で、再実行しても二重登録しない。
+agent名・decisionsパス・configパスは実行前に検証し、不正ならunitを書き換えず非0終了する。
 
 ```bash
 git pull
 deploy/install-project-timer.sh MacMuse ~/muse-brain-curator/decisions
-# config既定: ~/.config/ai-activity-calendar/config.json（第3引数で変更可）
-systemctl --user list-timers ai-activity-project.timer
+# config既定: ~/.config/ai-activity-calendar/config.json
+# 変更する場合: deploy/install-project-timer.sh MacMuse <decisions-dir> <config-path>
+# unit生成だけ確認する場合（systemctlを呼ばない）: 末尾に --no-enable
+systemctl --user list-timers ai-activity-project.timer --no-pager
 journalctl --user -u ai-activity-project.service -n 20
 ```
 
-止めるときは `systemctl --user disable --now ai-activity-project.timer`。
-VM差替でunitが消えたら同じコマンドを再実行する。
+- 止める: `systemctl --user disable --now ai-activity-project.timer`
+- 再開: `systemctl --user enable --now ai-activity-project.timer`
+- VM差替後: homeは残るが有効化状態は失われうる。同じ設置コマンドを再実行すれば復旧する。
+- 設置直後の確認は `python3 activity_calendar.py project MacMuse --decisions-dir <dir> --dry-run` を使う（実書き込みなし）。

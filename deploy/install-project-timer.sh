@@ -5,23 +5,66 @@
 # config既定: ~/.config/ai-activity-calendar/config.json（編集ID入り、権限600で各自保管）
 set -euo pipefail
 
-agent="${1:-}"; decisions="${2:-}"; config="${3:-$HOME/.config/ai-activity-calendar/config.json}"
-no_enable=0
-for a in "$@"; do [ "$a" = "--no-enable" ] && no_enable=1; done
-[ "$config" = "--no-enable" ] && config="$HOME/.config/ai-activity-calendar/config.json"
+usage() {
+  echo "usage: $0 <agent> <decisions-dir> [config-path] [--no-enable]" >&2
+}
 
-if [ -z "$agent" ] || [ -z "$decisions" ]; then
-  echo "usage: $0 <agent> <decisions-dir> [config-path] [--no-enable]" >&2; exit 2
+no_enable=0
+args=()
+for a in "$@"; do
+  case "$a" in
+    --no-enable) no_enable=1 ;;
+    -h|--help) usage; exit 0 ;;
+    -*) echo "unknown option: $a" >&2; usage; exit 2 ;;
+    *) args+=("$a") ;;
+  esac
+done
+if [ "${#args[@]}" -lt 2 ] || [ "${#args[@]}" -gt 3 ]; then
+  usage; exit 2
 fi
-repo="$(cd "$(dirname "$0")/.." && pwd)"
+agent="${args[0]}"
+decisions="${args[1]}"
+config="${args[2]:-$HOME/.config/ai-activity-calendar/config.json}"
+
+# 1) 引数の検証（何も書き換える前に全部済ませる）
+if ! [[ "$agent" =~ ^[A-Za-z][A-Za-z0-9_-]{0,63}$ ]]; then
+  echo "invalid agent name: $agent" >&2; exit 2
+fi
+if [ ! -d "$decisions" ]; then
+  echo "decisions dir not found: $decisions" >&2; exit 1
+fi
 decisions="$(cd "$decisions" && pwd)"
 case "$config" in /*) ;; *) config="$PWD/$config" ;; esac
-[ -f "$repo/activity_calendar.py" ] || { echo "activity_calendar.py not found in $repo" >&2; exit 1; }
-[ -f "$config" ] || { echo "config not found: $config" >&2; exit 1; }
-command -v python3 >/dev/null || { echo "python3 not found" >&2; exit 1; }
+if [ ! -f "$config" ]; then
+  echo "config not found: $config" >&2; exit 1
+fi
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+if [ ! -f "$repo/activity_calendar.py" ]; then
+  echo "activity_calendar.py not found in $repo" >&2; exit 1
+fi
+if ! command -v python3 >/dev/null; then
+  echo "python3 not found" >&2; exit 1
+fi
+# configがJSONとして読めてsourcesがある場合だけ、agentがその中にあるか確認する（読むだけで秘密は出さない）
+python3 - "$config" "$agent" <<'PY' || exit 1
+import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        cfg = json.load(f)
+except Exception:
+    sys.exit(0)  # 中身の検証は project コマンド側に任せる
+if isinstance(cfg, dict) and isinstance(cfg.get("sources"), list) and cfg["sources"]:
+    names = [s.get("name") for s in cfg["sources"] if isinstance(s, dict)]
+    if sys.argv[2] not in names:
+        print(f"agent not found in config sources: {sys.argv[2]}", file=sys.stderr)
+        sys.exit(1)
+PY
+case "$decisions$config" in *$'\n'*) echo "path must not contain newline" >&2; exit 2 ;; esac
 
+# 2) unit生成（同じ内容で上書き。二重登録しない）
 unit_dir="$HOME/.config/systemd/user"
 mkdir -p "$unit_dir"
+py="$(command -v python3)"
 cat > "$unit_dir/ai-activity-project.service" <<EOF
 [Unit]
 Description=Project decisions into AI-activity-calendar ($agent)
@@ -31,7 +74,7 @@ After=network-online.target
 Type=oneshot
 WorkingDirectory=$repo
 Environment=ACTIVITY_CONFIG=$config
-ExecStart=$(command -v python3) $repo/activity_calendar.py project $agent --decisions-dir $decisions
+ExecStart=$py $repo/activity_calendar.py project $agent --decisions-dir $decisions
 EOF
 cat > "$unit_dir/ai-activity-project.timer" <<'EOF'
 [Unit]
