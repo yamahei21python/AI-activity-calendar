@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """自己完結テスト: 一時ディレクトリ + 同梱モックサーバーで実行。実データに触らない。
 実行: python3 tests/test_activity.py"""
-import json, os, subprocess, sys, tempfile, time, urllib.request
+import hashlib, json, os, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -17,6 +17,38 @@ def run(env, *args, expect_fail=False):
     else:
         assert r.returncode == 0, f"failed: {args}\n{r.stdout}{r.stderr}"
     return r.stdout + r.stderr
+
+
+def write_decision(ddir, filename, agent="MacMuse", choice="成果", date="2026-12-20",
+                   description="判断の記録", situation="状況", reason="理由",
+                   public_summary=None, visibility=None, body="補足"):
+    lines = ["---", f"description: {description}", f"agent: {agent}", f"date: {date}",
+             f"situation: {situation}", f"choice: {choice}", f"reason: {reason}"]
+    if public_summary is not None:
+        lines.append(f"public_summary: {public_summary}")
+    if visibility is not None:
+        lines.append(f"visibility: {visibility}")
+    lines.append("---")
+    if body:
+        lines += ["", body]
+    p = ddir / filename
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return p
+
+
+def parse_summary(out):
+    line = next(l for l in out.splitlines() if l.startswith("project: "))
+    parts = dict(kv.split("=", 1) for kv in line[len("project: "):].split())
+    return {k: (int(v) if v.isdigit() else v) for k, v in parts.items()}
+
+
+def get_events(cal_id):
+    return json.loads(urllib.request.urlopen(f"{BASE}/{cal_id}/events").read())["events"]
+
+
+def calendar_team_names(cal_id):
+    cal = json.loads(urllib.request.urlopen(f"{BASE}/{cal_id}").read())["calendar"]
+    return sorted(m.get("name", "") for m in cal.get("teamMembers") or [])
 
 
 def main():
@@ -98,6 +130,171 @@ def main():
             urllib.request.urlopen(req)
             run(env, "sync")
             assert "書式ゆれprivate" not in run(env, "list")
+
+            # ---------- project: decisions 投影 ----------
+            mac_id = cfg["sources"][0]["id"]
+            x_id = cfg["sources"][1]["id"]
+            oppo_id = cfg["sources"][2]["id"]
+            all_ids = [mac_id, x_id, oppo_id, cfg["target_id"]]
+            manual_count = sum(1 for e in get_events(mac_id)
+                               if not str(e["id"]).startswith("proj-"))
+            target_before = len(get_events(cfg["target_id"]))
+
+            d1 = td / "decisions1"; d1.mkdir()
+            run(env, "project", "UnknownMuse", "--decisions-dir", str(d1), expect_fail=True)
+            write_decision(d1, "2026-12-20-MacMuse-public-a.md", choice="公開成果A")
+            write_decision(d1, "2026-12-20-XMuse-other-b.md", agent="XMuse",
+                           choice="XMuseの判断")
+            write_decision(d1, "2026-12-20-MacMuse-private-c.md",
+                           choice="非公開の成果C", visibility="private")
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d1))
+            s = parse_summary(out)
+            assert s == {"agent": "MacMuse", "want": 1, "upserted": 1, "deleted": 0,
+                         "rejected": 0, "excluded": 1}, out
+            mac_events = get_events(mac_id)
+            proj = [e for e in mac_events if str(e["id"]).startswith("proj-")]
+            assert len(proj) == 1 and proj[0]["eventTitle"] == "公開成果A", mac_events
+            pe = proj[0]
+            expect_id = "proj-" + hashlib.sha256(
+                b"decision|MacMuse|2026-12-20-MacMuse-public-a.md").hexdigest()[:24]
+            assert pe["id"] == expect_id, pe["id"]
+            assert pe["startDate"] == "2026-12-20T00:00:00+09:00", pe
+            assert pe["endDate"] == "2026-12-20T23:59:59+09:00", pe
+            assert pe["isAllDay"] is True and pe["eventTypeId"] == "blueberry", pe
+            assert pe["description"] == (
+                '```yaml\nkind: "decision"\n'
+                'source: "2026-12-20-MacMuse-public-a.md"\n'
+                'visibility: "public"\n```'), pe["description"]
+            assert pe["memberId"] == "m-" + hashlib.sha1(b"MacMuse").hexdigest()[:12], pe
+            assert len(mac_events) == manual_count + 1
+            assert len(get_events(x_id)) == 1, get_events(x_id)  # 他agent専用は不変
+            assert len(get_events(oppo_id)) == 0, get_events(oppo_id)
+            assert len(get_events(cfg["target_id"])) == target_before
+
+            # 冪等性: 同じ入力で2回目は upserted=0 deleted=0・総数不変
+            total_before = len(get_events(mac_id))
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d1))
+            s = parse_summary(out)
+            assert s["want"] == 1 and s["upserted"] == 0 and s["deleted"] == 0, out
+            assert len(get_events(mac_id)) == total_before
+
+            # 源泉修正: choice書き換え→upserted=1・ID不変・総数不変
+            write_decision(d1, "2026-12-20-MacMuse-public-a.md", choice="公開成果A改")
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d1))
+            s = parse_summary(out)
+            assert s["upserted"] == 1 and s["deleted"] == 0 and s["want"] == 1, out
+            mac_events = get_events(mac_id)
+            assert len(mac_events) == total_before, mac_events
+            pe = next(e for e in mac_events if str(e["id"]).startswith("proj-"))
+            assert pe["id"] == expect_id and pe["eventTitle"] == "公開成果A改", pe
+
+            # 源泉削除: deleted=1・手動logイベントは残る
+            (d1 / "2026-12-20-MacMuse-public-a.md").unlink()
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d1))
+            s = parse_summary(out)
+            assert s["want"] == 0 and s["deleted"] == 1 and s["upserted"] == 0, out
+            mac_events = get_events(mac_id)
+            assert len(mac_events) == manual_count, mac_events
+            assert all(not str(e["id"]).startswith("proj-") for e in mac_events)
+            titles = [e["eventTitle"] for e in mac_events]
+            assert any("残る記録" in t for t in titles), titles
+
+            # dry-run: 書き込み0（イベント・メンバー不変）で差分件数を表示
+            d2 = td / "decisions2"; d2.mkdir()
+            write_decision(d2, "2026-12-20-OPPOMuse-dryrun-d.md", agent="OPPOMuse",
+                           choice="dry-run対象")
+            def snapshot():
+                return {cid: {"events": sorted(json.dumps(e, sort_keys=True)
+                                               for e in get_events(cid)),
+                              "team_members": calendar_team_names(cid)}
+                        for cid in all_ids}
+            before = snapshot()
+            out = run(env, "project", "OPPOMuse", "--decisions-dir", str(d2), "--dry-run")
+            s = parse_summary(out)
+            assert s["want"] == 1 and s["upserted"] == 1 and s["deleted"] == 0 \
+                and s["rejected"] == 0, out
+            assert "would_upsert: 2026-12-20-OPPOMuse-dryrun-d.md" in out, out
+            assert snapshot() == before, "dry-run changed server state"
+
+            # dry-run の削除差分も書き込まず表示する
+            run(env, "project", "OPPOMuse", "--decisions-dir", str(d2))
+            assert len(get_events(oppo_id)) == 1
+            d2b = td / "decisions2b"; d2b.mkdir()
+            before = snapshot()
+            out = run(env, "project", "OPPOMuse", "--decisions-dir", str(d2b), "--dry-run")
+            s = parse_summary(out)
+            assert s["want"] == 0 and s["deleted"] == 1 and s["upserted"] == 0, out
+            assert "would_delete: 2026-12-20-OPPOMuse-dryrun-d.md" in out, out
+            assert snapshot() == before, "dry-run delete changed server state"
+
+            # 公開ゲート: カナリア20種は全て拒否・公開側に0件・終了コード非0
+            d3 = td / "decisions3"; d3.mkdir()
+            canaries = [
+                "sk-proj-ABCDEFGHIJKLMNOPQRST",
+                "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+                "github_pat_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_abcdefghijklmnopqrstuvwxyz",
+                "AKIAABCDEFGHIJKLMNOP",
+                "AIzaSyABCDEFGHIJKLMNOPQRSTUVWXYZ012345678",
+                "xoxb-1234567890-abcdefghij",
+                "-----BEGIN PRIVATE KEY-----",
+                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+                "password=hunter2hunter2",
+                "passwd: letmein",
+                "secret=mysecretvalue",
+                "api_key=abcdef123456",
+                "api-key: abcdef123456",
+                "token=abcdef123456",
+                "token: abcdef123456",
+                f"config id {mac_id}",
+                f"view id {cfg['view_ids']['XMuse']}",
+                f"target id {cfg['target_id']}",
+                "https://x.workers.dev/abc123def456ghi789",
+                "https://y.workers.dev/worker-id-9-abcdefgh",
+            ]
+            assert len(canaries) == 20, len(canaries)
+            for i, c in enumerate(canaries, 1):
+                write_decision(d3, f"2026-12-20-MacMuse-canary-{i:02d}.md", choice=c)
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d3), expect_fail=True)
+            s = parse_summary(out)
+            assert s["want"] == 0 and s["upserted"] == 0 and s["rejected"] == 20, out
+            cal_text = json.dumps(get_events(mac_id), ensure_ascii=False)
+            for c in canaries:
+                assert c not in cal_text, c
+
+            # 不正入力4種は拒否・正常分は投影
+            d4 = td / "decisions4"; d4.mkdir()
+            (d4 / "2026-12-20-MacMuse-nofm.md").write_text("# ただの本文\n", encoding="utf-8")
+            write_decision(d4, "2026-12-20-MacMuse-baddate.md", date="2026-02-30")
+            write_decision(d4, "2026-12-20-MacMuse-future.md", date="2999-01-01")
+            write_decision(d4, "2026-12-20-MacMuse-long.md", choice="あ" * 501)
+            write_decision(d4, "2026-12-20-MacMuse-good.md", choice="正常成果E")
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d4), expect_fail=True)
+            s = parse_summary(out)
+            assert s["want"] == 1 and s["upserted"] == 1 and s["rejected"] == 4 \
+                and s["deleted"] == 0, out
+            for fn in ("2026-12-20-MacMuse-nofm.md", "2026-12-20-MacMuse-baddate.md",
+                       "2026-12-20-MacMuse-future.md", "2026-12-20-MacMuse-long.md"):
+                assert fn in out, out
+            titles = [e["eventTitle"] for e in get_events(mac_id)]
+            assert "正常成果E" in titles and ("あ" * 501) not in titles, titles
+
+            # 非公開項目の不漏洩（situation/reason/本文/description/choice）
+            d5 = td / "decisions5"; d5.mkdir()
+            write_decision(d5, "2026-12-20-MacMuse-leak-01.md", choice="公開される判断",
+                           public_summary="公開タイトルF",
+                           description="DESC_LEAK_MARKER_XYZ",
+                           situation="SIT_LEAK_MARKER_XYZ",
+                           reason="REASON_LEAK_MARKER_XYZ",
+                           body="BODY_LEAK_MARKER_XYZ")
+            out = run(env, "project", "MacMuse", "--decisions-dir", str(d5))
+            s = parse_summary(out)
+            assert s["want"] == 1 and s["upserted"] == 1 and s["rejected"] == 0, out
+            pe = next(e for e in get_events(mac_id) if e["eventTitle"] == "公開タイトルF")
+            blob = json.dumps(pe, ensure_ascii=False)
+            for marker in ("DESC_LEAK_MARKER_XYZ", "SIT_LEAK_MARKER_XYZ",
+                           "REASON_LEAK_MARKER_XYZ", "BODY_LEAK_MARKER_XYZ",
+                           "公開される判断"):
+                assert blob.count(marker) == 0, (marker, blob)
             print("ALL TESTS PASSED")
         finally:
             srv.terminate()

@@ -2,6 +2,7 @@ config.json
 setup-output.txt
 sync-state.json
 .sync.lock
+.project-*.lock
 __pycache__/
 test-data/
 test-config.json
