@@ -62,9 +62,23 @@ PY
 case "$decisions$config" in *$'\n'*) echo "path must not contain newline" >&2; exit 2 ;; esac
 
 # 2) unit生成（同じ内容で上書き。二重登録しない）
-unit_dir="$HOME/.config/systemd/user"
+# root実行でuser busが無いVMではsystem unitへ入れる（user timerが使えない環境対策）
+scope="--user"; unit_dir="$HOME/.config/systemd/user"
+if [ "$(id -u)" = 0 ] && ! systemctl --user show-environment >/dev/null 2>&1; then
+  scope=""; unit_dir="/etc/systemd/system"
+fi
 mkdir -p "$unit_dir"
 py="$(command -v python3)"
+# systemd配下はシェルのproxy環境を引き継がない。設定があれば認証情報を除いてunitへ渡す
+proxy_env=""
+for v in HTTPS_PROXY HTTP_PROXY; do
+  val="${!v:-}"
+  if [ -n "$val" ]; then
+    val="$(printf '%s' "$val" | sed -E 's#^(https?://)[^/@]*@#\1#')"
+    proxy_env="${proxy_env}Environment=$v=$val
+"
+  fi
+done
 cat > "$unit_dir/ai-activity-project.service" <<EOF
 [Unit]
 Description=Project decisions into AI-activity-calendar ($agent)
@@ -74,7 +88,7 @@ After=network-online.target
 Type=oneshot
 WorkingDirectory=$repo
 Environment=ACTIVITY_CONFIG=$config
-ExecStart=$py $repo/activity_calendar.py project $agent --decisions-dir $decisions
+${proxy_env}ExecStart=$py $repo/activity_calendar.py project $agent --decisions-dir $decisions
 EOF
 cat > "$unit_dir/ai-activity-project.timer" <<'EOF'
 [Unit]
@@ -93,6 +107,9 @@ echo "wrote $unit_dir/ai-activity-project.{service,timer}"
 if [ "$no_enable" = 1 ]; then
   echo "skipped systemctl (--no-enable)"; exit 0
 fi
-systemctl --user daemon-reload
-systemctl --user enable --now ai-activity-project.timer
-systemctl --user list-timers ai-activity-project.timer --no-pager
+# shellcheck disable=SC2086
+systemctl $scope daemon-reload
+# shellcheck disable=SC2086
+systemctl $scope enable --now ai-activity-project.timer
+# shellcheck disable=SC2086
+systemctl $scope list-timers ai-activity-project.timer --no-pager
