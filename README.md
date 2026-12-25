@@ -119,3 +119,19 @@ python3 activity_calendar.py project MacMuse --decisions-dir <path/to/decisions>
 - `--dry-run` は読み取りと差分計算のみで書き込みAPIを呼ばない。差分件数と対象ファイル名を表示する。
 - 出力: `project: agent=<agent> want=<n> upserted=<n> deleted=<n> rejected=<n> excluded=<n>`
   の1行＋拒否の明細。
+
+### timer配線（各MuseのVMで1回）
+
+投影は各MuseのVMローカルで回す（自分の専用カレンダーだけ書く。configとdecisionsは各自の手元）。
+設置スクリプトが systemd user timer（15分毎、Persistent）を生成・有効化する。再実行しても同じunitで上書きする冪等動作。
+
+```bash
+git pull
+deploy/install-project-timer.sh MacMuse ~/muse-brain-curator/decisions
+# config既定: ~/.config/ai-activity-calendar/config.json（第3引数で変更可）
+systemctl --user list-timers ai-activity-project.timer
+journalctl --user -u ai-activity-project.service -n 20
+```
+
+止めるときは `systemctl --user disable --now ai-activity-project.timer`。
+VM差替でunitが消えたら同じコマンドを再実行する。
