@@ -27,6 +27,11 @@ import argparse, fcntl, hashlib, json, os, re, sys, time, urllib.error, urllib.r
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+try:
+    import requests
+except ImportError:  # GHA等、requestsが無い環境ではurllibへ縮退
+    requests = None
+
 ROOT = Path(__file__).parent
 CONFIG = Path(os.environ.get("ACTIVITY_CONFIG", ROOT / "config.json"))
 JST = timezone(timedelta(hours=9))
@@ -34,16 +39,31 @@ MUSES = [("MacMuse", "blueberry"), ("XMuse", "grape"), ("OPPOMuse", "tangerine")
 
 
 def api(base, method, path, body=None, retry=True):
-    req = urllib.request.Request(
-        base.rstrip("/") + path, method=method,
-        data=json.dumps(body).encode() if body is not None else None,
-        headers={"Content-Type": "application/json", "User-Agent": "activity-calendar/1"})
+    # urllibはVMのproxy経由で大きい応答（events一覧等）が途中で切れ
+    # IncompleteReadになる（2026-12-22実測、再試行しても同じ）。
+    # requests(urllib3)では完全取得できるため、あればそちらを使う。
+    url = base.rstrip("/") + path
+    headers = {"Content-Type": "application/json", "User-Agent": "activity-calendar/1"}
     last = None
     for attempt in range(4 if retry else 1):
         try:
+            if requests is not None:
+                r = requests.request(method, url, json=body, headers=headers, timeout=30)
+                if r.status_code >= 500:
+                    raise RuntimeError(f"HTTP {r.status_code}")
+                if r.status_code >= 400:
+                    safe = re.sub(r"/[A-Za-z0-9_-]{16,}(?=/|$)", "/<id>", path)
+                    raise SystemExit(f"API {method} {safe} -> HTTP {r.status_code}")
+                return r.json() if r.content else None
+            req = urllib.request.Request(
+                url, method=method,
+                data=json.dumps(body).encode() if body is not None else None,
+                headers=headers)
             with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read()
                 return json.loads(raw) if raw else None
+        except SystemExit:
+            raise
         except urllib.error.HTTPError as e:
             if e.code < 500:
                 safe = re.sub(r"/[A-Za-z0-9_-]{16,}(?=/|$)", "/<id>", path)
