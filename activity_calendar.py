@@ -231,6 +231,17 @@ def synced_id(muse, event_id):
     return "sync-" + hashlib.sha1(f"{muse}:{event_id}".encode()).hexdigest()[:20]
 
 
+def _valid_iso_date(v):
+    """ワーカーが受け付けるISO日付文字列か判定（None/欠損/不正形式を除外）。"""
+    if not isinstance(v, str) or not v:
+        return False
+    try:
+        datetime.fromisoformat(v.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return True
+
+
 def post_changes(base, cal_id, upserts, deletes):
     """POST /changes 用に件数・バイト数で分割（worker上限500件/512KB）。"""
     chunks, cur_chunk, cur_bytes = [], [], 0
@@ -259,12 +270,28 @@ def cmd_sync(args):
             if is_private(e.get("description")):
                 continue  # private記録は統合（公開側）へ出さない
             sid = synced_id(src["name"], e["id"])
-            want[sid] = {"id": sid, "memberId": mid,
-                         "eventTitle": e.get("eventTitle", ""),
-                         "description": e.get("description", ""),
-                         "startDate": e.get("startDate"), "endDate": e.get("endDate"),
-                         "isAllDay": e.get("isAllDay", False),
-                         "eventTypeId": src["color"]}
+            start = e.get("startDate")
+            if not _valid_iso_date(start):
+                # 元イベントの日付欠損/不正でワーカーが400を返し同期全体が止まるのを防ぐ
+                print(f"skip invalid startDate: source={src['name']} id={e.get('id')} "
+                      f"startDate={start!r} title={str(e.get('eventTitle', ''))[:80]}",
+                      file=sys.stderr)
+                continue
+            ev = {"id": sid, "memberId": mid,
+                  "eventTitle": str(e.get("eventTitle") or ""),
+                  "description": str(e.get("description") or ""),
+                  "startDate": start,
+                  "isAllDay": bool(e.get("isAllDay", False)),
+                  "eventTypeId": src["color"]}
+            end = e.get("endDate")
+            if _valid_iso_date(end):
+                try:
+                    if (datetime.fromisoformat(end.replace("Z", "+00:00"))
+                            >= datetime.fromisoformat(start.replace("Z", "+00:00"))):
+                        ev["endDate"] = end
+                except (TypeError, ValueError):
+                    pass  # tz有無の混在等: endDateを送らない（ワーカーは省略可）
+            want[sid] = ev
     cur = {e["id"]: e for e in (api(base, "GET", f"/{target}/events").get("events") or [])
            if str(e["id"]).startswith("sync-")}
     upserts = [e for sid, e in want.items()
