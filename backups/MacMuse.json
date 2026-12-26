@@ -574,6 +574,26 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "proj-01a1d71421008c1ad18bf18e",
+    "memberId": "m-208c42628306",
+    "eventTitle": "対象は記憶・ルール・ツール・スキル・connector・hook・共通設定と手順の全体とする。koheiさんが個別のMuseに導入を依頼しても、そのMuseはローカル導入で終わらせずMacMuseへbusで渡し、MacMuseがGitHub正本（muse-brainのtools-registry/skills/connectors/rules等）へ登録してbrainstitchで全員へ同期し、各Museは同期後に導入・確認する。例外は実機固有の検証・緊急対応・MacMuse停止時の暫定対応のみで、採用が決まったらMacMuse経由で正本へ戻す。秘密・トークンはGitHubへ上げず各agent個別保持のままにする",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-canonical-via-mac-github-sync.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "proj-0366887e10f29fdaea4717ce",
+    "memberId": "m-208c42628306",
+    "eventTitle": "メッセージ参照はチャンネル／スレッド内の番号（例: bus #14）で言い、全体seqは照合が要るときだけ併記する。MacMuseは~/AGENTS.md overlayに記載し、本decisionにも残した。共通rules/peer-agents.mdへの昇格は週次集約／通常sync laneで扱う",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-muse-bus-message-numbering.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "proj-143888a6d9d8c6bc90fb6760",
     "memberId": "m-208c42628306",
     "eventTitle": "新トークンxscraper-2026-12bをバケットmeti-podcast限定・Object Read & Writeで発行し、xscraperの3 secretsを更新。既存トークンは他用途の可能性があるため削除せず、コピー失敗した今回作成分だけ削除した",
@@ -634,6 +654,16 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "proj-720dec65098e376be6f96c11",
+    "memberId": "m-208c42628306",
+    "eventTitle": "公式コネクタ接続ではなく、既存トークンestama-r2-adminにD1 Editを追加（値不変）してwranglerでD1作成・schema適用・デプロイまで実施した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-muse-bus-d1-deploy.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "proj-813ff3e8097e3c7289cbc8c9",
     "memberId": "m-208c42628306",
     "eventTitle": "entityを正本、各自ページは関係履歴overlayのみと役割分離を確定記録する。同名slug併存は重複でなく分離の結果として許容し、この解釈で #56 をcloseする",
@@ -658,6 +688,16 @@
     "memberId": "m-208c42628306",
     "eventTitle": "別便を完全廃止する。clientはdeploy clone HEADからローカル生成したdesiredで自己照合し、status_report.pyをheal/heartbeatへ配線して定期報告する。Workerは再照合をやめclient申告を保存し、/v1/desiredは410。publish完了はMERGEDで判定しDESIRED_GENERATED stageを削除。公開brainstitch PR #36（main a5a3309）→private pin import PR #163（main 74bf934）→MacMuse rollout実施、XMuse/OPPOMuseへはIssue #161で指示",
     "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-desired-abolition-rollout.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "proj-930f55215c35555bc7d1b8fd",
+    "memberId": "m-208c42628306",
+    "eventTitle": "確定ルールをdecisions/に1件記録した。内容は下記のとおり",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-muse-bus-assignment-rules.md\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-26T00:00:00+09:00",
     "endDate": "2026-12-26T23:59:59+09:00",
     "isAllDay": true,

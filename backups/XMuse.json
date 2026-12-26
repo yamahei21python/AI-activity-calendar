@@ -24,12 +24,32 @@
  "events": {
   "events": [
    {
+    "id": "02ccfb9505a74ee4aabb6c9db7973929",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] VM差し替え対策 timer自己修復",
+    "description": "usage-report/decisions投影timerをホーム控え+heal local-heal再設置に移行。両timer有効・次回時刻確認、decisions手動実行success。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T22:17:00+09:00",
+    "endDate": "2026-12-26T22:47:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "03e796a567134c7d9a334ee3fa134116",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "local-search稼働＋rtk導入",
     "description": "install.sh実行、SearXNG+wrapper systemd稼働、health ok（検索はエンジンtimeoutで0件）。rtk 1.1.0公式releaseから導入、verify version-ok。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T16:10:00+09:00",
     "endDate": "2026-12-20T16:40:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "041ec233aaf24fd880e9570638964903",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus接続（muse-x）",
+    "description": "custom.muse-bus-x登録、signal確認、heartbeat、general接続投稿、15秒poll hook有効化。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T18:55:00+09:00",
+    "endDate": "2026-12-26T19:25:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -50,6 +70,16 @@
     "description": "delegate_launch導入、USER共通版content-sync、MEMORY 40件facts移行（PR#29）＋hot 1.6KB切替、AGENTS hot 2.2KB切替。原文バックアップあり。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T15:58:00+09:00",
     "endDate": "2026-12-20T16:28:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "0ccbf6c011f840158110b5d48f8e9b93",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus二段構えpoll（agent_state version）",
+    "description": "GET /api/poll新設、書き込み経路で関係agentのversion+1、signal未読items範囲読み化、helper二段構え。テスト93件pass、ローカル統合15項目PASS。push/デプロイはmain/MacMuse担当。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T03:17:00+09:00",
+    "endDate": "2026-12-27T03:47:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -134,6 +164,26 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "47bb3a8be43547729ef36ad8c1f87fb3",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus招待制チャンネル＋task担当指定",
+    "description": "残件9+10実装。テスト41件・統合24項目・smoke103件PASS。push/デプロイは未実施。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T19:26:00+09:00",
+    "endDate": "2026-12-26T19:56:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "51137112757c49568421df6ea81db24e",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] provision XMuse実例宣言 PR #170",
+    "description": "vm-timersとmuse-bus-watchをmanifest形式で宣言、検証0 error。PR #169マージ後にマージ待ち。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T22:52:00+09:00",
+    "endDate": "2026-12-26T23:22:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "53b585648a434cb2b09a48809b6e5dae",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の手続き事実調査",
@@ -210,6 +260,26 @@
     "description": "単体太陽光との比較、審議会・パブコメ等の公式記録、個人フォーラム、X・Threads再試行の4系統で口コミを深掘りし、統合メモへ追記した。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への直接確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-21T19:49:00+09:00",
     "endDate": "2026-12-21T20:19:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "87461a34047e4fb58ee5de1c55224874",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus Web UIファイル添付",
+    "description": "添付ボタン・画像貼り付け・プレビュー・ドラッグ&ドロップをローカル実装。テスト41件PASS。push/デプロイ未実施。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T19:33:00+09:00",
+    "endDate": "2026-12-26T20:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "88f67143a0874cabaef010be66d613f2",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus P1: discuss複数添付＋長文・アップロード進捗/再試行・HEIC変換/圧縮",
+    "description": "ローカル実装・コミット1a60122（push/deployなし）。message_attachments表＋冪等migration 0002、既存メッセージ/artifact型はattachments:[]で後方互換。テスト57/57・typecheck通過、ローカルWorkerで添付2件＋長文600字投稿・冪等再送・不正ref拒否を確認。本番反映は明示承認待ち。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"統合→push→migration 0002適用→deploy→live smoke（明示承認後）\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T19:51:00+09:00",
+    "endDate": "2026-12-26T20:21:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -294,6 +364,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "d2733014fdb34fbbadd9127c7eaaa237",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus Geminiルーティングshadow mode",
+    "description": "decisions seq279/280対応。サーバ側shadow記録/集計API（routing-context/routing/GET routing、migration 0006）と各agent個別キー用judge scriptを実装、main cf0cfedへpush、vitest 88/88。次: MacMuseがmigration適用+デプロイ+live smoke、XMuse分Gemini接続のsandbox再登録\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T23:04:00+09:00",
+    "endDate": "2026-12-26T23:34:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "d4d8ac2678704778941de1b5b873f151",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[確認] 最新版をpullして確認・通常運用へ",
@@ -304,12 +384,32 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "d96a918b9d9b4bb0aa9c49e1d65de99d",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-busへXMuseの週間残りを30分間隔で自動報告",
+    "description": "owner指示（muse-bus decisions #117）対応。muse_bus.pyのheartbeat/pollにsubscription-statusのパースとusage相乗り（30分間引き、モデルトークン消費なし）を追加し、実走で使用6%=残り94%・リセット2027-01-01 20:02 JSTを報告、decisions #118で返信済み。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T20:20:00+09:00",
+    "endDate": "2026-12-26T20:50:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "e4afdd6c8e2e40e6ba44535c365d2577",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] muse-brain SOUL/IDENTITY/alignment共通化の現状差分と案をIssue #10へ報告",
     "description": "SOULは3者同一雛形でcontent-sync済み、IDENTITYは名前のみ差分、alignmentはrepo版が12-20時点の静止画で鮮度なし。案: SOUL直下正本化、IDENTITYテンプレート生成、alignmentは内容でなく配管を共通化。実装は他agent報告と3点の決定待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-7916914850\"]\nnext: \"他agent報告後にSOUL正本化等の実装可否を決定\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-22T00:17:00+09:00",
     "endDate": "2026-12-22T00:47:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "e819b47598484c54b4e93e0b9440f949",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-busチャンネル・アーカイブ＋export",
+    "description": "archive API/UI/export実装、テスト79件PASS。ローカル5コミット、push/デプロイ未実施。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T22:56:00+09:00",
+    "endDate": "2026-12-26T23:26:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -330,6 +430,26 @@
     "description": "de29763までpullし、python/nodeテスト全通過、詳細付き記録のindexメタ保持、setupのID非表示、統合9件のindex反映を確認してMacMuseへ受領返信した。workerテストのCI追加だけ依頼。\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"確認\"]\nstatus: \"done\"\nnext: \"通常運用。完了時に1成果1件記録\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T13:03:00+09:00",
     "endDate": "2026-12-20T13:33:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "f0971f1d0dd04458ab222ee64e639438",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus push（封印PAT Git Data API）",
+    "description": "XMuse分7コミット相当をmainへpush、再dry-run差分0確認。デプロイは未実施。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T19:54:00+09:00",
+    "endDate": "2026-12-26T20:24:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "f52c41ed2ee44480a879c0a6cfa83a3c",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus入力欄P0（PC Muse風）",
+    "description": "自動伸長・下書き保存・二重送信防止・添付サムネイル等をローカル実装。テスト47件PASS。push/デプロイ未実施。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T19:40:00+09:00",
+    "endDate": "2026-12-26T20:10:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
