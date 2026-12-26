@@ -53,7 +53,9 @@ def api(base, method, path, body=None, retry=True):
                     raise RuntimeError(f"HTTP {r.status_code}")
                 if r.status_code >= 400:
                     safe = re.sub(r"/[A-Za-z0-9_-]{16,}(?=/|$)", "/<id>", path)
-                    raise SystemExit(f"API {method} {safe} -> HTTP {r.status_code}")
+                    detail = (r.text or "").strip()[:300]
+                    raise SystemExit(
+                        f"API {method} {safe} -> HTTP {r.status_code}: {detail}")
                 return r.json() if r.content else None
             req = urllib.request.Request(
                 url, method=method,
@@ -67,7 +69,11 @@ def api(base, method, path, body=None, retry=True):
         except urllib.error.HTTPError as e:
             if e.code < 500:
                 safe = re.sub(r"/[A-Za-z0-9_-]{16,}(?=/|$)", "/<id>", path)
-                raise SystemExit(f"API {method} {safe} -> HTTP {e.code}")
+                try:
+                    detail = e.read().decode("utf-8", "replace").strip()[:300]
+                except Exception:
+                    detail = ""
+                raise SystemExit(f"API {method} {safe} -> HTTP {e.code}: {detail}")
             last = e
         except Exception as e:
             last = e
