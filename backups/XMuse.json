@@ -64,6 +64,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "1a458bfd30634b168d2ba6da0f8540bf",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] people/groups INDEX symlink復旧と残差分精査",
+    "description": "現INDEX全文を取り込みPR #108マージ後main 7a4590eでsymlink復旧。verify_adoption未完了0、validate 0 error/0 warning。backup ahead 8と未コミット保存3件は保持したまま精査し選別取り込み候補を報告。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"選別取り込み候補は別PRで判断\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:16:00+09:00",
+    "endDate": "2026-12-25T20:46:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "1d397a10f7d54075b4d13885f3ca5dbe",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[導入] muse-brain中央基盤のXMuse側導入完了（origin/main追随・agent.env・hook正本化・curatorローカル停止・検証通過）",
@@ -154,6 +164,46 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "5e151befbde040cb9e7434d0728d42f3",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[接続] Box接続と全権限を有効化・確認",
+    "description": "公式Boxコネクタを接続し、アップロード、ダウンロード、削除、フォルダ作成、コメント、共有リンクの各権限がgrantedであることと、ルートフォルダの読み取り成功を確認した。\n```yaml\nproject: \"Box連携\"\ntags: [\"接続\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T11:44:00+09:00",
+    "endDate": "2026-12-26T12:14:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "6ceef6e5f99246bcb1593527f131fd70",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] XMuse残差分統一（wake_prompt・IDENTITY・skeleton）",
+    "description": "hook 6本wake_promptを正本一致、IDENTITYをrepo版と一致、XMuse skeleton不足3点をPR #115で解消。doctor ok17/warn2/error0でXMuse分warn0、verify_adoption未完了0、validate 0/0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"MacMuse/OPPOMuse skeleton不足は各担当\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:33:00+09:00",
+    "endDate": "2026-12-25T21:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "74c000850a7549b186b1cff34eed530a",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "live_status改善PR化＋provision実走",
+    "description": "PR #150マージ、main aa996d2へpull、provision実走でdecisions投影timer設置・稼働、validate 0/0、hook dry_run 5本silent。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T09:57:00+09:00",
+    "endDate": "2026-12-26T10:27:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "81cc170a304b4c5b984a1ca9cb082a57",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] curator dry-runガード修正PRとチケット棚卸し",
+    "description": "curatorガード修正PR #132作成（approve待ち）、open Issue 34件を分類し完了証明できた2件をclose、Issue #10へ数値報告。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"PR #122・#132 approve後にマージと配置追随\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T21:19:00+09:00",
+    "endDate": "2026-12-25T21:49:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "84625c57ccd3476199d5c29057cacc49",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の口コミ深掘り調査",
@@ -184,6 +234,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "a8434cee401c46d9a20d25bd80ead255",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] 自動化PR群へXMuse追随（script-sync・有効化・curatorガード）",
+    "description": "PR #122/#125/#127/#128/#129/#132マージ後の最新main 54b647eへpull、配置スクリプト10本バイト一致、hook再登録、doctor warn0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"未完了チケットの仕上げ\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:27:00+09:00",
+    "endDate": "2026-12-26T00:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "b9a7d6e86a0e4d82a5d0f43ab787481f",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] AI-activity-calendarのバグ確認とMacMuseへ報告",
@@ -210,6 +270,26 @@
     "description": "muse-brain-venv作成、connector helper31件複写、heal hook新版へ更新、curator hook登録・有効化。snapshotは実体未配布で見送り。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T16:22:00+09:00",
     "endDate": "2026-12-20T16:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "cd84d07878bf4bf9a04d422608851136",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] backup選別候補3件をmuse-brainへ取り込み",
+    "description": "agent_liaison_email追加節、last30days/wrapper.sh、live_status_verification固有節をPR #120で取り込みマージ。main 97a1f1c、validate 0/0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"Mac/OPPO skeletonとMEMORY night-sync初回確認\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T21:00:00+09:00",
+    "endDate": "2026-12-25T21:30:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "d1d7ecfaeb6947c099902131681e9fb9",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] Vercel API custom connector接続（Issue #155）",
+    "description": "チーム限定トークンをcustom.vercel-apiとして登録し、プロジェクト37件取得を確認。Issue #155へ完了報告済み。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T11:28:00+09:00",
+    "endDate": "2026-12-26T11:58:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -254,6 +334,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "fa14b8a3d2f446f0b5c394806e8ce52d",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] brainstitch最新版へXMuse統一完了",
+    "description": "ahead 8をbackup branchに保持し未コミット3件をrepo外保存した上でorigin/main 2fa92c4へ統一。hook再登録5本enabled・curator disabled、verify_adoption未完了0、validate 0 error/0 warningを確認。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"backup branchと保存物は保持\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:11:00+09:00",
+    "endDate": "2026-12-25T20:41:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "fa908f2b6b4445c6b847d2057518ab82",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "ローカルcurator hook停止",
@@ -261,6 +351,46 @@
     "startDate": "2026-12-21T22:24:00+09:00",
     "endDate": "2026-12-21T22:54:00+09:00",
     "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "proj-4c01ffbfc20c59b30fab4ed7",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "XMuse home skills.yaml を repo へ ingest 先行（home 側の新規5 entries を取り込み）し、link_sync / client_repair の shrink guard を alignment_summary・skills_yaml へ拡張（生成元が home の50%未満なら書かない）した上で、modes.yaml で3キーを MacMuse/XMuse/OPPOMuse 全agent enabled true にした。AGENTS は skip-protected 前提で night-sync 差分検知→agent wake 同期が正規経路",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-XMuse-agents-alignment-skills-enable.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "proj-4ff7610cbf0569958d6416cb",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "登録済みの60秒を正として正本化し、生成区間＋validate検証まで実装。wakeプロンプト本文の正本化は次段として要旨のみ入れた",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-XMuse-hooks-ssot.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "proj-7ecf2f651191ce56306af8e9",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "安全な分とhot切替を分け、本人に選択肢を提示して承認後に全部実施した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-XMuse-memory-hot-switch.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "proj-926192648fb73735c54d9314",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "SOULは直下1本を正本としper-agentコピーを削除、IDENTITYはName以外を共通値で記入、alignmentは内容を共通化せずnight-syncでsecret scan・shrink guard付きingest＋scoped publishする配管を実装した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-22-XMuse-soul-identity-alignment.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:00:00+09:00",
+    "endDate": "2026-12-22T23:59:59+09:00",
+    "isAllDay": true,
     "eventTypeId": "grape"
    }
   ],

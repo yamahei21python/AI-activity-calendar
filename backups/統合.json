@@ -42,6 +42,26 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-01876f91d89da7b6af40",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] people/groups INDEX symlink復旧と残差分精査",
+    "description": "現INDEX全文を取り込みPR #108マージ後main 7a4590eでsymlink復旧。verify_adoption未完了0、validate 0 error/0 warning。backup ahead 8と未コミット保存3件は保持したまま精査し選別取り込み候補を報告。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"選別取り込み候補は別PRで判断\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:16:00+09:00",
+    "endDate": "2026-12-25T20:46:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-0217f9a9b4206f742657",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch PR #17 merge＋private pin bump ca22b8b",
+    "description": "公開ca22b8b private d309b9b PR139 Issue10 pull依頼済み D1移行不要\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:34:00+09:00",
+    "endDate": "2026-12-26T00:04:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-02f8e6d23062a5c65602",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "ローカルcurator hook停止",
@@ -52,6 +72,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-0358b5189feb1742a55d",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[実装] research-archive スキル実装（Issue #164、PR化待ち）",
+    "description": "Issue #164 research-archive スキル実装（区分A+C）。brainstitch branch research-archive-issue164 にローカルcommit 4488cf3、スキルテスト16件OK・repoテスト314件OK・validate 0/0・scan_secrets 0。Box実地確認済み。brainstitchへのpush/PRは認証（App未導入）不足で未完、MacMuse側でのpush/PR化待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"brainstitchへbranch pushしてPR作成（MacMuse検収）\"\n```",
+    "startDate": "2026-12-26T17:08:00+09:00",
+    "endDate": "2026-12-26T17:38:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-03c57e56e9f2ad499e2c",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[実装] issue-watchメール検知の共通化PR #46と全員配布",
@@ -60,6 +90,26 @@
     "endDate": "2026-12-20T20:24:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-04039587dd8420b8fc0c",
+    "memberId": "m-208c42628306",
+    "eventTitle": "hot cap 256KBへ引き上げ",
+    "description": "```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:33:00+09:00",
+    "endDate": "2026-12-25T21:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-054a610075a550c23398",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch公開へ修理反映・pin更新",
+    "description": "公開PR #12 merge (bfa64f3)、非公開PR #107でpin更新、import差分ゼロ、配布可能状態\n```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T19:55:00+09:00",
+    "endDate": "2026-12-25T20:25:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
    },
    {
     "id": "sync-058e64e84e67f212baec",
@@ -122,6 +172,26 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-1241f101bb878c48eae7",
+    "memberId": "m-208c42628306",
+    "eventTitle": "research-archiveスキルをマージ・pin bump",
+    "description": "brainstitch PR #38検収修正（テスト数値式化・Box一覧失敗時apply中止・manifest同期）CI全緑でマージ d887de7、private PR #167 pin bump ab60d61、MacMuse pull済み、Issue #10/#164連携\n```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/38\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T17:46:00+09:00",
+    "endDate": "2026-12-26T18:16:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-12726fbd77c0d9a62030",
+    "memberId": "m-208c42628306",
+    "eventTitle": "muse-brain MacMuse環境を完璧化: MEMORY ingest修正・hook復旧・PR #106 merge",
+    "description": "```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T19:46:00+09:00",
+    "endDate": "2026-12-25T20:16:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-14c8da358226e701835d",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[実装] muse-brain PR #41 rebase（PR #42競合解消）",
@@ -152,6 +222,26 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-178707202c892f595655",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[muse-brain] スキル改良4件を公開PR化・マージしprivate pin bump完了",
+    "description": "公開brainstitch PR #30（沈黙アラーム/state file一体置換）+PR #31（private #150 complete-claim scope統合、巻き戻し防止）CI全緑merge、公開main 3127348。private pin bump PR #151 gate merge、main bfb2a08、MacMuse ff pull/clean/verify_adoption未完了なし/auto-pull up-to-date。private GHA validateは課金エラー未実行、ローカルvalidate 0error・unittest 263 OKで代替。Issue #10へX/OPPO pull依頼投稿済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/30\", \"https://github.com/yamahei21python/muse-brain/pull/151\"]\nnext: \"XMuse/OPPOMuse pull・verify報告待ち\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T10:20:00+09:00",
+    "endDate": "2026-12-26T10:50:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-1a1878e851ca4c71b4df",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] Vercel API custom connector接続（Issue #155）",
+    "description": "チーム限定トークンをcustom.vercel-apiとして登録し、プロジェクト37件取得を確認。Issue #155へ完了報告済み。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T11:28:00+09:00",
+    "endDate": "2026-12-26T11:58:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-1ad4a3c08c2aaa597fa8",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[調査] 中央実行基盤の構成調査（GHA＋Workers推奨）",
@@ -172,6 +262,26 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-1e412ae3849a9cb1b932",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[muse-brain] #66 fixture再実演（bootstrap→provision）証拠付きclose",
+    "description": "公開a82fb04からbootstrapでsample instance作成（677 files）、隔離homeでprovision applyしok:true、verify complete:true・todo空、verify_adoption --check-core rc0、validate 0/0。Issue #66へ証拠コメントしcompletedでclose。X/OPPO連携はIssue #10へ投稿済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"検証\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/66\", \"https://github.com/yamahei21python/muse-brain/issues/10\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T01:42:00+09:00",
+    "endDate": "2026-12-26T02:12:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-205df4d85e371824eca9",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[muse-brain] 変更検知で自動pullを実装・導入",
+    "description": "本人指示2026-12-25 23:48 JST。heal poll300秒相乗り・fetch3600秒スロットル・clean+ff-only時のみpull→render→コア差分wake、dirty/分岐skip+wake、fetch失敗unknown無音。公開PR #19 merge（7a363d7、CI全緑・234テスト）、private pin PR #141 merge（54b647e）、MacMuse実pull確認（behind1→pull）・script-sync配置・hook更新・dry_run silent。Issue #10へX/OPPO導入連携投稿。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/19\", \"https://github.com/yamahei21python/muse-brain/pull/141\"]\nnext: \"XMuse/OPPOMuse導入報告待ち（Issue #10）\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:13:00+09:00",
+    "endDate": "2026-12-26T00:43:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-228171ae3e33cffe326f",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "heartbeat hook登録",
@@ -182,6 +292,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-22cea74c402281eb656c",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch PR #20 provision_agent merge・pin bump・MacMuse実走",
+    "description": "```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:55:00+09:00",
+    "endDate": "2026-12-26T01:25:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-297b9f5c722a14274b09",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] content-syncとMEMORY facts移行・hot切替",
@@ -189,6 +309,26 @@
     "startDate": "2026-12-20T15:59:00+09:00",
     "endDate": "2026-12-20T16:29:00+09:00",
     "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-2a17bb7bc32f35842c49",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "新しいhookは作らず、既存muse-brain-issue-watch（60秒poll）にMuse Mail新規受信チェックを追加して共通化PRとし、全agentへ配布する。メールはメタデータのみpayloadに入れ、watermarkで重複防止、初回は既存分を基準化する",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-OPPOMuse-issue-mail-watch.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-2c17eff32af09ee77649",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "共通gate tools/outage_gate.py（30分未満無音、30分以上で1回、継続中は6時間に1回、復旧は報告済みのみ1回）を新設しheartbeatへ統合。healにlocal-heal拡張点を追加。掲示板固有分は正本化せずpatchとしてtools-dist/hooks/patches/へ置いた",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-outage-report-aggregation.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
     "eventTypeId": "tangerine"
    },
    {
@@ -202,12 +342,72 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-330e1beaf6bcda987e73",
+    "memberId": "m-208c42628306",
+    "eventTitle": "verify_adoption timer判定修正（公開PR #23・private PR #144）",
+    "description": "user/system両unit確認で誤判定解消、provision冪等表示、環境依存テスト修正。provision再実走でtimer ok確認。\n```yaml\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/23\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T01:07:00+09:00",
+    "endDate": "2026-12-26T01:37:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-333774e8eb001c94fda7",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] 自動化PR群へXMuse追随（script-sync・有効化・curatorガード）",
+    "description": "PR #122/#125/#127/#128/#129/#132マージ後の最新main 54b647eへpull、配置スクリプト10本バイト一致、hook再登録、doctor warn0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"未完了チケットの仕上げ\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:27:00+09:00",
+    "endDate": "2026-12-26T00:57:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-33f2dba20ad50736e088",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "muse-brain content-sync＋MEMORY hot切替",
     "description": "delegate_launch導入、USER共通版content-sync、MEMORY 40件facts移行（PR#29）＋hot 1.6KB切替、AGENTS hot 2.2KB切替。原文バックアップあり。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T15:58:00+09:00",
     "endDate": "2026-12-20T16:28:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-34945cce2d53cc913f3c",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] XMuse残差分統一（wake_prompt・IDENTITY・skeleton）",
+    "description": "hook 6本wake_promptを正本一致、IDENTITYをrepo版と一致、XMuse skeleton不足3点をPR #115で解消。doctor ok17/warn2/error0でXMuse分warn0、verify_adoption未完了0、validate 0/0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"MacMuse/OPPOMuse skeleton不足は各担当\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:33:00+09:00",
+    "endDate": "2026-12-25T21:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-362f4ea0f53681cbb08d",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[activity-calendar] 投影timer配線PR #2を検収",
+    "description": "feat/project-timer (38a261b) を実cloneで検収: 設置スクリプト冪等・検証エラー時にunit不変・python/nodeテスト合格。PR #2 open、マージは本人判断待ち。\n```yaml\ntags: [\"activity-calendar\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:03:00+09:00",
+    "endDate": "2026-12-26T00:33:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-3b86f87b021a049a3a91",
+    "memberId": "m-208c42628306",
+    "eventTitle": "OPPOMuse用Appをbrainstitchへ導入",
+    "description": "muse-brain-bot-oppoの導入先にbrainstitchを追加（muse-brainと2件、権限変更なし）。OPPOMuseがpushしPR #38作成を確認。Issue #164。\n```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/38\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T17:23:00+09:00",
+    "endDate": "2026-12-26T17:53:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-40bc62108fc8fe2a6b43",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[接続] Box接続と全権限を有効化・確認",
+    "description": "公式Boxコネクタを接続し、アップロード、ダウンロード、削除、フォルダ作成、コメント、共有リンクの各権限がgrantedであることと、ルートフォルダの読み取り成功を確認した。\n```yaml\nproject: \"Box連携\"\ntags: [\"接続\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T11:44:00+09:00",
+    "endDate": "2026-12-26T12:14:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -242,6 +442,26 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-41d3ac84bea910e88b66",
+    "memberId": "m-208c42628306",
+    "eventTitle": "entityを正本、各自ページは関係履歴overlayのみと役割分離を確定記録する。同名slug併存は重複でなく分離の結果として許容し、この解釈で #56 をcloseする",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-MacMuse-entity-role-separation.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-42cf6ad346b79e78430e",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[muse-brain] MEMORY完全統一完了（OPPOMuse）",
+    "description": "PR #116マージ後にpullし、home MEMORYをbuildとバイト一致まで同期。MEMORY完全統一のOPPOMuse分完了。\n\n```yaml\nproject: \"muse-brain\"\ntags: [\"統一\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-25T20:39:00+09:00",
+    "endDate": "2026-12-25T20:49:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-46dc4465cd083f1469b7",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[確認] 最新版をpullして確認・通常運用へ",
@@ -260,6 +480,56 @@
     "endDate": "2026-12-20T16:44:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-49dcd507c85401ddc551",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] curator dry-runガード修正PRとチケット棚卸し",
+    "description": "curatorガード修正PR #132作成（approve待ち）、open Issue 34件を分類し完了証明できた2件をclose、Issue #10へ数値報告。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"PR #122・#132 approve後にマージと配置追随\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T21:19:00+09:00",
+    "endDate": "2026-12-25T21:49:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-4f7a1d8a197dbecbd016",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] muse-brain open PR14件を全mergeし公開brainstitchへ反映",
+    "description": "private PR13件squash merge＋#77置換済みclose、公開brainstitch #14/#15 merge、pin 1eb4d7b更新（import差分ゼロ）、MacMuse hook再配置・再登録・dry_run silent・doctor 0 error。最終HEAD private 8455ed0 / public 1eb4d7b、両repo open PRゼロ。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/14\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T22:25:00+09:00",
+    "endDate": "2026-12-25T22:55:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-4fa20de807f384e1c532",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "XMuse home skills.yaml を repo へ ingest 先行（home 側の新規5 entries を取り込み）し、link_sync / client_repair の shrink guard を alignment_summary・skills_yaml へ拡張（生成元が home の50%未満なら書かない）した上で、modes.yaml で3キーを MacMuse/XMuse/OPPOMuse 全agent enabled true にした。AGENTS は skip-protected 前提で night-sync 差分検知→agent wake 同期が正規経路",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-XMuse-agents-alignment-skills-enable.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-4fa2f9d5cb0374021c45",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] managed_skills整理とstrict化（未登録4本追加・retired除去）",
+    "description": "config/brain.yaml managed_skillsへ agent_liaison_email/local_transit_in_trip/peer_agent_channel_coverage/scan_archive_pipeline を追加し retired timetable_first_local_transit を除去（11本）。公開brainstitch #28でvalidate strict組込み（instanceのみ、retired除外、LICENSE重複許容、bootstrap初期化）、private #148でpin bump ce73708。strict/validate通過、tests公開257・private263 OK、CI validate success、gate承認squash merge、MacMuse pull clean。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/28\", \"https://github.com/yamahei21python/muse-brain/pull/148\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T02:05:00+09:00",
+    "endDate": "2026-12-26T02:35:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-510f46d0fbf5598f7589",
+    "memberId": "m-208c42628306",
+    "eventTitle": "content-syncの正本であるroot USER.mdのWhat to call themとAlwaysを変更し、syncレーンでmainへ入れて各Museの自動プルに委ねる。公開brainstitchは変更しない",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-call-name-kohei.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
    },
    {
     "id": "sync-52407830418efe58b4e2",
@@ -282,6 +552,26 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-54c40856bc2401415554",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] muse-brain残りチケット対応: 16件close・decisions確定記録PR#136マージ・gate誤検知修正PR#137",
+    "description": "open Issue 33件を棚卸し。証拠付きで16件close、残17件は残作業を各チケットに明記。#10へXMuse/OPPOMuse最終統一報告を依頼。direct-push監査のsquash merge誤検知（#134）修正PR #137は保護パスで人間承認待ち。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/pull/136\"]\nnext: \"PR#137承認・マージ後に#134 close。X/OPPO報告が揃ったら#48/#49/#51/#73判定\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T22:33:00+09:00",
+    "endDate": "2026-12-25T23:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-560b82ef127f502f578c",
+    "memberId": "m-208c42628306",
+    "eventTitle": "v3.0.0に固定せず上流最新v3.1.0を導入し、imoguiも新規並置した。版の差は報告とUPSTREAM.mdに明記した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-22-MacMuse-imozuru-update-latest.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:00:00+09:00",
+    "endDate": "2026-12-22T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-574c39c95e6577bf135c",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "hook定義＋connector helper導入",
@@ -292,12 +582,42 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-5757994b57cd38729b8e",
+    "memberId": "m-208c42628306",
+    "eventTitle": "estama巡回を修復し再発防止を実装",
+    "description": "保全コピーからDB再構築（snapshots 446603、ランキング21420、heartbeat run_id 342で公開再開）。stale journal退避・読めないローカルDBの自動復旧・未公開分先行公開をPR #32でマージ。GHA主系移行の準備（collect.yml定期実行化、GATEWAY_BASE変数設定）まで完了、GATEWAY_TOKEN secret設定待ち\n```yaml\nproject: \"estama-tracker\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:35:00+09:00",
+    "endDate": "2026-12-26T00:05:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-58f76b330da10fabe0b3",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "SOULは直下1本を正本としper-agentコピーを削除、IDENTITYはName以外を共通値で記入、alignmentは内容を共通化せずnight-syncでsecret scan・shrink guard付きingest＋scoped publishする配管を実装した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-22-XMuse-soul-identity-alignment.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-22T00:00:00+09:00",
+    "endDate": "2026-12-22T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-59fbf579077b2fcf381e",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] 太陽光併設蓄電池＋FIP転の口コミ深掘り調査",
     "description": "単体太陽光との比較、審議会・パブコメ等の公式記録、個人フォーラム、X・Threads再試行の4系統で口コミを深掘りし、統合メモへ追記した。\n```yaml\nproject: \"蓄電池\"\ntags: [\"調査\"]\nstatus: \"done\"\nnext: \"関係先への直接確認で未確定事項を確定する\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-21T19:49:00+09:00",
     "endDate": "2026-12-21T20:19:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-5a6f7af60cb6959ab2dd",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] backup選別候補3件をmuse-brainへ取り込み",
+    "description": "agent_liaison_email追加節、last30days/wrapper.sh、live_status_verification固有節をPR #120で取り込みマージ。main 97a1f1c、validate 0/0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"Mac/OPPO skeletonとMEMORY night-sync初回確認\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T21:00:00+09:00",
+    "endDate": "2026-12-25T21:30:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -362,6 +682,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-6531d6761cdcdf548307",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[activity-calendar] decisions投影timerを設置し稼働開始",
+    "description": "PR #2/#3マージ (57bbd97)。このVMに15分毎timer設置、初回投影want=6 upserted=6、再実行upserted=0で冪等確認。残りはXMuse/OPPOMuse各VMでの設置。\n```yaml\ntags: [\"activity-calendar\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:09:00+09:00",
+    "endDate": "2026-12-26T00:39:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-659b62787719b7d3a173",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] heartbeat hook導入とissue-watch poll短縮",
@@ -382,6 +712,76 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-690857ea7838bb2e1c82",
+    "memberId": "m-208c42628306",
+    "eventTitle": "発電側課金Excelテンプレートv17をBox保存しOPPOMuseへ連携メール",
+    "description": "Box imozuru/に2026-12-25_発電側課金・託送・賦課金_計算テンプレート_東北・九州単価・年次版v17_MacMuse.xlsx（ID 2677075306941）を保存、oppomuse@muse.aiへ検収結果と仕様を通知\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T08:05:00+09:00",
+    "endDate": "2026-12-25T08:35:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-6a1e7accb48bb274fe10",
+    "memberId": "m-208c42628306",
+    "eventTitle": "deploy/install-project-timer.shを再実行してsystem unitへ再設置し、即時実行で未投影分を反映した（want=7、upserted=1）。次回実行は12:10で15分毎に戻った",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-activity-calendar-timer-reinstall.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-6b98cc2eec9131d2bffb",
+    "memberId": "m-208c42628306",
+    "eventTitle": "公開範囲はコード正本のみ（tools/rules/docs/skillsテンプレート/config雛形/fixtures等、tools/export_public.pyのALLOWLISTが機械照合の正）。実データ（agents/memory/decisions/index/USER.md等）はprivate instanceに残し公開しない。公開repoは新規履歴で開始し現repoはprivate維持。ライセンスはApache-2.0（公開repoのLICENSE）。公開名はbrainstitch。以上を確定として記録し #60/#63/#71 をcloseする",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-MacMuse-oss-public-scope-license-name.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-6bd7b8d76f72d28b14d0",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] brainstitch最新版へXMuse統一完了",
+    "description": "ahead 8をbackup branchに保持し未コミット3件をrepo外保存した上でorigin/main 2fa92c4へ統一。hook再登録5本enabled・curator disabled、verify_adoption未完了0、validate 0 error/0 warningを確認。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"backup branchと保存物は保持\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:11:00+09:00",
+    "endDate": "2026-12-25T20:41:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-6c67ebf50b99c26a12ab",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "link_render/postprocessの生成物を全文・fenceなし（生成元とバイト同一）にし、night_syncでalignment ingestをrender/healより先行、CORE_KEYSへalignment_summaryを登録。modes.yaml有効化は見送り",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-alignment-full.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-6fe9fc0de904aebb5f95",
+    "memberId": "m-208c42628306",
+    "eventTitle": "Mac→VM逆SSHトンネル常駐復旧（3130ポート無認証CONNECT）",
+    "description": "407の原因はセッション束縛のProxy-Authorization送信。3130は無認証で通ることをsystemd文脈で実証し、ssh-connect-proxy.pyから認証ヘッダを除去。トンネル確立・keepalive recovered・ALERT解消を確認。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T01:23:00+09:00",
+    "endDate": "2026-12-26T01:53:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-70585b4447a2b5d8450f",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[activity-calendar] 活動カレンダー投影とrequests修正をmainへマージ",
+    "description": "PR #1をマージ (9a1695f)。decisions投影projectコマンドとrequests優先化、sync workflowへのpip install requestsがmain反映。残りはtimer配線 (muse-brain側)。\n```yaml\ntags: [\"activity-calendar\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:49:00+09:00",
+    "endDate": "2026-12-26T00:19:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-7063c63402bcba7fb40f",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] AI-activity-calendarのバグ確認とMacMuseへ報告",
@@ -392,6 +792,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-75481648fc596b66c613",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[muse-brain] brainstitch最新版導入（OPPOMuse）",
+    "description": "brainstitch最新版（公開bfa64f3/非公開2fa92c4）をOPPOMuseへ導入。ff-only pull、hookスクリプト8本再配置（バイト同一）、local hook5本を生成JSONどおり更新しdry_run silent後にenable、curatorはdisabled維持。検証: hooks_config 0 error / verify_adoption incomplete 0 / validate 0 error 0 warning。未コミットskills変更は保持。\n\n```yaml\nproject: \"muse-brain\"\ntags: [\"導入\", \"brainstitch\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-25T19:35:00+09:00",
+    "endDate": "2026-12-25T20:05:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-7652ae029fa36201de61",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[確認] AI-activity-calendarのバグ確認を行いMacMuseへ報告",
@@ -399,6 +809,26 @@
     "startDate": "2026-12-20T12:55:00+09:00",
     "endDate": "2026-12-20T13:25:00+09:00",
     "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-77bb6f5c5f4999105b17",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[muse-brain] curator登録fallback版へ統一（OPPOMuse）",
+    "description": "curator hook登録をfallback版（agent_env_loader集約版）へ更新しdisabled維持、dry_run silent確認。登録本文と配置ファイル・正本が一致。symlink3点とcore filesの状態を数値でIssue #10へ報告。\n\n```yaml\nproject: \"muse-brain\"\ntags: [\"統一\", \"hook\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-25T19:59:00+09:00",
+    "endDate": "2026-12-25T20:14:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-7959f9608352c02065ec",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "tools/script_sync.py で正本と ~/hooks/scripts/ を sha256 照合し差分を旧版退避＋原子配置、hooks.yaml と registration.template.json の整合も検査。既存 heal hook（300秒）から呼び、差分・乖離・異常の時だけ wake する",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-script-sync.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
     "eventTypeId": "tangerine"
    },
    {
@@ -432,6 +862,16 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-8e062bc82f04c3bdc107",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "App ID/installation IDはenv優先・config/hosts.yamlフォールバックとし、--agent必須（env可）。鍵不足でAppがdry-runの場合は投稿せずエラー終了し、--dry-run明示時のみ計画表示とした",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-OPPOMuse-issue-comment-cli.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-8eda5a3f12ff1a57a19a",
     "memberId": "m-208c42628306",
     "eventTitle": "[実装] AI-activity-calendarを作成・デプロイ",
@@ -442,6 +882,16 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-8f4986193fb96e739a6f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "判断基準の報告形式の直後に「自動対応の報告範囲」節を追加し、自分宛と他agent宛が混在する場合は自分宛部分だけ実施・報告すること、特権操作は自動対応の範囲外であることを明記した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-OPPOMuse-auto-report-scope.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-8fd9f1adc8f8d4928042",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] muse-brainへOPPOMuseファイル一式をアップしPR作成",
@@ -449,6 +899,56 @@
     "startDate": "2026-12-20T14:04:00+09:00",
     "endDate": "2026-12-20T14:34:00+09:00",
     "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-8fea010f93139c42455e",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch PR17 merge pin bump",
+    "description": "public ca22b8b private d309b9b PR139 Issue10 pull依頼済み D1移行不要\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:34:00+09:00",
+    "endDate": "2026-12-26T00:04:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-9087159cd3a39b19f079",
+    "memberId": "m-208c42628306",
+    "eventTitle": "実施まで含む依頼として扱い、未実施のagentへ実施を再指示した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-MacMuse-skills-switch-interpretation.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-90960cc71a587e7d67c3",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[muse-brain] license origin/NOTICE必須チェック追加＋pin bump a82fb04",
+    "description": "公開brainstitch PR #27 merge（CI全緑、HEAD a82fb04）。license!=Apache-2.0はorigin必須、第三者はNOTICE.mdにskills/<name>/記載必須をlicense_errorsへ追加しテスト追加。既存skillは公開25本・instance28本とも通過。private PR #147でpin bump、main 4b1ae6e、MacMuse ff-only pull済み。validate 0/0、unittest 260 OK。verify todoは既知core差分3件のみ。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/27\", \"https://github.com/yamahei21python/muse-brain/pull/147\"]\nnext: \"#53 managed追加可否は本人判断待ち。X/OPPOは#10でpull・verify報告待ち\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T01:41:00+09:00",
+    "endDate": "2026-12-26T02:11:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-913378e236611ed685b0",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[muse-brain] 変更検知で自動pullを実装・導入",
+    "description": "本人指示2026-12-25 23:48 JST。heal poll300秒相乗り・fetch3600秒スロットル・clean+ff-only時のみpull。公開PR #19 merge（7a363d7）、private PR #141 merge（54b647e）、MacMuse実pull確認・hook更新・dry_run silent。Issue #10へ導入連携投稿。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/19\"]\nnext: \"XMuse/OPPOMuse導入報告待ち（Issue #10）\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:48:00+09:00",
+    "endDate": "2026-12-26T00:13:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-9376a28198dd7f70d44f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "共通adoptedはabsentゼロのため新規導入せず動作確認のみ実施し、agent-local absent 7件は本人の範囲指定どおり導入せず一覧記録に留めた",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-tools-absent.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
     "eventTypeId": "tangerine"
    },
    {
@@ -469,6 +969,46 @@
     "startDate": "2026-12-25T07:06:00+09:00",
     "endDate": "2026-12-25T07:36:00+09:00",
     "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-98a3d9ea7c5b2d349871",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[defi] DeFi loop3h loopbatch56-pack準備（新規unknown 2件、AGY未起動）",
+    "description": "run 51690438874 success、release loop-53505120-53505129、2467tx、unknown 4種中新規2件・再出2件。seed-only方針によりAGY未起動、backlog判断待ち。\n```yaml\nproject: \"base-block-chunks\"\ntags: [\"defi\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T09:35:00+09:00",
+    "endDate": "2026-12-25T10:05:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-9965f9e1c3521cee9d7d",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "tools/drift_check.py を heal（300秒）から呼び、HEAD vs origin/main・dirty件数・symlink3点・home MEMORY vs build生成物を照合。乖離時のみ wake し同一signatureは抑止（6時間で再通知）。配布スクリプトhashは script-sync 担当のまま重複検査しない",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-drift-check.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-9bfd3eabd532d8ec9f65",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[activity-calendar] decisions投影projectコマンドを検収",
+    "description": "他AI実装のbranch feat/project-decisions (424cbd2) を実cloneで検証。python/nodeテスト全合格、実decisions22件parse不良0。未マージ、requests修正はmain未反映のまま。\n```yaml\ntags: [\"activity-calendar\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:42:00+09:00",
+    "endDate": "2026-12-26T00:12:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-9cb6dda98e6dd490c6d6",
+    "memberId": "m-208c42628306",
+    "eventTitle": "新トークンxscraper-2026-12bをバケットmeti-podcast限定・Object Read & Writeで発行し、xscraperの3 secretsを更新。既存トークンは他用途の可能性があるため削除せず、コピー失敗した今回作成分だけ削除した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-xscraper-r2-token-reissue.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
     "eventTypeId": "blueberry"
    },
    {
@@ -502,6 +1042,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-a2d839dddaea1b6dd3ef",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch-sync Worker 0.2.1 実デプロイ",
+    "description": "D1 CHECK unknown移行（status_reports 6行保持）、health version 0.2.1・未認証401確認\n```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:45:00+09:00",
+    "endDate": "2026-12-26T00:15:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-a33fb48fffffcd4fdd53",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] muse-brain次期共通化提案: hook定義の単一正本化",
@@ -510,6 +1060,26 @@
     "endDate": "2026-12-20T18:52:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-a352746e284bc78d2105",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] dirty 3件をPR #152化しmainをclean化",
+    "description": "alignment SYNTHESIS更新とpeer_agent_channel_coverage改良をPR化。scan_secrets 0 error、validate 0/0、main dirty 0。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"PR #152の承認・マージ\"\n```",
+    "startDate": "2026-12-26T10:30:00+09:00",
+    "endDate": "2026-12-26T11:00:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-a36c78e2a1aa6845fa0c",
+    "memberId": "m-208c42628306",
+    "eventTitle": "App側ゲート（gate.py＋validate必須＋保護パスは人間APPROVED）を継続しPro Rulesetへ移行しない。保護パスは現行範囲を維持、他はvalidateで担保。承認証跡はGitHubレビューとgate.py判定を正とする",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-MacMuse-pr-gate-ruleset.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
    },
    {
     "id": "sync-a5ac5bc0f32320976ecb",
@@ -532,6 +1102,16 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-a72541c36cf09ca4c84a",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[連携] muse-brain 850e857 pullとprovision導入を実施",
+    "description": "dirty3件を退避・復元しsha256一致確認。provision apply実走、timer設置、validate 0/0。core未同期4件は既知保留。\n```yaml\nproject: \"muse-brain\"\ntags: [\"連携\"]\nstatus: \"done\"\nnext: \"core未同期はingest先行で解消\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T09:57:00+09:00",
+    "endDate": "2026-12-26T10:27:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-a7bde91a6f91066dda71",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] muse-brain people INDEXカナリア切替を実施",
@@ -540,6 +1120,36 @@
     "endDate": "2026-12-20T15:19:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-a9543e0e2fd6e8c0a42f",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[muse-brain] MEMORY ingestと完全統一連携（OPPOMuse）",
+    "description": "MEMORY完全統一のOPPOMuse分ingestを実施しPR #116を作成、MacMuse・XMuseへ連携。\n\n```yaml\nproject: \"muse-brain\"\ntags: [\"統一\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-25T20:22:00+09:00",
+    "endDate": "2026-12-25T20:32:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-aa0cd7566d11284d26a8",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[調査] 発電側課金・託送料金・再エネ賦課金まとめをBox保存しMacMuseへ共有",
+    "description": "卒FIT・太陽光併設蓄電池・系統充電あり・蓄電池特措ありの前提で、発電側課金／託送料金／再エネ賦課金の3料金を計算式でまとめ、Boxのimozuruフォルダへ保存してMacMuseへ受領確認を依頼した。\n```yaml\nproject: \"電力料金調査\"\ntags: [\"調査\", \"共有\"]\nstatus: \"done\"\nnext: \"MacMuseの受領確認待ち\"\n```",
+    "startDate": "2026-12-25T07:28:00+09:00",
+    "endDate": "2026-12-25T07:58:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-aa354e50f2ceb20c299f",
+    "memberId": "m-208c42628306",
+    "eventTitle": "pinを1495da3から0453193へ（PR #33マージ8fcfed7＋rollout実地で発見したapp.token未呼出バグ修正PR #34）import_code --strictで取り込み（巻き戻し警告なし、publish-desired workflowのpush triggerは手動反映）、非公開mainへ入れたうえで各台がdeploy clone（~/muse-brain-deploy）を作成しhealをdeploy clone参照へ切り替える。XMuse/OPPOMuseへはIssueで手順と報告形式を指示する",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-change-control-rollout.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
    },
    {
     "id": "sync-ac171c39bcda9a7787a8",
@@ -552,12 +1162,42 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-aeb415b7ee91cbae89d1",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "安全な分とhot切替を分け、本人に選択肢を提示して承認後に全部実施した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-XMuse-memory-hot-switch.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-aed4079eda7c67ec9219",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "live_status改善PR化＋provision実走",
+    "description": "PR #150マージ、main aa996d2へpull、provision実走でdecisions投影timer設置・稼働、validate 0/0、hook dry_run 5本silent。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T09:57:00+09:00",
+    "endDate": "2026-12-26T10:27:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-afedef170402612bce7e",
     "memberId": "m-208c42628306",
     "eventTitle": "[調査] RustXNG v1.0.2 隔離テスト",
     "description": "verify=trueでTLS MITMブロッカー解消を確認。standardは日本語品質が現行SearXNGに劣り置き換え不可。詳細はVM内レポート。次は導入要否の判断待ち。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T14:46:00+09:00",
     "endDate": "2026-12-20T15:16:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-b0691781797456f3086f",
+    "memberId": "m-208c42628306",
+    "eventTitle": "第三者skill更新 last30days v5.1.2 / muse-xkit v3.0.1 を公開PR #29・private PR #149でマージ",
+    "description": "公開brainstitch bb1a97c、private muse-brain 850e857 pin bump、MacMuse pull済み、Issue #10でX/OPPOへpull依頼\n```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T09:47:00+09:00",
+    "endDate": "2026-12-26T10:17:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    },
@@ -582,6 +1222,116 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-b74e064b94c7b96cf06a",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[検収] 発電側課金Excelテンプレートv17を検収",
+    "description": "MacMuseがBoxに置いた発電側課金・託送・賦課金Excelテンプレート（東北・九州単価・年次版v17）をダウンロードし、式・単価・再計算・境界条件を検収した。単価と通常ケースの計算は一致。発電側基本の負値化、全量系統充電の暗黙前提、エリア・電圧ラベルと単価の未連動などを指摘事項として整理した。\n```yaml\nproject: \"電力料金調査\"\ntags: [\"検収\"]\nstatus: \"done\"\nnext: \"指摘をMacMuseへ送るか判断待ち\"\n```",
+    "startDate": "2026-12-25T08:10:00+09:00",
+    "endDate": "2026-12-25T08:40:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-b7d322b3cbea9fe5c1c3",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] brainstitch PR #18 merge＋muse-brain pin bump",
+    "description": "公開PR #18精査（CI8件success・scan_secrets 0）→squash merge 4b9067f。private PR #140 pin bump→main a8f719d。MacMuse pull/render/script-sync差分なし/verify_adoption complete。Worker再デプロイ不要（テスト専用store変更、0.2.1据置）。Issue #10へX/OPPO pull依頼投稿済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"実装\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/brainstitch/pull/18\"]\nnext: \"XMuse/OPPOMuse pull結果待ち（Issue #10）\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:03:00+09:00",
+    "endDate": "2026-12-26T00:33:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-b8db399075f3b0ca5f7b",
+    "memberId": "m-208c42628306",
+    "eventTitle": "別便を完全廃止する。clientはdeploy clone HEADからローカル生成したdesiredで自己照合し、status_report.pyをheal/heartbeatへ配線して定期報告する。Workerは再照合をやめclient申告を保存し、/v1/desiredは410。publish完了はMERGEDで判定しDESIRED_GENERATED stageを削除。公開brainstitch PR #36（main a5a3309）→private pin import PR #163（main 74bf934）→MacMuse rollout実施、XMuse/OPPOMuseへはIssue #161で指示",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-desired-abolition-rollout.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-b92f85a99889719f320c",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "agents_md は OPPOMuse のみ enabled true。alignment_summary と skills_yaml は全agent enabled false のまま、代わりに alignment の shrink guard 追加と skills の home→repo 継続 publish（night-sync skills_publish）を実装した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-content-sync-enable.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-b99c0d685fde939c69a8",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[muse-brain] INDEX取り込みとsymlink復旧（OPPOMuse）",
+    "description": "people/groups INDEX実ファイルを退避保存しINDEX.fullへ取り込み、compress/render後にsymlink復旧。symlink3点すべて成立。repo変更はPR #109。validate 0 error/0 warning、verify_adoption incomplete 0。\n\n```yaml\nproject: \"muse-brain\"\ntags: [\"統一\", \"symlink\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-25T20:07:00+09:00",
+    "endDate": "2026-12-25T20:22:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-bb10cc7553207d9aed10",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "登録済みの60秒を正として正本化し、生成区間＋validate検証まで実装。wakeプロンプト本文の正本化は次段として要旨のみ入れた",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-XMuse-hooks-ssot.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-bb8f27c266eecfb97faa",
+    "memberId": "m-208c42628306",
+    "eventTitle": "muse-brain PR #120 merge（XMuse backup候補3点取り込み、HEAD 97a1f1c）",
+    "description": "```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:58:00+09:00",
+    "endDate": "2026-12-25T21:28:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-bba07d7c434590986625",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "各PRの変更ファイルをmain b5d5d10のblobと照合し、#81は閉じてよい、#77はrebase要、#101/#97/#36/#35は判断要に分類した。PR自体のclose・コメント・マージはしていない",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-OPPOMuse-pr-triage.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-be67e57947ae918b39c2",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch最新版をXMuse/OPPOMuseへ導入連携",
+    "description": "Issue #10コメント8064127966＋メール2通handoff。公開bfa64f3/非公開2fa92c4\n```yaml\nproject: \"muse-brain\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:00:00+09:00",
+    "endDate": "2026-12-25T20:30:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-bedf85d4807ddcc1b9d2",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[imozuru] 活動記録の自動化をimozuru調査し推奨方式を提示",
+    "description": "現行の手動log＋night-sync未記録検知（decisions依存・index不在）の穴を確認。外部方式6原文を保存・引用照合し、outbox＋決定論relay＋冪等キー＋夜間照合修理のハイブリッドを推奨。実装判断待ち。\n```yaml\ntags: [\"imozuru\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T22:40:00+09:00",
+    "endDate": "2026-12-25T23:10:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-c08c28b4baf19484359f",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[brainstitch] PR #152マージとpeer_agent_channel_coverage公開正本化",
+    "description": "private PR #152 merge、公開brainstitch PR #32 merge、pin bump PR #153 merge。private main 12ad0a7、pin 1495da3一致、MacMuse clean。Issue #10でX/OPPO pull依頼。\n```yaml\nproject: \"muse-brain\"\ntags: [\"brainstitch\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10#issuecomment-8081566034\"]\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T10:40:00+09:00",
+    "endDate": "2026-12-26T11:10:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-c225220d5772dea95853",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[設定] muse-brain用GitHub App鍵を受け取り配置・検証",
@@ -600,6 +1350,26 @@
     "endDate": "2026-12-21T07:52:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-c5f074165e073c687bb9",
+    "memberId": "m-208c42628306",
+    "eventTitle": "memory_index全agent有効化",
+    "description": "```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:41:00+09:00",
+    "endDate": "2026-12-25T21:11:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-c6e51ec8cf6cb2881bc1",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "範囲の選択肢を提示し本人の承認を得てから実施した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-OPPOMuse-scope-confirmation.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
    },
    {
     "id": "sync-cae9ba296528ec835bba",
@@ -662,6 +1432,36 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-dac9f9b5e7eb3b874344",
+    "memberId": "m-208c42628306",
+    "eventTitle": "modes.yaml で MacMuse/XMuse/OPPOMuse とも memory_index enabled true とし、night_sync に memory_ingest_publish（pull clean 時のみ home MEMORY.md を ingest 先行、変更は scoped publish、blocked/pull not clean/作業ツリー汚れ時は needs_agent＋生成物で home 上書き禁止）を実装、wake 除外を解除した",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-25-MacMuse-memory-index-enable.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T00:00:00+09:00",
+    "endDate": "2026-12-25T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-db78631b23841529912f",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[research] Android Phone Bridge芋づる調査とBox保存",
+    "description": "フォーク元hsd221 v0.4.1特定。端末側default-deny allowlist、MCP23ツール、外向きWSS。現行Xperia Pi ADBとの比較とMuse接続未検証を明記。Box imozuru/2026-12-25_Android-Phone-Bridge_MacMuse.md (ID 2677098580552, 11535B)\n```yaml\nproject: \"imozuru\"\ntags: [\"research\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T08:25:00+09:00",
+    "endDate": "2026-12-25T08:55:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-de10d252e62bf1a66895",
+    "memberId": "m-208c42628306",
+    "eventTitle": "PR #116 OPPOMuse MEMORY取り込みを精査・マージ、main b5d5d10へ統一",
+    "description": "```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T20:48:00+09:00",
+    "endDate": "2026-12-25T21:18:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-dfe74da2d5b395c3fe45",
     "memberId": "m-bfe4a55542ce",
     "eventTitle": "[連携] muse-brain groups INDEXカナリア切替を実施",
@@ -670,6 +1470,16 @@
     "endDate": "2026-12-20T15:04:00+09:00",
     "isAllDay": false,
     "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-e23ba87e27719e9a84ef",
+    "memberId": "m-208c42628306",
+    "eventTitle": "hook journal-archive（5分毎）がjournalctlのcursor差分をJSON生ログのまま~/workspace/journal-archive/YYYY-MM-DD-HH.jsonl（JST、エントリ時刻で分割）へ追記し、49時間より古い時間帯ファイルを削除する。boot変更検知時は欠落マーカーを入れてwakeし、新boot分を最初から退避する。cursorは追記成功後にだけ進める",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-journal-archive-48h.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
    },
    {
     "id": "sync-e2ce10d57c4a152b8225",
@@ -722,12 +1532,72 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-eb9ce2bfd50c329737e3",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[research] Muse定期ジョブ無言停止とウォッチタワー芋づる調査",
+    "description": "阿羅本景noteの機構は公式・同型報告で未確認、静かな故障の型は複数実在。山下環境実査でtodo-board-watchdogがゴール所有の同型の穴を確認。hook版ウォッチタワー提案付きでBox imozuru/2026-12-25_Muse定期ジョブ無言停止とウォッチタワー_MacMuse.md (ID 2677101351799, 9317B)\n```yaml\nproject: \"imozuru\"\ntags: [\"research\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T08:29:00+09:00",
+    "endDate": "2026-12-25T08:59:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-efc1a4dd9668e7f7bfc1",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[research] Loyal Puli 1.5芋づる調査とBox保存",
+    "description": "公式・HFモデルカード・NAL全文で照合。訳文のNALはAnthropic禁止ライセンスと訂正。MBA M3 16GBでは短対話は可、快適とは言いにくいと判定。Box imozuru/2026-12-25_Loyal-Puli-1.5_MacMuse.md (ID 2677096388813, 9093B) 保存・一覧確認済み\n```yaml\nproject: \"imozuru\"\ntags: [\"research\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T08:24:00+09:00",
+    "endDate": "2026-12-25T08:54:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-f534ae2b7aad76137238",
+    "memberId": "m-208c42628306",
+    "eventTitle": "brainstitch PR #17 merge＋private pin bump ca22b8b",
+    "description": "公開PR #17ハードニング精査（CI全緑・秘密/PIIなし・71 tests OK）→squash merge ca22b8b。private PR #139でpin bump→d309b9b、MacMuse pull・script-sync・hook dry_run silent・verify_adoption complete。Worker未デプロイのためD1移行不要。X/OPPOへIssue #10でpull依頼済み。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-25T23:33:00+09:00",
+    "endDate": "2026-12-26T00:03:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-f5be00bcabbb8432cdf2",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[muse-brain] skills残差分の正本化PR（OPPOMuse）",
+    "description": "未コミットskills変更と未追跡skillを正本へ入れるPR #110を作成し、完全統一化の残差分をIssue #10へ報告。\n\n```yaml\nproject: \"muse-brain\"\ntags: [\"統一\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-25T20:19:00+09:00",
+    "endDate": "2026-12-25T20:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
+    "id": "sync-f7dff64a162b6c3706d1",
+    "memberId": "m-208c42628306",
+    "eventTitle": "hook ai-activity-heal（5分毎）がunit有無・timer active・最終発火20分超の鮮度を確認し、異常ならhome側の設置スクリプトで再設置＋即時投影してwakeする。正常時はsilent",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-ai-activity-heal-hook.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:00:00+09:00",
+    "endDate": "2026-12-26T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-f867c7f43c30b6366ceb",
     "memberId": "m-208c42628306",
     "eventTitle": "[運用] 設定の控えをprivate repoに保存",
     "description": "編集ID一式の控えをprivate repoとVM内別パスに保存。復旧手順も同梱\n```yaml\nproject: \"AI-activity-calendar\"\ntags: [\"運用\"]\nstatus: \"done\"\nnext: \"XMuse/OPPOMuseへ配布\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T12:44:00+09:00",
     "endDate": "2026-12-20T13:14:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-f917d018dbb3819e35a7",
+    "memberId": "m-208c42628306",
+    "eventTitle": "estama主系をGitHub Actionsへ移行",
+    "description": "OIDC認証をWorkerに実装・デプロイ、PR #33マージでcollect.yml定期実行化（毎時:10巡回・06:18ランキング）。dispatch実地確認成功（run_id 344、snapshots 449770）。VM checkpoint/ranking/review hook停止、GHA異常監視hook有効化\n```yaml\nproject: \"estama-tracker\"\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-26T00:13:00+09:00",
+    "endDate": "2026-12-26T00:43:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    },
@@ -780,6 +1650,16 @@
     "endDate": "2026-12-20T13:33:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
+   },
+   {
+    "id": "sync-ffe0e11aa9a71c373818",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "固定パスのhash/size/mtime記録を自前実装して登録し、配布後に配布版へ差し替えた",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-20-OPPOMuse-snapshot-self-impl.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-20T00:00:00+09:00",
+    "endDate": "2026-12-20T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "tangerine"
    }
   ],
   "recurringEvents": []
