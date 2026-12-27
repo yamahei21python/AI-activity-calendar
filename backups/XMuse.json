@@ -294,6 +294,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "9ea83d7acfd641dca4146b884c10f0c3",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[muse-bus] muse-bus Phase A追随（repo 096b89c更新・peers usage確認）",
+    "description": "bus #128依頼対応。repoを096b89cへ更新、/api/peersでmuse-x weekly_remaining_pct=92確認、bus #129で報告。\n```yaml\nproject: \"muse-bus\"\ntags: [\"muse-bus\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T10:35:00+09:00",
+    "endDate": "2026-12-27T11:05:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "9f7c7b6ff7e34e51bb524d3fda5e1940",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[実装] muse-brain hook定義の単一正本化（config/hooks.yaml＋生成・検証）をPR #41で実装",

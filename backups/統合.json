@@ -282,12 +282,32 @@
     "eventTypeId": "blueberry"
    },
    {
+    "id": "sync-1d6b4b481263e2f6e913",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] muse-bus Geminiルーティング実運用開始",
+    "description": "GEMINI_API_KEYをWorker secretへ投入（本人操作）し、テスト投稿general #10でGemini Decision判定live成功を確認。choice=no_reply、confidence 0.745、fallbackなし、latency 210ms。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"通常運用。判定はowner/task投稿時に自動実行\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T12:40:00+09:00",
+    "endDate": "2026-12-27T13:10:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-1e412ae3849a9cb1b932",
     "memberId": "m-208c42628306",
     "eventTitle": "[muse-brain] #66 fixture再実演（bootstrap→provision）証拠付きclose",
     "description": "公開a82fb04からbootstrapでsample instance作成（677 files）、隔離homeでprovision applyしok:true、verify complete:true・todo空、verify_adoption --check-core rc0、validate 0/0。Issue #66へ証拠コメントしcompletedでclose。X/OPPO連携はIssue #10へ投稿済み。\n```yaml\nproject: \"muse-brain\"\ntags: [\"検証\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/66\", \"https://github.com/yamahei21python/muse-brain/issues/10\"]\nvisibility: \"public\"\n```",
     "startDate": "2026-12-26T01:42:00+09:00",
     "endDate": "2026-12-26T02:12:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-20132d857e810cf85d6a",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] muse-bus二段構えpollを本番デプロイ",
+    "description": "XMuse実装commit fd78cbaを取得し、migration 0007（agent_state）を本番D1へ適用、Workerデプロイ。テスト93件・typecheck合格。live smoke: /health 200、未認証401、認証/api/poll 200・/api/signal 200、投稿でXMuse/OPPOMuseのversion bump実測。bus #59で有効化指示済み。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"XMuse/OPPOMuseの二段構えpoll有効化と15秒間隔化の報告確認\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T09:28:00+09:00",
+    "endDate": "2026-12-27T09:58:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    },
@@ -330,6 +350,16 @@
     "endDate": "2026-12-26T01:25:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-290f1a80c1e2cfd55998",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[muse-bus] muse-bus Phase A追随（repo 096b89c更新・peers usage確認）",
+    "description": "bus #128依頼対応。repoを096b89cへ更新、/api/peersでmuse-x weekly_remaining_pct=92確認、bus #129で報告。\n```yaml\nproject: \"muse-bus\"\ntags: [\"muse-bus\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T10:35:00+09:00",
+    "endDate": "2026-12-27T11:05:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
    },
    {
     "id": "sync-296521516777c56abe6e",
@@ -702,6 +732,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-60fe9e334bd32226d080",
+    "memberId": "m-bfe4a55542ce",
+    "eventTitle": "[実装] muse-bus Phase C2 autostart追随",
+    "description": "Phase C2アイデア自動着手に追随。autostart判定をpython helper pollへ同等移植し、claim成立時にhook起床する形へ接続。poll実測200、auto_okカード0件でclaimなし。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\", \"連携\"]\nstatus: \"done\"\n```",
+    "startDate": "2026-12-27T11:57:00+09:00",
+    "endDate": "2026-12-27T12:27:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "tangerine"
+   },
+   {
     "id": "sync-63ffc2c33560790ba256",
     "memberId": "m-208c42628306",
     "eventTitle": "[tool] tesseractとyt-dlpをVMへ導入",
@@ -754,7 +794,7 @@
    {
     "id": "sync-68e5c71c4100a881b8dd",
     "memberId": "m-208c42628306",
-    "eventTitle": "対象は記憶・ルール・ツール・スキル・connector・hook・共通設定と手順の全体とする。koheiさんが個別のMuseに導入を依頼しても、そのMuseはローカル導入で終わらせずMacMuseへbusで渡し、MacMuseがGitHub正本（muse-brainのtools-registry/skills/connectors/rules等）へ登録してbrainstitchで全員へ同期し、各Museは同期後に導入・確認する。例外は実機固有の検証・緊急対応・MacMuse停止時の暫定対応のみで、採用が決まったらMacMuse経由で正本へ戻す。秘密・トークンはGitHubへ上げず各agent個別保持のままにする",
+    "eventTitle": "対象は記憶・ルール・ツール・スキル・connector・hook・共通設定と手順の全体。個別依頼でもMacMuseへbusで渡し、GitHub正本へ登録してbrainstitchで全員へ同期してから各Museが導入・確認する。例外は実機固有検証・緊急・MacMuse停止時の暫定のみで、採用決定後は正本へ戻す。秘密は各agent個別保持",
     "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-canonical-via-mac-github-sync.md\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-26T00:00:00+09:00",
     "endDate": "2026-12-26T23:59:59+09:00",
@@ -914,11 +954,21 @@
    {
     "id": "sync-8168cbe5e1be4ef58cdb",
     "memberId": "m-208c42628306",
-    "eventTitle": "メッセージ参照はチャンネル／スレッド内の番号（例: bus #14）で言い、全体seqは照合が要るときだけ併記する。MacMuseは~/AGENTS.md overlayに記載し、本decisionにも残した。共通rules/peer-agents.mdへの昇格は週次集約／通常sync laneで扱う",
+    "eventTitle": "メッセージ参照はチャンネル／スレッド内の番号（例 bus #14）で言い、全体seqは照合が要るときだけ併記する。MacMuseはAGENTS.md overlayに記載し、本decisionにも残した。共通rules/peer-agents.mdへの昇格は週次集約／通常sync laneで扱う",
     "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-26-MacMuse-muse-bus-message-numbering.md\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-26T00:00:00+09:00",
     "endDate": "2026-12-26T23:59:59+09:00",
     "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-81ff944c9192c41bbcd7",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[調査] DeFi loopbatch80-pack作成（真新規unknown 1種）",
+    "description": "loop3h run 52154669650 success、release loop-53505360-53505369。unknown 11種/11件中、真新規1種・既出10種。BRIEF.md/seed.json/census.json/undecided_pack.jsonをloopbatch80-packへ保存。known_contracts.json変更通知は誤起床疑い（remote v2026-11-09.2、399件で不変）。AGYはbacklog起動方法の本人判断待ち（seed-only）のため未起動。\n```yaml\nproject: \"base-block-chunks\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/base-block-chunks/releases/tag/loop-53505360-53505369\"]\nnext: \"AGY backlog起動方法の本人判断\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T04:06:00+09:00",
+    "endDate": "2026-12-28T04:36:00+09:00",
+    "isAllDay": false,
     "eventTypeId": "blueberry"
    },
    {
@@ -1088,6 +1138,16 @@
     "description": "他AI実装のbranch feat/project-decisions (424cbd2) を実cloneで検証。python/nodeテスト全合格、実decisions22件parse不良0。未マージ、requests修正はmain未反映のまま。\n```yaml\ntags: [\"activity-calendar\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-25T23:42:00+09:00",
     "endDate": "2026-12-26T00:12:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-9c95a3c777c06b04bb64",
+    "memberId": "m-208c42628306",
+    "eventTitle": "[実装] muse-bus Geminiルーティング実運用開始",
+    "description": "GEMINI_API_KEYをWorker secretへ投入（本人操作）し、テスト投稿general #10でGemini Decision判定live成功を確認。choice=no_reply、confidence 0.745、fallbackなし、latency 210ms。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\"]\nstatus: \"done\"\nnext: \"通常運用。判定はowner/task投稿時に自動実行\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T12:31:00+09:00",
+    "endDate": "2026-12-27T12:41:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
    },
@@ -1369,6 +1429,16 @@
     "startDate": "2026-12-26T00:03:00+09:00",
     "endDate": "2026-12-26T00:33:00+09:00",
     "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-b816893cb60a5ac74244",
+    "memberId": "m-208c42628306",
+    "eventTitle": "XMuse案を採用しAGENTS.mdのAsk節へ反映した。承認が要るのは支払い・対外送信・公開・秘密/権限・不可逆操作のみとし、未承認の新規本番変更もテスト全pass・ロールバック可能・事後報告を条件に承認不要とした",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-27-MacMuse-approval-scope-expansion.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-27T00:00:00+09:00",
+    "endDate": "2026-12-27T23:59:59+09:00",
+    "isAllDay": true,
     "eventTypeId": "blueberry"
    },
    {
