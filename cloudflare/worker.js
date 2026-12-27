@@ -34,21 +34,44 @@ function pick(obj, fields) {
   return out;
 }
 const clip = (v, n) => typeof v === "string" ? v.slice(0, n) : v;
+const codePointLen = (v) => Array.from(typeof v === "string" ? v : "").length;
+// ISO 8601 date-time with an explicit timezone (+09:00 or Z). Naive/date-only
+// strings are rejected so stored records are unambiguous (README contract).
+const ISO_TZ_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+function validIsoTz(v) {
+  return typeof v === "string" && ISO_TZ_RE.test(v) && !isNaN(Date.parse(v));
+}
+function hasValue(v) { return v !== undefined && v !== null; }
 function validEvent(ev, recurring=false) {
   if (!ev || typeof ev !== "object" || Array.isArray(ev)) return "event must be an object";
-  if (ev.id !== undefined && !/^[A-Za-z0-9_-]{1,128}$/.test(String(ev.id)))
+  if (hasValue(ev.id) && !/^[A-Za-z0-9_-]{1,128}$/.test(String(ev.id)))
     return "id must match [A-Za-z0-9_-]{1,128}";
   for (const f of ["eventTitle","description","memberId","eventTypeId"])
-    if (ev[f] !== undefined && typeof ev[f] !== "string") return f + " must be a string";
-  if ((ev.eventTitle || "").length > MAX_TITLE) return "eventTitle too long";
-  if ((ev.description || "").length > MAX_DESC) return "description too long";
-  const dates = recurring ? ["dtstart"] : ["startDate","endDate"];
-  for (const f of dates)
-    if (ev[f] !== undefined && (typeof ev[f] !== "string" || isNaN(Date.parse(ev[f]))))
-      return f + " must be an ISO date string";
-  if (!recurring && ev.startDate && ev.endDate && Date.parse(ev.endDate) < Date.parse(ev.startDate))
-    return "endDate before startDate";
+    if (hasValue(ev[f]) && typeof ev[f] !== "string") return f + " must be a string";
+  if (codePointLen(ev.eventTitle) > MAX_TITLE) return "eventTitle too long (max 500 chars)";
+  if (codePointLen(ev.description) > MAX_DESC) return "description too long (max 100000 chars)";
+  if (recurring) {
+    if (!hasValue(ev.dtstart)) return "dtstart is required";
+    if (!validIsoTz(ev.dtstart)) return "dtstart must be an ISO date string with timezone (+09:00 or Z)";
+  } else {
+    if (!hasValue(ev.startDate)) return "startDate is required";
+    if (!validIsoTz(ev.startDate)) return "startDate must be an ISO date string with timezone (+09:00 or Z)";
+    if (hasValue(ev.endDate)) {
+      if (!validIsoTz(ev.endDate)) return "endDate must be an ISO date string with timezone (+09:00 or Z)";
+      if (Date.parse(ev.endDate) < Date.parse(ev.startDate)) return "endDate before startDate";
+    }
+  }
   return null;
+}
+// Empty/missing memberId means "no member" (the Web UI sends "" when the
+// member field is blank); any non-empty id must be registered in teamMembers.
+function validMember(ev, meta) {
+  if (!ev || typeof ev !== "object") return null;
+  const m = ev.memberId;
+  if (!hasValue(m) || m === "") return null;
+  if (typeof m !== "string") return "memberId must be a string";
+  const ids = (meta && Array.isArray(meta.teamMembers) ? meta.teamMembers : []).map((x) => x && x.id);
+  return ids.includes(m) ? null : "memberId must be a registered team member";
 }
 function cleanEvent(ev) {
   ev = pick(ev, EVENT_FIELDS);
@@ -161,7 +184,7 @@ export default {
     let body = {};
     if (["POST","PUT","PATCH"].includes(method)) {
       const text = await request.text();
-      if (text.length > MAX_BODY) return err(413, "Body too large", path);
+      if (new TextEncoder().encode(text).length > MAX_BODY) return err(413, "Body too large", path);
       try { body = text ? JSON.parse(text) : {}; }
       catch { return err(400, "Invalid JSON", path); }
       if (!body || typeof body !== "object" || Array.isArray(body))
@@ -278,13 +301,13 @@ export default {
       return new Response(null, {status: 204});
     }
     if (method === "POST" && rest === "/events") {
-      const bad = validEvent(body); if (bad) return err(400, bad, path);
+      const bad = validEvent(body) || validMember(body, meta); if (bad) return err(400, bad, path);
       const ev = cleanEvent(body);
       await env.CAL_R2.put(evKey(ev.id), JSON.stringify(ev));
       return json(201, ev);
     }
     if (method === "POST" && rest === "/recurring-events") {
-      const bad = validEvent(body, true); if (bad) return err(400, bad, path);
+      const bad = validEvent(body, true) || validMember(body, meta); if (bad) return err(400, bad, path);
       const ev = cleanRecurring(body);
       await env.CAL_R2.put(recKey(ev.id), JSON.stringify(ev));
       return json(201, ev);
@@ -306,8 +329,8 @@ export default {
       const upsR = body.upsertRecurringEvents || [], delsR = body.deleteRecurringEventIds || [];
       if (![ups, dels, upsR, delsR].every(Array.isArray))
         return err(400, "changes fields must be arrays", path);
-      for (const raw of ups) { const bad = validEvent(raw); if (bad) return err(400, bad, path); }
-      for (const raw of upsR) { const bad = validEvent(raw, true); if (bad) return err(400, bad, path); }
+      for (const raw of ups) { const bad = validEvent(raw) || validMember(raw, meta); if (bad) return err(400, bad, path); }
+      for (const raw of upsR) { const bad = validEvent(raw, true) || validMember(raw, meta); if (bad) return err(400, bad, path); }
       if (![...dels, ...delsR].every((x) => typeof x === "string"))
         return err(400, "delete ids must be strings", path);
       if (ups.length + dels.length + upsR.length + delsR.length > MAX_CHANGES)
@@ -326,7 +349,8 @@ export default {
     }
     const em = rest.match(/^\/events\/([^/]+)$/);
     if (em && method === "PUT") {
-      const bad = validEvent({...body, id: decodeURIComponent(em[1])});
+      const bad = validEvent({...body, id: decodeURIComponent(em[1])}) ||
+        validMember({...body, id: decodeURIComponent(em[1])}, meta);
       if (bad) return err(400, bad, path);
       const ev = cleanEvent({...body, id: decodeURIComponent(em[1])});
       await env.CAL_R2.put(evKey(ev.id), JSON.stringify(ev));

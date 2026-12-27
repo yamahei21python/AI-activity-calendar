@@ -26,6 +26,7 @@ config.json (権限600、共有しない):
 import argparse, fcntl, hashlib, json, os, re, sys, time, urllib.error, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 try:
     import requests
@@ -43,12 +44,15 @@ def api(base, method, path, body=None, retry=True):
     # IncompleteReadになる（2026-12-22実測、再試行しても同じ）。
     # requests(urllib3)では完全取得できるため、あればそちらを使う。
     url = base.rstrip("/") + path
-    headers = {"Content-Type": "application/json", "User-Agent": "activity-calendar/1"}
+    headers = {"Content-Type": "application/json; charset=utf-8", "User-Agent": "activity-calendar/1"}
+    payload = None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8")
     last = None
     for attempt in range(4 if retry else 1):
         try:
             if requests is not None:
-                r = requests.request(method, url, json=body, headers=headers, timeout=30)
+                # requests の json= は ensure_ascii=True で日本語が6倍に膨らみ、
+                # 512KB上限へ当たりやすい。UTF-8 bytes を直接送る。
+                r = requests.request(method, url, data=payload, headers=headers, timeout=30)
                 if r.status_code >= 500:
                     raise RuntimeError(f"HTTP {r.status_code}")
                 if r.status_code >= 400:
@@ -58,9 +62,7 @@ def api(base, method, path, body=None, retry=True):
                         f"API {method} {safe} -> HTTP {r.status_code}: {detail}")
                 return r.json() if r.content else None
             req = urllib.request.Request(
-                url, method=method,
-                data=json.dumps(body).encode() if body is not None else None,
-                headers=headers)
+                url, method=method, data=payload, headers=headers)
             with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read()
                 return json.loads(raw) if raw else None
@@ -178,11 +180,11 @@ def cmd_log(args):
     if args.detail_file:
         detail = Path(args.detail_file).read_text(encoding="utf-8").strip()
         desc = desc + "\n---detail---\n" + detail
-    if len(desc) > 100000 or len(args.title) > 500:
-        raise SystemExit("title/description too long (title<=500, description<=100000)")
     title = args.title
     if args.tag and not title.startswith("["):
         title = f"[{args.tag[0]}] " + title
+    if len(desc) > 100000 or len(title) > 500:
+        raise SystemExit("title/description too long (title<=500, description<=100000)")
     if not args.force:
         whole = "\n".join([title, desc, args.project or "", " ".join(args.tag or []),
                            " ".join(args.link or []), args.next or ""])
@@ -193,6 +195,9 @@ def cmd_log(args):
           "eventTitle": title, "description": desc,
           "startDate": start, "endDate": end,
           "isAllDay": bool(args.all_day), "eventTypeId": src["color"]}
+    err = validate_event(ev)
+    if err:
+        raise SystemExit(err)
     api(base, "POST", f"/{src['id']}/events", ev)
     print(f"logged: [{args.muse}] {args.title} {start}..{end}")
     if not args.no_sync and cfg.get("target_id"):
@@ -231,9 +236,13 @@ def synced_id(muse, event_id):
     return "sync-" + hashlib.sha1(f"{muse}:{event_id}".encode()).hexdigest()[:20]
 
 
+ISO_TZ_RE = re.compile(
+    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$")
+
+
 def _valid_iso_date(v):
-    """ワーカーが受け付けるISO日付文字列か判定（None/欠損/不正形式を除外）。"""
-    if not isinstance(v, str) or not v:
+    """ワーカーが受け付けるISO日付文字列（T区切り + タイムゾーン必須）か判定。"""
+    if not isinstance(v, str) or not ISO_TZ_RE.fullmatch(v):
         return False
     try:
         datetime.fromisoformat(v.replace("Z", "+00:00"))
@@ -471,6 +480,16 @@ def validate_event(ev):
               "startDate", "endDate", "eventTypeId"):
         if not isinstance(ev.get(k), str):
             return f"invalid payload: {k} must be str"
+    if not isinstance(ev.get("memberId"), str):
+        return "invalid payload: memberId must be str"
+    if len(ev["eventTitle"]) > 500:
+        return "eventTitle too long (max 500 chars)"
+    if len(ev["description"]) > 100000:
+        return "description too long (max 100000 chars)"
+    if not _valid_iso_date(ev.get("startDate")):
+        return "startDate must be an ISO date string with timezone (+09:00 or Z)"
+    if not _valid_iso_date(ev.get("endDate")):
+        return "endDate must be an ISO date string with timezone (+09:00 or Z)"
     if not isinstance(ev.get("isAllDay"), bool):
         return "invalid payload: isAllDay must be bool"
     return None
@@ -573,6 +592,44 @@ def cmd_project(args):
         raise SystemExit(1)
 
 
+def invalid_event_reason(ev):
+    """壊れた既存イベント（日付欠損/不正など）を掃除するための判定。"""
+    if not isinstance(ev, dict):
+        return "not an object"
+    sd = ev.get("startDate")
+    if not _valid_iso_date(sd):
+        return f"invalid/missing startDate: {sd!r}"
+    ed = ev.get("endDate")
+    if ed is not None and not _valid_iso_date(ed):
+        return f"invalid endDate: {ed!r}"
+    mid = ev.get("memberId")
+    if mid is not None and not isinstance(mid, str):
+        return "invalid memberId type"
+    return None
+
+
+def cmd_prune_invalid(args):
+    cfg = load(); base = cfg["api_base"]
+    src = next((s for s in cfg.get("sources") or [] if s.get("name") == args.muse), None)
+    if src is None:
+        raise SystemExit(f"unknown agent: {args.muse} (not in config sources)")
+    data = api(base, "GET", f"/{src['id']}/events")
+    bad = []
+    for e in data.get("events") or []:
+        reason = invalid_event_reason(e)
+        if reason:
+            bad.append((e, reason))
+    for e, reason in bad:
+        print(f"invalid: id={e.get('id')} {reason} startDate={e.get('startDate')!r} "
+              f"endDate={e.get('endDate')!r} title={str(e.get('eventTitle', ''))[:80]}")
+    deleted = 0
+    if args.apply:
+        for e, _ in bad:
+            api(base, "DELETE", f"/{src['id']}/events/{quote(str(e.get('id', '')), safe='')}")
+            deleted += 1
+    print(f"prune-invalid: muse={args.muse} invalid={len(bad)} deleted={deleted} apply={bool(args.apply)}")
+
+
 def cmd_rotate(args):
     """編集ID（または閲覧ID）を再発行し、configを更新する。漏洩時のローテーション用。"""
     cfg = load(); base = cfg["api_base"]
@@ -617,4 +674,6 @@ if __name__ == "__main__":
     s.set_defaults(f=cmd_project)
     s = sub.add_parser("rotate"); s.add_argument("name")
     s.add_argument("--view", action="store_true"); s.set_defaults(f=cmd_rotate)
+    s = sub.add_parser("prune-invalid"); s.add_argument("muse")
+    s.add_argument("--apply", action="store_true"); s.set_defaults(f=cmd_prune_invalid)
     a = p.parse_args(); a.f(a)
