@@ -295,6 +295,37 @@ def main():
                            "REASON_LEAK_MARKER_XYZ", "BODY_LEAK_MARKER_XYZ",
                            "公開される判断"):
                 assert blob.count(marker) == 0, (marker, blob)
+            # ---------- record API edge cases: title tag prefix / emoji count / prune ----------
+            # tag prefix is included in the 500-char limit (previously checked before prefix)
+            out = run(env, "log", "MacMuse", "あ" * 498, "--tag", "実装",
+                      "--start", "2026-12-20T10:00+09:00", expect_fail=True)
+            assert "too long" in out, out
+            # 500 emoji = 500 code points (worker counts code points after fix)
+            run(env, "log", "MacMuse", "😀" * 500, "--start", "2026-12-20T10:10+09:00")
+            titles = [e["eventTitle"] for e in get_events(mac_id)]
+            assert "😀" * 500 in titles, "emoji title should be accepted (500 chars)"
+            # UTF-8 JSON body (not ensure_ascii): 90000 Japanese chars fit under 512KB
+            # (via --detail-file: a 270KB argv exceeds Linux MAX_ARG_STRLEN)
+            detail_path = td / "long-detail.txt"
+            detail_path.write_text("あ" * 90000, encoding="utf-8")
+            run(env, "log", "MacMuse", "長文記録", "--detail-file", str(detail_path),
+                "--start", "2026-12-20T10:20+09:00")
+            long_ev = [e for e in get_events(mac_id) if e["eventTitle"] == "長文記録"][0]
+            assert len(long_ev["description"]) >= 90000 and "あ" * 100 in long_ev["description"]
+
+            # prune-invalid: legacy broken events (missing dates) are listed and removed only with --apply
+            broken = json.dumps({"id": "broken-legacy-1", "eventTitle": "broken legacy",
+                                 "description": ""}).encode()
+            req = urllib.request.Request(f"{BASE}/{mac_id}/events", data=broken,
+                headers={"Content-Type": "application/json"}, method="POST")
+            urllib.request.urlopen(req)
+            assert any(e["id"] == "broken-legacy-1" for e in get_events(mac_id))
+            out = run(env, "prune-invalid", "MacMuse")
+            assert "invalid=1 deleted=0 apply=False" in out and "broken-legacy-1" in out, out
+            assert any(e["id"] == "broken-legacy-1" for e in get_events(mac_id))
+            out = run(env, "prune-invalid", "MacMuse", "--apply")
+            assert "invalid=1 deleted=1 apply=True" in out, out
+            assert not any(e["id"] == "broken-legacy-1" for e in get_events(mac_id))
             print("ALL TESTS PASSED")
         finally:
             srv.terminate()

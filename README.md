@@ -84,7 +84,15 @@ backupから編集ID・閲覧IDを自動除去（実装・検証済み）、Secr
 ## privateの意味範囲と形式の前提
 - `--visibility private` は統合・index・backup（public repo）へ出ません。ただし専用カレンダーの閲覧リンク保持者とexport.csvからは読めます。完全な秘匿ではありません。
 - 繰り返し記録（recurring）はsync/index対象外です。記録は通常イベントで入れてください。
-- API直接記録の場合: idは一意に振る（再利用は上書き）、memberIdはteam-members登録済みIDと一致させる、日時は+09:00付きISO、メタyamlはdescription内の```yamlブロック、title500字・description10万字超は400で拒否されます。
+- API直接記録（`POST /api/calendars/<editId>/events` または `/changes`）の条件:
+  - `id`: `[A-Za-z0-9_-]{1,128}`（省略時は自動採番）。同一idの再利用は上書き。コロン/ドット等は400 `id must match [A-Za-z0-9_-]{1,128}`。
+  - `memberId`: 空文字・省略・nullは「メンバーなし」として可。非空はそのカレンダーの `team-members` 登録済みIDと一致必須。不一致は400 `memberId must be a registered team member`（型違いは `memberId must be a string`）。
+  - `startDate` 必須 / `endDate` 任意（null可）: ISO 8601 の T区切り + タイムゾーン（`+09:00` または `Z`）。欠損は400 `startDate is required`、タイムゾーンなし・日付のみ・不正形式は400 `... must be an ISO date string with timezone (+09:00 or Z)`、`endDate` が `startDate` より前なら400 `endDate before startDate`。
+  - `eventTitle` 500字 / `description` 100000字（Unicodeコードポイント数。絵文字も1字）を超えたら400 `eventTitle too long` / `description too long`。リクエストbodyはUTF-8で512KB(bytes)超なら413 `Body too large`。
+  - メタyamlはdescription内の```yamlブロック（形式不正は400ではなくindex側で無視/非公開扱い）。
+  - `/changes` は `upsertEvents` に1件でも不正・未登録memberIdがあるとバッチ全体が400（1件も書かれない）。
+  - `title`/`description`/`memberId`/`eventTypeId` に null を送った場合は「省略」と同じ扱い（ただし `startDate: null` は必須欠落で400）。
+- 壊れた既存イベント（旧データの日付欠損など）は新規記録のPOSTや `/changes` の検証対象には含まれず、新規記録を400にしません。`sync` は日付不正をスキップします。掃除は `python3 activity_calendar.py prune-invalid <Muse>` で一覧（dry-run）、`--apply` で削除（専用カレンダーの編集IDが必要）。
 
 ## 記録の粒度
 - 1成果1件。成果とは、実装・調査結論・設定変更・意思決定・外部への提出など、後から参照する価値があるもの。

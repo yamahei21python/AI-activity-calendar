@@ -137,11 +137,13 @@ class Handler(BaseHTTPRequestHandler):
     def send_error_json(self, status, detail):
         self.send_json(status, {"detail": detail, "status": status,
                                 "title": {400: "Bad Request", 403: "Forbidden",
-                                          404: "Not Found"}.get(status, "Error"),
+                                          404: "Not Found", 413: "Payload Too Large"}.get(status, "Error"),
                                 "instance": urlparse(self.path).path})
 
     def read_body(self):
         length = int(self.headers.get("Content-Length") or 0)
+        if length > 512 * 1024:
+            return "TOO_LARGE"
         if not length:
             return {}
         try:
@@ -174,6 +176,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path.rstrip("/") or "/"
         body = self.read_body()
+        if body == "TOO_LARGE":
+            return self.send_error_json(413, "Body too large")
         if body is None:
             return self.send_error_json(400, "Invalid request content.")
         if path == "/api/calendars":
@@ -280,6 +284,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_PUT(self):
         path = urlparse(self.path).path.rstrip("/")
         body = self.read_body()
+        if body == "TOO_LARGE":
+            return self.send_error_json(413, "Body too large")
         if body is None:
             return self.send_error_json(400, "Invalid request content.")
         m = re.fullmatch(r"/api/calendars/([^/]+)/settings", path)
