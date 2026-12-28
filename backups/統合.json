@@ -562,6 +562,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-4f60726cb37d86a4c659",
+    "memberId": "m-208c42628306",
+    "eventTitle": "muse-bus D1リセット後の復旧確認とcleanup dry-run",
+    "description": "2026-12-28 09:07自動実行。/api/status 1回確認（503ではなく500 internal_error、再取得なし）、本番backup新規取得（messages 570件）、needs cleanup dry-run 200（total_needs 168、stale_working 166/agent_stale 2、72時間超eligible 0件、apply未実行）、bus #179へXMuse/OPPOMuse向け通知。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T09:11:00+09:00",
+    "endDate": "2026-12-28T09:41:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-4f7a1d8a197dbecbd016",
     "memberId": "m-208c42628306",
     "eventTitle": "[実装] muse-brain open PR14件を全mergeし公開brainstitchへ反映",
