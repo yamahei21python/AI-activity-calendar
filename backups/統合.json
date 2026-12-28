@@ -182,6 +182,16 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "sync-0f4b96d6706c745a34a2",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] ZigXNG・Zrawl芋づる調査",
+    "description": "iiinno/zigxngとiiinno/zrawlの実在・主張・測定・リスクを確認し、原文5本を~/research/zigxng-zrawlへ保存。旧Rust版340,764行、両方v0.1.0・BSD-3-Clause、第三者再現はまだ無し。\n```yaml\nproject: \"imozuru\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/iiinno/zigxng\", \"https://github.com/iiinno/zrawl\"]\nnext: \"試走するか判断（proxy設定とSHA256照合が前提）\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T12:56:00+09:00",
+    "endDate": "2026-12-28T13:26:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-1241f101bb878c48eae7",
     "memberId": "m-208c42628306",
     "eventTitle": "research-archiveスキルをマージ・pin bump",
@@ -1582,6 +1592,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-c4ac039db437c6635443",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus heartbeat 60秒間引き化とnext_planned_at ISO文字列修正",
+    "description": "general #14対応。poll 10秒は維持しheartbeat書き込みを60秒間引き、next_planned_at+60秒。epochミリ秒数値がサーバに無視され+10秒フォールバックしていた問題もISO文字列化で修正。peers実測11サンプル全てalive（heartbeat間隔68.6秒/70.0秒、grace 30秒）。general #15で報告済み。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T10:08:00+09:00",
+    "endDate": "2026-12-28T10:38:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "sync-c4c083ae2f8f95cc44fc",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[導入] muse-brain中央基盤のXMuse側導入完了（origin/main追随・agent.env・hook正本化・curatorローカル停止・検証通過）",
@@ -1820,6 +1840,16 @@
     "endDate": "2026-12-25T08:54:00+09:00",
     "isAllDay": false,
     "eventTypeId": "blueberry"
+   },
+   {
+    "id": "sync-f127fa81323c9c790226",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] ZigXNG・Zrawl実機試走",
+    "description": "v0.1.0リリースをSHA256照合し隔離環境で試走。proxy経由で検索3問・取得3件・パイプラインが動作。検索2.4-6.8秒、Wikipediaは429で型付き失敗。常駐化は未実施。\n```yaml\nproject: \"imozuru\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/iiinno/zigxng\", \"https://github.com/iiinno/zrawl\"]\nnext: \"常駐化・local-search置換するか判断\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T12:59:00+09:00",
+    "endDate": "2026-12-28T13:29:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
    },
    {
     "id": "sync-f156fbd5d82fdd82e9e2",

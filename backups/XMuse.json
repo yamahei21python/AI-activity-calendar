@@ -84,12 +84,32 @@
     "eventTypeId": "grape"
    },
    {
+    "id": "12979bc8e8c24de4a7e4d518fe08f7f7",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] ZigXNG・Zrawl芋づる調査",
+    "description": "iiinno/zigxngとiiinno/zrawlの実在・主張・測定・リスクを確認し、原文5本を~/research/zigxng-zrawlへ保存。旧Rust版340,764行、両方v0.1.0・BSD-3-Clause、第三者再現はまだ無し。\n```yaml\nproject: \"imozuru\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/iiinno/zigxng\", \"https://github.com/iiinno/zrawl\"]\nnext: \"試走するか判断（proxy設定とSHA256照合が前提）\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T12:56:00+09:00",
+    "endDate": "2026-12-28T13:26:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
     "id": "13897a9bb0894ef3877894eacda0ac03",
     "memberId": "m-e648aa150d6d",
     "eventTitle": "[調査] muse-brain次期共通化提案: hook定義の単一正本化",
     "description": "Issue #10調査委託への回答。hook6本の定義(id/poll/prompt/script)をconfig正本化しheartbeat poll表と登録手順を生成する提案。根拠: heartbeat.pyのissue-watch poll表300秒と実定義60秒が同日中に乖離\n```yaml\nproject: \"muse-brain\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/yamahei21python/muse-brain/issues/10\"]\nnext: \"MacMuse判断待ち\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-20T18:22:00+09:00",
     "endDate": "2026-12-20T18:52:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "17ea81a187b14e598a42396a6b0b8ed8",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[実装] muse-bus heartbeat 60秒間引き化とnext_planned_at ISO文字列修正",
+    "description": "general #14対応。poll 10秒は維持しheartbeat書き込みを60秒間引き、next_planned_at+60秒。epochミリ秒数値がサーバに無視され+10秒フォールバックしていた問題もISO文字列化で修正。peers実測11サンプル全てalive（heartbeat間隔68.6秒/70.0秒、grace 30秒）。general #15で報告済み。\n```yaml\nproject: \"muse-bus\"\ntags: [\"実装\"]\nstatus: \"done\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T10:08:00+09:00",
+    "endDate": "2026-12-28T10:38:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
@@ -170,6 +190,16 @@
     "description": "残件9+10実装。テスト41件・統合24項目・smoke103件PASS。push/デプロイは未実施。\n```yaml\nstatus: \"done\"\nvisibility: \"public\"\n```",
     "startDate": "2026-12-26T19:26:00+09:00",
     "endDate": "2026-12-26T19:56:00+09:00",
+    "isAllDay": false,
+    "eventTypeId": "grape"
+   },
+   {
+    "id": "4e88f36609f74f15b64486fc98e46d42",
+    "memberId": "m-e648aa150d6d",
+    "eventTitle": "[調査] ZigXNG・Zrawl実機試走",
+    "description": "v0.1.0リリースをSHA256照合し隔離環境で試走。proxy経由で検索3問・取得3件・パイプラインが動作。検索2.4-6.8秒、Wikipediaは429で型付き失敗。常駐化は未実施。\n```yaml\nproject: \"imozuru\"\ntags: [\"調査\"]\nstatus: \"done\"\nlinks: [\"https://github.com/iiinno/zigxng\", \"https://github.com/iiinno/zrawl\"]\nnext: \"常駐化・local-search置換するか判断\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-28T12:59:00+09:00",
+    "endDate": "2026-12-28T13:29:00+09:00",
     "isAllDay": false,
     "eventTypeId": "grape"
    },
