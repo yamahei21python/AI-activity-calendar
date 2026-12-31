@@ -1672,6 +1672,16 @@
     "eventTypeId": "tangerine"
    },
    {
+    "id": "sync-d2bcb8c7f4927c168893",
+    "memberId": "m-208c42628306",
+    "eventTitle": "本人指示「この通知いらないよ」によりboot変更を無言化。欠落マーカーはアーカイブ内に残し、wakeはexport/append失敗の初回のみ（同一失敗は6時間に1回まで）。ai-activity-healの修復失敗wakeも同じ6時間抑制を追加",
+    "description": "```yaml\nkind: \"decision\"\nsource: \"2026-12-31-MacMuse-journal-archive-silent-boot.md\"\nvisibility: \"public\"\n```",
+    "startDate": "2026-12-31T00:00:00+09:00",
+    "endDate": "2026-12-31T23:59:59+09:00",
+    "isAllDay": true,
+    "eventTypeId": "blueberry"
+   },
+   {
     "id": "sync-d3216be55d0cfb3f98f4",
     "memberId": "m-208c42628306",
     "eventTitle": "[実装] muse-brain共通化・hot圧縮・判断ログ導入",
